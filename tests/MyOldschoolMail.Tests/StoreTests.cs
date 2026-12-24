@@ -1,0 +1,117 @@
+using MyOldschoolMail.Core;
+
+namespace MyOldschoolMail.Tests;
+
+public sealed class StoreTests : IDisposable
+{
+    private readonly TempStore _t = new();
+    private MailStore Store => _t.Store;
+    private readonly Account _account;
+
+    public StoreTests() => _account = Store.SaveAccount(Mails.Account("hans"));
+
+    public void Dispose() => _t.Dispose();
+
+    private long Add(string subject, string? uid = "7", MailFolderKind folder = MailFolderKind.Inbox, string text = "Hallo") =>
+        Store.AddMessage(_account.Id, folder, uid, Mails.Raw(subject, text), false);
+
+    [Fact]
+    public void Undo_before_sync_leaves_nothing_to_transfer()
+    {
+        var id = Add("A");
+        Store.Move(id, MailFolderKind.Trash);
+        Assert.Single(Store.GetPending(_account.Id));
+        Store.Move(id, MailFolderKind.Inbox);
+        Assert.Empty(Store.GetPending(_account.Id));
+        Assert.Equal("7", Store.GetUids(_account.Id, MailFolderKind.Inbox).Single().Uid);
+    }
+
+    [Fact]
+    public void Deleting_from_trash_before_sync_deletes_at_the_original_place()
+    {
+        var id = Add("A");
+        Store.Move(id, MailFolderKind.Trash);
+        Store.DeleteForever(id);
+        var p = Store.GetPending(_account.Id).Single();
+        Assert.Equal((PendingKind.Delete, MailFolderKind.Inbox, "7"), (p.Kind, p.Source, p.Uid));
+    }
+
+    [Fact]
+    public void Search_finds_umlauts_and_all_words_but_no_wildcards()
+    {
+        Add("Übergabe der Schlüssel", text: "am Freitag");
+        Add("Rabatt 100%");
+        Assert.Single(Store.ListMessages(MailFolderKind.Inbox, "ÜBERGABE freitag"));
+        Assert.Empty(Store.ListMessages(MailFolderKind.Inbox, "übergabe montag"));
+        Assert.Single(Store.ListMessages(MailFolderKind.Inbox, "%"));
+    }
+
+    [Fact]
+    public void Removing_an_account_removes_its_mails()
+    {
+        Add("A");
+        Store.DeleteAccount(_account.Id);
+        Assert.Empty(Store.ListMessages(MailFolderKind.Inbox));
+    }
+
+    [Fact]
+    public void Contacts_keep_the_name_the_user_chose()
+    {
+        Store.SaveContact(new(0, "Mitzi", "maria@beispiel.at"));
+        Store.RememberContact("Maria Huber", "Maria@Beispiel.at");
+        Assert.Equal("Mitzi", Store.GetContacts().Single().Name);
+    }
+
+    [Fact]
+    public void Calendar_sorts_all_day_first()
+    {
+        var day = new DateOnly(2026, 12, 24);
+        Store.SaveEntry(new() { Title = "Arzt", Day = day, Time = new(9, 30) });
+        Store.SaveEntry(new() { Title = "Geburtstag", Day = day });
+        Store.SaveEntry(new() { Title = "anderer Tag", Day = day.AddDays(1) });
+        Assert.Equal(["Geburtstag", "Arzt"], Store.GetEntries(day, day).Select(e => e.Title));
+    }
+
+    [Fact]
+    public void Backup_restores_everything_and_keeps_the_previous_state()
+    {
+        var id = Add("Wichtig");
+        Store.SaveContact(new(0, "Mitzi", "maria@beispiel.at"));
+        var folder = Path.Combine(_t.Folder, "Sicherung");
+        var backup = BackupService.Create(Store, folder, new DateTime(2026, 12, 24, 10, 0, 0));
+        Store.DeleteForever(id);
+
+        _t.Store = BackupService.Restore(Store, backup.Path);
+
+        Assert.Equal("Wichtig", Store.ListMessages(MailFolderKind.Inbox).Single().Subject);
+        Assert.Equal("Hallo", MessageText.PlainText(Store.GetMessage(Store.ListMessages(MailFolderKind.Inbox)[0].Id)!));
+        Assert.Single(Store.GetContacts());
+        Assert.Empty(Store.GetPending(_account.Id));
+        Assert.True(File.Exists(Path.Combine(_t.Folder, "vor-wiederherstellung.db")));
+        Assert.Equal([backup.Path], Directory.GetFiles(folder));
+    }
+
+    [Fact]
+    public void A_broken_backup_changes_nothing()
+    {
+        Add("Wichtig");
+        var bad = Path.Combine(_t.Folder, "kaputt.zip");
+        File.WriteAllText(bad, "kein Zip");
+        Assert.Throws<InvalidDataException>(() => BackupService.Restore(Store, bad));
+        Assert.Single(Store.ListMessages(MailFolderKind.Inbox));
+    }
+
+    [Fact]
+    public void Only_own_old_backups_are_cleaned_up()
+    {
+        var folder = Path.Combine(_t.Folder, "Sicherung");
+        Directory.CreateDirectory(folder);
+        var foreign = Path.Combine(folder, "myOldschoolMail Fotos.zip");
+        File.WriteAllText(foreign, "x");
+        for (var i = 0; i < BackupService.KeepCount + 2; i++)
+            BackupService.Create(Store, folder, new DateTime(2026, 12, 1 + i));
+        Assert.Equal(BackupService.KeepCount, BackupService.List(folder).Count);
+        Assert.Equal(new DateTime(2026, 12, BackupService.KeepCount + 2), BackupService.List(folder)[0].Created);
+        Assert.True(File.Exists(foreign));
+    }
+}

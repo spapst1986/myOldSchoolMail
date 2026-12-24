@@ -1,0 +1,389 @@
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using Microsoft.Win32;
+using MimeKit;
+using MyOldschoolMail.Core;
+
+namespace MyOldschoolMail.App.Views;
+
+public sealed record MailRow(MessageInfo Info)
+{
+    private bool Outgoing => Info.Folder is MailFolderKind.Sent or MailFolderKind.Drafts;
+
+    public string Person => Outgoing
+        ? Info.To != "" ? Info.To : Texts.Get("List_NoRecipient")
+        : Info.FromName != "" ? Info.FromName : Info.FromAddress != "" ? Info.FromAddress : Texts.Get("List_NoSender");
+
+    public string Subject => Info.Subject != "" ? Info.Subject : Texts.Get("List_NoSubject");
+    public string Preview => Info.Preview;
+    public FontWeight Weight => Info.IsRead ? FontWeights.Normal : FontWeights.Bold;
+    public Visibility DotVisibility => Info.IsRead ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility ClipVisibility => Info.HasAttachments ? Visibility.Visible : Visibility.Collapsed;
+
+    public string Date
+    {
+        get
+        {
+            var d = Info.Date.LocalDateTime;
+            return d.Date == DateTime.Today ? d.ToString("HH:mm", Texts.German)
+                : d.Date == DateTime.Today.AddDays(-1) ? Texts.Get("List_Yesterday")
+                : d.Year == DateTime.Today.Year ? d.ToString("d. MMM", Texts.German)
+                : d.ToString("dd.MM.yyyy", Texts.German);
+        }
+    }
+
+    /// <summary>Was die Sprachausgabe vorliest.</summary>
+    public string Spoken => string.Join(", ", new[] { Info.IsRead ? "" : Texts.Get("List_Unread"), Person, Subject, Date }.Where(s => s != ""));
+}
+
+public sealed record AttachmentRow(string Name, MimeEntity Part)
+{
+    public string Label { get; } = $"{Name}  ({Ui.Size(Part is MimePart { Content.Stream.Length: var n } p
+        ? p.ContentTransferEncoding == ContentEncoding.Base64 ? n * 3 / 4 : n : 0)})";
+}
+
+public partial class MailView : UserControl
+{
+    private const int PageSize = 100;
+    private const double WideFrom = 1080;
+    private readonly MainWindow _shell;
+    private readonly ObservableCollection<MailRow> _rows = [];
+    private int _limit = PageSize;
+    private bool _updating;
+    private MessageInfo? _open;
+
+    public MailFolderKind Folder { get; private set; }
+
+    private MailStore Store => _shell.State.Store;
+
+    public MailView(MainWindow shell)
+    {
+        _shell = shell;
+        InitializeComponent();
+        List.ItemsSource = _rows;
+        Body.LinkClicked += OnLink;
+        Body.ImagesBlocked += () => ImagesBar.Show(true);
+    }
+
+    public void Open(MailFolderKind folder)
+    {
+        Folder = folder;
+        _limit = PageSize;
+        if (SearchBox.Text != "")
+            SearchBox.Text = "";
+        _rows.Clear();
+        ShowMessage(null);
+        Refresh();
+        if (_rows.Count > 0)
+            List.ScrollIntoView(_rows[0]);
+    }
+
+    /// <summary>Gleicht die Liste an, ohne dass sie beim Lesen springt.</summary>
+    public void Refresh()
+    {
+        var fresh = Store.ListMessages(Folder, SearchBox.Text, _limit).Select(i => new MailRow(i)).ToList();
+        _updating = true;
+        for (var i = 0; i < fresh.Count; i++)
+        {
+            var at = -1;
+            for (var j = i; j < _rows.Count; j++)
+                if (_rows[j].Info.Id == fresh[i].Info.Id)
+                {
+                    at = j;
+                    break;
+                }
+            if (at < 0)
+                _rows.Insert(i, fresh[i]);
+            else
+            {
+                for (; at > i; at--)
+                    _rows.RemoveAt(i);
+                if (_rows[i] != fresh[i])
+                    _rows[i] = fresh[i];
+            }
+        }
+        while (_rows.Count > fresh.Count)
+            _rows.RemoveAt(_rows.Count - 1);
+        List.SelectedItem = _open == null ? null : _rows.FirstOrDefault(r => r.Info.Id == _open.Id);
+        _updating = false;
+
+        MoreButton.Show(fresh.Count == _limit);
+        EmptyText.Text = Texts.Get(SearchBox.Text == "" ? "List_Empty" : "List_NothingFound");
+        EmptyText.Show(fresh.Count == 0);
+        // Auf einem anderen Gerät gelöscht oder verschoben.
+        if (_open != null && Store.GetInfo(_open.Id)?.Folder != Folder)
+            ShowMessage(null);
+        UpdateBar();
+    }
+
+    /// <summary>Bei wenig Platz ist entweder die Liste oder die E-Mail zu sehen, nie beides gequetscht.</summary>
+    public void UpdateLayoutMode()
+    {
+        var wide = _shell.EffectiveWidth >= WideFrom;
+        ListPane.Show(wide || _open == null);
+        ReaderPane.Show(wide || _open != null);
+        ListColumn.Width = wide ? new GridLength(_shell.EffectiveWidth >= 1500 ? 480 : 400) : _open == null ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        ReaderColumn.Width = wide || _open != null ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        BackButton.Show(!wide && _open != null);
+        NewButton.Show(wide || _open == null);
+        FetchButton.Show(wide || _open == null);
+        BarLine.Show(wide);
+        Body.Scale = _shell.State.Scale;
+        UpdateBar();
+    }
+
+    private void UpdateBar()
+    {
+        var open = _open != null;
+        var narrowList = BackButton.Visibility != Visibility.Visible && ReaderPane.Visibility != Visibility.Visible;
+        var draft = Folder == MailFolderKind.Drafts;
+        EditButton.Show(draft && !narrowList);
+        foreach (var b in new[] { ReplyButton, ForwardButton })
+            b.Show(!draft && !narrowList && Folder is not (MailFolderKind.Junk or MailFolderKind.Trash));
+        ReplyAllButton.Show(ReplyButton.Visibility == Visibility.Visible && _others);
+        PrintButton.Show(!draft && !narrowList && Folder != MailFolderKind.Junk);
+        RestoreButton.Show(Folder == MailFolderKind.Trash && !narrowList);
+        NotJunkButton.Show(Folder == MailFolderKind.Junk && !narrowList);
+        DeleteButton.Show(!narrowList);
+        EmptyButton.Show(Folder is MailFolderKind.Trash or MailFolderKind.Junk && (narrowList || BackButton.Visibility != Visibility.Visible));
+        EmptyButton.IsEnabled = _rows.Count > 0 && SearchBox.Text == "";
+        foreach (var b in new[] { EditButton, ReplyButton, ReplyAllButton, ForwardButton, PrintButton, RestoreButton, NotJunkButton, DeleteButton })
+            b.IsEnabled = open;
+    }
+
+    // ---- E-Mail anzeigen ----
+
+    private bool _others;
+
+    private void ShowMessage(MessageInfo? info)
+    {
+        _open = info;
+        _others = false;
+        foreach (var part in new UIElement[] { Header, Body })
+            part.Show(info != null);
+        PickHint.Show(info == null);
+        JunkWarning.Show(info?.Folder == MailFolderKind.Junk);
+        ImagesBar.Show(false);
+        AttachmentScroll.Show(false);
+        if (info == null)
+            Body.Clear();
+        else if (Store.GetMessage(info.Id) is { } message)
+        {
+            var row = new MailRow(info);
+            SubjectText.Text = row.Subject;
+            FromLabel.Text = Texts.Get("From");
+            FromText.Text = info.FromName != "" ? info.FromName : info.FromAddress;
+            FromAddress.Text = info.FromName != "" ? $"<{info.FromAddress}>" : "";
+            ToText.Text = Texts.Get("To") + " " + info.To;
+            DateText.Text = info.Date.ToString("ddd, d. MMMM yyyy, HH:mm", Texts.German);
+            var attachments = MessageText.Attachments(message).Select(p => new AttachmentRow(MessageText.AttachmentName(p), p)).ToList();
+            AttachmentList.ItemsSource = attachments;
+            AttachmentScroll.Show(attachments.Count > 0);
+            AttachmentScroll.ScrollToTop();
+            var own = Store.GetAccounts().Select(a => a.Address).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            _others = message.To.Mailboxes.Concat(message.Cc.Mailboxes).Any(m => !own.Contains(m.Address));
+            if (info.Folder == MailFolderKind.Sent)
+                _others = message.Cc.Count > 0;
+            Body.Show(message, allowImages: false);
+        }
+        UpdateLayoutMode();
+    }
+
+    private void OnSelect(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating || List.SelectedItem is not MailRow row)
+            return;
+        if (!row.Info.IsRead)
+        {
+            Store.SetRead(row.Info.Id, true);
+            _shell.State.FetchSoon();
+        }
+        ShowMessage(row.Info with { IsRead = true });
+        // Den fetten Text erst nach dem Klick ändern, sonst verliert die Liste die Auswahl.
+        Dispatcher.BeginInvoke(() => _shell.State.NotifyMailChanged());
+    }
+
+    private void OnShowImages(object sender, RoutedEventArgs e)
+    {
+        if (_open == null || Store.GetMessage(_open.Id) is not { } message)
+            return;
+        ImagesBar.Show(false);
+        Body.Show(message, allowImages: true);
+    }
+
+    private void OnLink(MailLink link)
+    {
+        if (link.Target.Scheme == "mailto")
+        {
+            var address = Uri.UnescapeDataString(link.Target.AbsoluteUri["mailto:".Length..].Split('?')[0]);
+            if (_open != null)
+                _shell.Compose(new Draft { AccountId = _open.AccountId, To = address });
+            return;
+        }
+        var url = link.Target.AbsoluteUri;
+        var target = link.Target.Host + "\n\n" + (url.Length > 200 ? url[..200] + " …" : url);
+        var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk;
+        if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target),
+                Texts.Get(suspicious ? "Link_OpenAnyway" : "Link_Open"), suspicious))
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+    }
+
+    // ---- Anhänge ----
+
+    private void OnOpenAttachment(object sender, RoutedEventArgs e)
+    {
+        var row = (AttachmentRow)((FrameworkElement)sender).DataContext;
+        if (Refuse(row))
+            return;
+        try
+        {
+            Process.Start(new ProcessStartInfo(AppState.WriteTemp(row.Name, MessageText.Content(row.Part))) { UseShellExecute = true });
+        }
+        catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception or UnauthorizedAccessException)
+        {
+            _shell.ShowProblem(ex);
+        }
+    }
+
+    private void OnSaveAttachment(object sender, RoutedEventArgs e)
+    {
+        var row = (AttachmentRow)((FrameworkElement)sender).DataContext;
+        if (Refuse(row))
+            return;
+        var dialog = new SaveFileDialog { FileName = row.Name, InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) };
+        if (dialog.ShowDialog(_shell) != true)
+            return;
+        try
+        {
+            AppState.WriteFromInternet(dialog.FileName, MessageText.Content(row.Part));
+            _shell.Notice(Texts.Get("Reader_Saved", Path.GetFileName(dialog.FileName)));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _shell.ShowProblem(ex);
+        }
+    }
+
+    private static bool Refuse(AttachmentRow row)
+    {
+        if (!MessageText.IsDangerous(row.Name))
+            return false;
+        MessageWindow.Show(Texts.Get("Problem_Title"), Texts.Get("Reader_Dangerous", row.Name), "triangle-alert");
+        return true;
+    }
+
+    // ---- Werkzeugleiste ----
+
+    private void OnBack(object sender, RoutedEventArgs e) => CloseMessage();
+
+    private void CloseMessage()
+    {
+        ShowMessage(null);
+        Refresh();
+    }
+
+    private void OnNew(object sender, RoutedEventArgs e) => _shell.Compose();
+    private void OnFetch(object sender, RoutedEventArgs e) => _ = _shell.State.FetchAsync();
+    private void OnEdit(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.OpenDraft(_open!.Id));
+    private void OnReply(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.Reply(_open!.Id, false));
+    private void OnReplyAll(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.Reply(_open!.Id, true));
+    private void OnForward(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.Forward(_open!.Id));
+
+    private void OnPrint(object sender, RoutedEventArgs e)
+    {
+        if (_open != null && Store.GetMessage(_open.Id) is { } message)
+            Body.Print(message);
+    }
+
+    private void OnRestore(object sender, RoutedEventArgs e) => MoveOpen(MailFolderKind.Inbox);
+
+    private void OnDelete(object sender, RoutedEventArgs e) => DeleteOpen();
+
+    private void MoveOpen(MailFolderKind target)
+    {
+        if (_open is not { } info)
+            return;
+        Store.Move(info.Id, target);
+        AfterChange();
+        if (target != MailFolderKind.Trash)
+            return;
+        _shell.Notice(Texts.Get("Trash_Moved"), Texts.Get("Trash_Undo"), () =>
+        {
+            Store.Move(info.Id, info.Folder);
+            AfterChange();
+        });
+    }
+
+    private void DeleteOpen()
+    {
+        if (_open is not { } info)
+            return;
+        if (Folder != MailFolderKind.Trash)
+        {
+            MoveOpen(MailFolderKind.Trash);
+            return;
+        }
+        if (!MessageWindow.Ask(Texts.Get("Trash_ForeverTitle"), Texts.Get("Trash_ForeverText"), Texts.Get("Trash_ForeverYes"), danger: true))
+            return;
+        Store.DeleteForever(info.Id);
+        AfterChange();
+    }
+
+    private void OnEmpty(object sender, RoutedEventArgs e)
+    {
+        if (!MessageWindow.Ask(Texts.Get("Trash_ForeverTitle"), Texts.Get("Trash_EmptyText", Store.Count(Folder)), Texts.Get("Trash_ForeverYes"), danger: true))
+            return;
+        Store.EmptyFolder(Folder);
+        AfterChange();
+    }
+
+    private void AfterChange()
+    {
+        ShowMessage(null);
+        _shell.State.NotifyMailChanged();
+        _shell.State.FetchSoon();
+    }
+
+    // ---- Suche ----
+
+    private void OnSearch(object sender, TextChangedEventArgs e)
+    {
+        SearchHint.Show(SearchBox.Text == "");
+        ClearSearch.Show(SearchBox.Text != "");
+        _limit = PageSize;
+        if (IsLoaded)
+            Refresh();
+    }
+
+    private void OnClearSearch(object sender, RoutedEventArgs e) => SearchBox.Text = "";
+
+    private void OnMore(object sender, RoutedEventArgs e)
+    {
+        _limit += PageSize;
+        Refresh();
+    }
+
+    public bool HandleKey(KeyEventArgs e)
+    {
+        if (e.OriginalSource is TextBox)
+            return false;
+        switch (e.Key)
+        {
+            case Key.Delete when _open != null:
+                DeleteOpen();
+                return true;
+            case Key.Escape when BackButton.Visibility == Visibility.Visible:
+                CloseMessage();
+                return true;
+            case Key.P when _open != null && Keyboard.Modifiers == ModifierKeys.Control:
+                OnPrint(this, new RoutedEventArgs());
+                return true;
+            default:
+                return false;
+        }
+    }
+}

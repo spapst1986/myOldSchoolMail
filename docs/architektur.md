@@ -1,0 +1,35 @@
+# Aufbau
+
+| Projekt | Inhalt |
+|---|---|
+| `src/MyOldschoolMail.Core` | alles ohne Oberfläche: Datenbank, Abgleich, Senden, HTML-Aufbereitung, Sicherung, Texte |
+| `src/MyOldschoolMail.App` | WPF-Oberfläche; ein Fenster, die Seiten liegen in `Views` |
+| `tests/MyOldschoolMail.Tests` | Tests für Core, dazu Prüfungen auf fehlende Texte und Symbole |
+
+## Daten
+
+Alles liegt in einer SQLite-Datei: `%LOCALAPPDATA%\myOldschoolMail\mail.db`. E-Mails werden im Original gespeichert.
+Das Passwort ist mit dem Windows-Benutzerkonto verschlüsselt (DPAPI); auf einem anderen PC ist es neu einzugeben.
+Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüsselt.
+
+## Abgleich
+
+- Jede Änderung (gelesen, verschoben, gelöscht) gilt sofort lokal und kommt in die Tabelle `pending`. Der nächste Abgleich
+  überträgt sie. „Rückgängig“ vor dem Abgleich streicht den Eintrag einfach wieder.
+- IMAP: E-Mails ohne Server-Kennung (gesendet, verschoben) werden über die Message-ID zugeordnet, damit nichts doppelt erscheint.
+  Was am Server fehlt, wird auch lokal entfernt.
+- POP: `pop_seen` merkt sich Abgeholtes. Der Papierkorb ist nur lokal; endgültiges Löschen wirkt auch auf dem Server.
+- Nach einer Wiederherstellung steht `keep_local` auf 1. Sonst würde der nächste Abgleich gerade die E-Mails wieder
+  entfernen, die man zurückholen wollte.
+
+## Schutz
+
+- HTML-E-Mails: `HtmlView` entfernt Skripte und Formulare, eine Content-Security-Policy sperrt den Rest, WebView2 läuft ohne JavaScript.
+  Bilder aus dem Internet lädt erst ein Klick. Ohne WebView2 erscheint die E-Mail als Text.
+- Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
+- Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
+
+## Serverdaten
+
+`Providers` kennt GMX, WEB.DE, A1, T-Online, Gmail, iCloud und Yahoo. Für andere Adressen wird der Teil nach dem @ bei der
+Mozilla-Datenbank `autoconfig.thunderbird.net` abgefragt, danach werden übliche Servernamen versucht.

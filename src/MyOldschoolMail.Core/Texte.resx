@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>myOldschoolMail</value></data>
+  <data name="Attachment" xml:space="preserve"><value>Anhang</value></data>
+  <data name="From" xml:space="preserve"><value>Von:</value></data>
+  <data name="To" xml:space="preserve"><value>An:</value></data>
+  <data name="QuoteHeader" xml:space="preserve"><value>Am {0} um {1} Uhr schrieb {2}:</value></data>
+  <data name="ForwardHeader" xml:space="preserve"><value>---------- Weitergeleitete E-Mail ----------
+Von: {0}
+Datum: {1}
+Betreff: {2}
+An: {3}</value></data>
+  <data name="Err_NewerData" xml:space="preserve"><value>Diese Daten stammen von einer neueren Version des Programms. Bitte installieren Sie zuerst die neue Version.</value></data>
+  <data name="Err_BadBackup" xml:space="preserve"><value>Diese Datei ist keine brauchbare Sicherung. Ihre jetzigen E-Mails wurden nicht verändert.</value></data>
+  <data name="Err_Password" xml:space="preserve"><value>Das Passwort für {0} wurde nicht angenommen. Bitte prüfen Sie Groß- und Kleinschreibung.</value></data>
+  <data name="Err_Certificate" xml:space="preserve"><value>Die Verbindung zum E-Mail-Anbieter ist nicht sicher und wurde deshalb abgebrochen. Prüfen Sie bitte, ob Datum und Uhrzeit am Computer stimmen.</value></data>
+  <data name="Err_Recipient" xml:space="preserve"><value>Die Adresse {0} wurde nicht angenommen. Bitte prüfen Sie die Schreibweise.</value></data>
+  <data name="Err_TooLarge" xml:space="preserve"><value>Die E-Mail ist zu groß. Bitte senden Sie weniger oder kleinere Anhänge.</value></data>
+  <data name="Err_NoConnection" xml:space="preserve"><value>Keine Verbindung zum E-Mail-Anbieter. Bitte prüfen Sie, ob das Internet funktioniert, und versuchen Sie es später noch einmal.</value></data>
+  <data name="Err_Server" xml:space="preserve"><value>Der E-Mail-Anbieter meldet einen Fehler:
+{0}</value></data>
+  <data name="Err_NoUidl" xml:space="preserve"><value>Dieser Anbieter unterstützt das Abholen mit POP nur unvollständig. Bitte richten Sie das Konto mit IMAP ein.</value></data>
+  <data name="Err_Microsoft" xml:space="preserve"><value>Microsoft erlaubt bei Outlook-, Hotmail- und Live-Adressen kein Passwort mehr in E-Mail-Programmen, sondern nur noch die Anmeldung über den Browser. Das kann dieses Programm noch nicht.</value></data>
+  <data name="Err_PasswordUnreadable" xml:space="preserve"><value>Das gespeicherte Passwort für {0} ist auf diesem Computer nicht lesbar. Bitte geben Sie es neu ein.</value></data>
+  <data name="Err_Unexpected" xml:space="preserve"><value>Es ist ein unerwarteter Fehler aufgetreten. Ihre E-Mails sind gespeichert. Wenn das öfter vorkommt, starten Sie das Programm bitte neu.
+
+{0}</value></data>
+  <data name="Hint_Gmail" xml:space="preserve"><value>Bei Gmail brauchen Sie ein eigenes „App-Passwort“. Sie erstellen es im Google-Konto unter Sicherheit, nachdem die Bestätigung in zwei Schritten eingeschaltet ist.</value></data>
+  <data name="Hint_AppPassword" xml:space="preserve"><value>Dieser Anbieter verlangt ein eigenes „App-Passwort“. Sie erstellen es auf der Internetseite des Anbieters unter Sicherheit.</value></data>
+  <data name="Hint_Gmx" xml:space="preserve"><value>Bei GMX und WEB.DE muss der Zugriff erst erlaubt werden: auf der Internetseite anmelden, dann E-Mail, Einstellungen, „POP3/IMAP Abruf“ einschalten.</value></data>
+  <data name="Hint_TOnline" xml:space="preserve"><value>Bei T-Online gilt hier das eigene „Passwort für E-Mail-Programme“, nicht das normale Passwort.</value></data>
+  <data name="Folder_Inbox" xml:space="preserve"><value>Posteingang</value></data>
+  <data name="Folder_Sent" xml:space="preserve"><value>Gesendet</value></data>
+  <data name="Folder_Drafts" xml:space="preserve"><value>Entwürfe</value></data>
+  <data name="Folder_Junk" xml:space="preserve"><value>Spam</value></data>
+  <data name="Folder_Trash" xml:space="preserve"><value>Papierkorb</value></data>
+  <data name="Nav_Contacts" xml:space="preserve"><value>Adressbuch</value></data>
+  <data name="Nav_Calendar" xml:space="preserve"><value>Kalender</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Bar_New" xml:space="preserve"><value>Neue E-Mail</value></data>
+  <data name="Bar_Fetch" xml:space="preserve"><value>Abholen</value></data>
+  <data name="Bar_Reply" xml:space="preserve"><value>Antworten</value></data>
+  <data name="Bar_ReplyAll" xml:space="preserve"><value>Allen antworten</value></data>
+  <data name="Bar_Forward" xml:space="preserve"><value>Weiterleiten</value></data>
+  <data name="Bar_Print" xml:space="preserve"><value>Drucken</value></data>
+  <data name="Bar_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Bar_Restore" xml:space="preserve"><value>Zurückholen</value></data>
+  <data name="Bar_NotJunk" xml:space="preserve"><value>Kein Spam</value></data>
+  <data name="Bar_Edit" xml:space="preserve"><value>Weiterschreiben</value></data>
+  <data name="Bar_Empty" xml:space="preserve"><value>Alles leeren</value></data>
+  <data name="Bar_Back" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Search" xml:space="preserve"><value>Suchen</value></data>
+  <data name="Search_Clear" xml:space="preserve"><value>Suche beenden</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>Hier sind keine E-Mails.</value></data>
+  <data name="List_NothingFound" xml:space="preserve"><value>Nichts gefunden.</value></data>
+  <data name="List_More" xml:space="preserve"><value>Ältere anzeigen</value></data>
+  <data name="List_NoSubject" xml:space="preserve"><value>(kein Betreff)</value></data>
+  <data name="List_NoSender" xml:space="preserve"><value>(unbekannt)</value></data>
+  <data name="List_NoRecipient" xml:space="preserve"><value>(noch kein Empfänger)</value></data>
+  <data name="List_Unread" xml:space="preserve"><value>Ungelesen</value></data>
+  <data name="List_Yesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="Reader_Pick" xml:space="preserve"><value>Wählen Sie links eine E-Mail aus.</value></data>
+  <data name="Reader_ImagesBlocked" xml:space="preserve"><value>Bilder aus dem Internet sind ausgeblendet.</value></data>
+  <data name="Reader_ShowImages" xml:space="preserve"><value>Bilder anzeigen</value></data>
+  <data name="Reader_JunkWarning" xml:space="preserve"><value>Vorsicht: Diese E-Mail ist vermutlich Werbung oder Betrug. Klicken Sie nichts an.</value></data>
+  <data name="Reader_Open" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="Reader_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Reader_Dangerous" xml:space="preserve"><value>„{0}“ wird aus Sicherheitsgründen nicht geöffnet. Über diese Art von Datei werden oft Schadprogramme verschickt.</value></data>
+  <data name="Reader_NoText" xml:space="preserve"><value>(Diese E-Mail enthält keinen Text.)</value></data>
+  <data name="Reader_Saved" xml:space="preserve"><value>Gespeichert: {0}</value></data>
+  <data name="Link_Title" xml:space="preserve"><value>Internetseite öffnen?</value></data>
+  <data name="Link_Text" xml:space="preserve"><value>Dieser Link führt zu:
+
+{0}</value></data>
+  <data name="Link_Misleading" xml:space="preserve"><value>Achtung, möglicher Betrug! Der Text des Links zeigt eine andere Adresse als sein wirkliches Ziel:
+
+{0}</value></data>
+  <data name="Link_Open" xml:space="preserve"><value>Seite öffnen</value></data>
+  <data name="Link_OpenAnyway" xml:space="preserve"><value>Trotzdem öffnen</value></data>
+  <data name="Trash_Moved" xml:space="preserve"><value>E-Mail liegt jetzt im Papierkorb.</value></data>
+  <data name="Trash_Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="Trash_ForeverTitle" xml:space="preserve"><value>Endgültig löschen?</value></data>
+  <data name="Trash_ForeverText" xml:space="preserve"><value>Diese E-Mail wird hier und beim Anbieter gelöscht. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="Trash_EmptyText" xml:space="preserve"><value>Alle {0} E-Mails in diesem Ordner werden hier und beim Anbieter gelöscht. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="Trash_ForeverYes" xml:space="preserve"><value>Endgültig löschen</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Compose_Send" xml:space="preserve"><value>Senden</value></data>
+  <data name="Compose_Attach" xml:space="preserve"><value>Anhang</value></data>
+  <data name="Compose_Discard" xml:space="preserve"><value>Verwerfen</value></data>
+  <data name="Compose_From" xml:space="preserve"><value>Von</value></data>
+  <data name="Compose_To" xml:space="preserve"><value>An</value></data>
+  <data name="Compose_Cc" xml:space="preserve"><value>Kopie an</value></data>
+  <data name="Compose_AddCc" xml:space="preserve"><value>Kopie an …</value></data>
+  <data name="Compose_Subject" xml:space="preserve"><value>Betreff</value></data>
+  <data name="Compose_Contacts" xml:space="preserve"><value>Adressbuch</value></data>
+  <data name="Compose_Body" xml:space="preserve"><value>Ihre Nachricht</value></data>
+  <data name="Compose_Sending" xml:space="preserve"><value>E-Mail wird gesendet …</value></data>
+  <data name="Compose_Sent" xml:space="preserve"><value>Die E-Mail wurde gesendet.</value></data>
+  <data name="Compose_DraftSaved" xml:space="preserve"><value>Gespeichert im Ordner Entwürfe.</value></data>
+  <data name="Compose_NoRecipient" xml:space="preserve"><value>Bitte geben Sie bei „An“ eine E-Mail-Adresse ein.</value></data>
+  <data name="Compose_BadAddress" xml:space="preserve"><value>„{0}“ ist keine vollständige E-Mail-Adresse. Sie sieht zum Beispiel so aus: maria@beispiel.at</value></data>
+  <data name="Compose_NoSubjectTitle" xml:space="preserve"><value>Ohne Betreff senden?</value></data>
+  <data name="Compose_NoSubjectText" xml:space="preserve"><value>Sie haben keinen Betreff eingegeben.</value></data>
+  <data name="Compose_TooLarge" xml:space="preserve"><value>Die Anhänge sind zusammen zu groß ({0}). Es gehen höchstens {1} pro E-Mail. Verteilen Sie zum Beispiel Fotos auf mehrere E-Mails.</value></data>
+  <data name="Compose_DiscardTitle" xml:space="preserve"><value>E-Mail verwerfen?</value></data>
+  <data name="Compose_DiscardText" xml:space="preserve"><value>Der geschriebene Text geht verloren.</value></data>
+  <data name="Compose_NotSentTitle" xml:space="preserve"><value>Die E-Mail wurde nicht gesendet</value></data>
+  <data name="Compose_Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Status_Fetching" xml:space="preserve"><value>E-Mails werden abgeholt …</value></data>
+  <data name="Status_FetchingCount" xml:space="preserve"><value>E-Mails werden geladen: {0} von {1}</value></data>
+  <data name="Status_Fetched" xml:space="preserve"><value>Zuletzt abgeholt um {0} Uhr</value></data>
+  <data name="Status_Failed" xml:space="preserve"><value>Abholen hat nicht funktioniert.</value></data>
+  <data name="Status_Details" xml:space="preserve"><value>Was ist los?</value></data>
+  <data name="Problem_Title" xml:space="preserve"><value>Das hat nicht funktioniert</value></data>
+  <data name="Problem_EnterPassword" xml:space="preserve"><value>Passwort eingeben</value></data>
+  <data name="Contacts_Title" xml:space="preserve"><value>Adressbuch</value></data>
+  <data name="Contacts_Empty" xml:space="preserve"><value>Noch keine Adressen. Empfänger werden beim Senden automatisch gemerkt.</value></data>
+  <data name="Contacts_New" xml:space="preserve"><value>Neue Adresse</value></data>
+  <data name="Contacts_Write" xml:space="preserve"><value>E-Mail schreiben</value></data>
+  <data name="Contacts_Edit" xml:space="preserve"><value>Ändern</value></data>
+  <data name="Contacts_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Contacts_Address" xml:space="preserve"><value>E-Mail-Adresse</value></data>
+  <data name="Contacts_DeleteTitle" xml:space="preserve"><value>Adresse löschen?</value></data>
+  <data name="Contacts_DeleteText" xml:space="preserve"><value>{0} wird aus dem Adressbuch gelöscht.</value></data>
+  <data name="Contacts_Pick" xml:space="preserve"><value>Wem möchten Sie schreiben?</value></data>
+  <data name="Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Calendar_New" xml:space="preserve"><value>Neuer Termin</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Heute</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>Voriger Monat</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>Nächster Monat</value></data>
+  <data name="Calendar_NoEntries" xml:space="preserve"><value>Keine Termine an diesem Tag.</value></data>
+  <data name="Calendar_AllDay" xml:space="preserve"><value>Ganztägig</value></data>
+  <data name="Calendar_Title" xml:space="preserve"><value>Was?</value></data>
+  <data name="Calendar_Place" xml:space="preserve"><value>Wo?</value></data>
+  <data name="Calendar_Day" xml:space="preserve"><value>Tag</value></data>
+  <data name="Calendar_Time" xml:space="preserve"><value>Uhrzeit</value></data>
+  <data name="Calendar_Note" xml:space="preserve"><value>Notiz</value></data>
+  <data name="Calendar_NeedTitle" xml:space="preserve"><value>Bitte schreiben Sie bei „Was?“ etwas hinein.</value></data>
+  <data name="Calendar_BadDay" xml:space="preserve"><value>Bitte geben Sie den Tag so ein: 24.12.2026</value></data>
+  <data name="Calendar_BadTime" xml:space="preserve"><value>Bitte geben Sie die Uhrzeit so ein: 14:30</value></data>
+  <data name="Calendar_DeleteTitle" xml:space="preserve"><value>Termin löschen?</value></data>
+  <data name="Settings_TextSize" xml:space="preserve"><value>Schriftgröße</value></data>
+  <data name="Settings_Size0" xml:space="preserve"><value>Groß</value></data>
+  <data name="Settings_Size1" xml:space="preserve"><value>Größer</value></data>
+  <data name="Settings_Size2" xml:space="preserve"><value>Sehr groß</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>E-Mail-Konten</value></data>
+  <data name="Settings_AddAccount" xml:space="preserve"><value>Konto hinzufügen</value></data>
+  <data name="Settings_Edit" xml:space="preserve"><value>Ändern</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Settings_RemoveTitle" xml:space="preserve"><value>Konto entfernen?</value></data>
+  <data name="Settings_RemoveText" xml:space="preserve"><value>{0} und die dazugehörigen E-Mails werden von diesem Computer entfernt. Beim Anbieter wird nichts gelöscht. Mit POP abgeholte E-Mails sind danach möglicherweise nur noch in Ihren Sicherungen.</value></data>
+  <data name="Settings_Calendar" xml:space="preserve"><value>Kalender</value></data>
+  <data name="Settings_CalendarOn" xml:space="preserve"><value>Kalender anzeigen</value></data>
+  <data name="Settings_Backup" xml:space="preserve"><value>Datensicherung</value></data>
+  <data name="Settings_BackupText" xml:space="preserve"><value>Die Sicherung enthält alle E-Mails, das Adressbuch und den Kalender, aber keine Passwörter. Sie ist nicht verschlüsselt. Am sichersten ist ein USB-Stick, den Sie danach abziehen.</value></data>
+  <data name="Settings_BackupFolder" xml:space="preserve"><value>Ordner: {0}</value></data>
+  <data name="Settings_BackupLast" xml:space="preserve"><value>Letzte Sicherung: {0}</value></data>
+  <data name="Settings_BackupNever" xml:space="preserve"><value>Es gibt in diesem Ordner noch keine Sicherung.</value></data>
+  <data name="Settings_BackupAuto" xml:space="preserve"><value>Jeden Tag automatisch sichern (die letzten 5 bleiben)</value></data>
+  <data name="Settings_BackupNow" xml:space="preserve"><value>Jetzt sichern</value></data>
+  <data name="Settings_BackupChoose" xml:space="preserve"><value>Anderer Ordner</value></data>
+  <data name="Settings_BackupRestore" xml:space="preserve"><value>Wiederherstellen</value></data>
+  <data name="Settings_BackupRunning" xml:space="preserve"><value>Sicherung läuft …</value></data>
+  <data name="Settings_BackupDone" xml:space="preserve"><value>Die Sicherung ist fertig.</value></data>
+  <data name="Settings_BackupFailed" xml:space="preserve"><value>Die Sicherung hat nicht funktioniert. Ist der USB-Stick angesteckt und genug Platz frei?
+
+{0}</value></data>
+  <data name="Settings_BackupAutoFailed" xml:space="preserve"><value>Die automatische Sicherung hat nicht funktioniert.</value></data>
+  <data name="Settings_RestoreTitle" xml:space="preserve"><value>Sicherung wiederherstellen?</value></data>
+  <data name="Settings_RestoreText" xml:space="preserve"><value>Alle E-Mails, Adressen und Termine werden durch den Stand der Sicherung ersetzt. Der jetzige Stand wird als eigene Datei aufgehoben.</value></data>
+  <data name="Settings_RestoreDone" xml:space="preserve"><value>Die Sicherung wurde wiederhergestellt.</value></data>
+  <data name="Settings_BackupFilter" xml:space="preserve"><value>Sicherung (*.zip)|*.zip</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Account_Welcome" xml:space="preserve"><value>Willkommen!</value></data>
+  <data name="Account_WelcomeText" xml:space="preserve"><value>Geben Sie Ihre E-Mail-Adresse und das Passwort dazu ein. Den Rest findet das Programm meistens selbst.</value></data>
+  <data name="Account_New" xml:space="preserve"><value>Neues E-Mail-Konto</value></data>
+  <data name="Account_Edit" xml:space="preserve"><value>E-Mail-Konto ändern</value></data>
+  <data name="Account_Name" xml:space="preserve"><value>Ihr Name</value></data>
+  <data name="Account_NameHint" xml:space="preserve"><value>So sehen ihn die Empfänger.</value></data>
+  <data name="Account_Address" xml:space="preserve"><value>E-Mail-Adresse</value></data>
+  <data name="Account_Password" xml:space="preserve"><value>Passwort</value></data>
+  <data name="Account_PasswordKeep" xml:space="preserve"><value>Passwort (leer lassen, wenn es gleich bleibt)</value></data>
+  <data name="Account_ShowPassword" xml:space="preserve"><value>Passwort anzeigen</value></data>
+  <data name="Account_Kind" xml:space="preserve"><value>Wo sollen die E-Mails liegen?</value></data>
+  <data name="Account_Imap" xml:space="preserve"><value>Beim Anbieter und hier (IMAP)</value></data>
+  <data name="Account_ImapText" xml:space="preserve"><value>Empfohlen. Handy und Computer zeigen dasselbe.</value></data>
+  <data name="Account_Pop" xml:space="preserve"><value>Nur hier abholen (POP)</value></data>
+  <data name="Account_PopText" xml:space="preserve"><value>Für ein einzelnes Gerät. Sicherungen sind hier besonders wichtig.</value></data>
+  <data name="Account_Leave" xml:space="preserve"><value>E-Mails nach dem Abholen auch beim Anbieter lassen</value></data>
+  <data name="Account_Period" xml:space="preserve"><value>E-Mails laden</value></data>
+  <data name="Account_Period12" xml:space="preserve"><value>Letztes Jahr</value></data>
+  <data name="Account_Period36" xml:space="preserve"><value>Letzte 3 Jahre</value></data>
+  <data name="Account_Period0" xml:space="preserve"><value>Alle</value></data>
+  <data name="Account_More" xml:space="preserve"><value>Weitere Einstellungen (IMAP oder POP, Server)</value></data>
+  <data name="Account_Manual" xml:space="preserve"><value>Server selbst eingeben</value></data>
+  <data name="Account_Incoming" xml:space="preserve"><value>Server für den Empfang</value></data>
+  <data name="Account_Outgoing" xml:space="preserve"><value>Server für den Versand</value></data>
+  <data name="Account_Port" xml:space="preserve"><value>Port</value></data>
+  <data name="Account_Encryption" xml:space="preserve"><value>Sicherheit</value></data>
+  <data name="Account_User" xml:space="preserve"><value>Benutzername</value></data>
+  <data name="Account_Go" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Account_Checking" xml:space="preserve"><value>Zugang wird geprüft …</value></data>
+  <data name="Account_NeedAll" xml:space="preserve"><value>Bitte füllen Sie Name, E-Mail-Adresse und Passwort aus.</value></data>
+  <data name="Account_NeedServer" xml:space="preserve"><value>Bitte füllen Sie die Server, die Ports und den Benutzernamen aus.</value></data>
+  <data name="Account_Exists" xml:space="preserve"><value>Dieses Konto gibt es schon.</value></data>
+  <data name="Account_KindChanged" xml:space="preserve"><value>Dieser Anbieter bietet nur die andere Art des Zugriffs an. Das Konto wurde entsprechend eingerichtet.</value></data>
+  <data name="Account_Restore" xml:space="preserve"><value>Ich habe eine Sicherung</value></data>
+</root>

@@ -1,0 +1,36 @@
+<Window x:Class="MyOldschoolMail.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:MyOldschoolMail.App"
+        Title="{l:T AppName}" Icon="app.ico" Width="1280" Height="820" MinWidth="820" MinHeight="600" WindowState="Maximized"
+        FontFamily="Segoe UI" FontSize="18" Background="{StaticResource Surface}" Foreground="{StaticResource Ink}"
+        UseLayoutRounding="True" PreviewKeyDown="OnKey" Closing="OnClosing" SizeChanged="OnSizeChanged">
+    <DockPanel x:Name="Root">
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource Tint}" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="14,4" MinHeight="50">
+            <DockPanel>
+                <Button x:Name="StatusDetails" DockPanel.Dock="Right" Content="{l:T Status_Details}" MinHeight="40" Padding="14,4" Margin="12,0,0,0" Click="OnDetails" Visibility="Collapsed"/>
+                <TextBlock x:Name="StatusText" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="17" Foreground="{StaticResource Soft}"
+                           AutomationProperties.LiveSetting="Polite"/>
+                <StackPanel x:Name="NoticePanel" Orientation="Horizontal" Visibility="Collapsed">
+                    <l:Icon Kind="circle-check" Width="26" Height="26" Foreground="{StaticResource Green}" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="NoticeText" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <Button x:Name="NoticeAction" MinHeight="40" Padding="14,4" Margin="16,0,0,0" l:Ui.Icon="undo-2" Click="OnNoticeAction"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border x:Name="Navigation" DockPanel.Dock="Left" Width="232" Background="{StaticResource Tint}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="0,10" LastChildFill="False">
+                <RadioButton x:Name="NavInbox" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="inbox" Content="{l:T Folder_Inbox}" Click="OnNav"/>
+                <RadioButton x:Name="NavSent" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="send" Content="{l:T Folder_Sent}" Click="OnNav"/>
+                <RadioButton x:Name="NavDrafts" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="file-pen" Content="{l:T Folder_Drafts}" Click="OnNav"/>
+                <RadioButton x:Name="NavJunk" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="shield-alert" Content="{l:T Folder_Junk}" Click="OnNav"/>
+                <RadioButton x:Name="NavTrash" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="trash-2" Content="{l:T Folder_Trash}" Click="OnNav"/>
+                <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="settings" Content="{l:T Nav_Settings}" Click="OnNav"/>
+                <RadioButton x:Name="NavCalendar" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="calendar-days" Content="{l:T Nav_Calendar}" Click="OnNav"/>
+                <RadioButton x:Name="NavContacts" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="notebook-tabs" Content="{l:T Nav_Contacts}" Click="OnNav"/>
+            </DockPanel>
+        </Border>
+        <ContentControl x:Name="Page" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </DockPanel>
+</Window>

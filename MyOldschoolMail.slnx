@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MyOldschoolMail.App/MyOldschoolMail.App.csproj" />
+    <Project Path="src/MyOldschoolMail.Core/MyOldschoolMail.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MyOldschoolMail.Tests/MyOldschoolMail.Tests.csproj" />
+  </Folder>
+</Solution>

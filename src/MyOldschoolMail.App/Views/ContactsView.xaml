@@ -1,0 +1,46 @@
+<UserControl x:Class="MyOldschoolMail.App.Views.ContactsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:MyOldschoolMail.App" Background="{StaticResource Surface}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource ToolBar}">
+            <WrapPanel>
+                <Button Style="{StaticResource Tool}" Tag="main" MinWidth="124" l:Ui.Icon="user-plus" Content="{l:T Contacts_New}" Click="OnNew"/>
+                <Button x:Name="WriteButton" Style="{StaticResource Tool}" l:Ui.Icon="mail" Content="{l:T Contacts_Write}" Click="OnWrite"/>
+                <Button x:Name="EditButton" Style="{StaticResource Tool}" l:Ui.Icon="pencil" Content="{l:T Contacts_Edit}" Click="OnEdit"/>
+                <Button x:Name="DeleteButton" Style="{StaticResource Tool}" Tag="red" l:Ui.Icon="trash-2" Content="{l:T Delete}" Click="OnDelete"/>
+            </WrapPanel>
+        </Border>
+        <Border x:Name="Editor" DockPanel.Dock="Top" Background="{StaticResource Tint}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="20,4,20,18" Visibility="Collapsed">
+            <StackPanel MaxWidth="700" HorizontalAlignment="Left" MinWidth="500">
+                <TextBlock Text="{l:T Contacts_Name}" Style="{StaticResource Label}"/>
+                <TextBox x:Name="NameBox" AutomationProperties.Name="{l:T Contacts_Name}"/>
+                <TextBlock Text="{l:T Contacts_Address}" Style="{StaticResource Label}"/>
+                <TextBox x:Name="AddressBox" AutomationProperties.Name="{l:T Contacts_Address}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button Style="{StaticResource Filled}" Content="{l:T Save}" MinWidth="140" Click="OnSave"/>
+                    <Button Content="{l:T Cancel}" MinWidth="140" Margin="12,0,0,0" Click="OnCancel"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Grid>
+            <ListBox x:Name="List" SelectionChanged="OnSelect" MouseDoubleClick="OnWrite">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="21" FontWeight="SemiBold">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers><DataTrigger Binding="{Binding Name}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Address}" FontSize="18" Foreground="{StaticResource Soft}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="EmptyText" Text="{l:T Contacts_Empty}" Style="{StaticResource Hint}" FontSize="20" Margin="24" IsHitTestVisible="False"/>
+        </Grid>
+    </DockPanel>
+</UserControl>
