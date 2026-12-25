@@ -14,6 +14,7 @@ public partial class AboutWindow : Window
         Owner = owner;
         InitializeComponent();
         VersionText.Text = Texts.Get("Settings_Version", Version);
+        PrivacyText.Text = Texts.Get("About_Privacy") + " " + (StorePackage.IsActive ? Texts.Get("About_PrivacyStore") : Texts.Get("About_PrivacyUpdates"));
         Root.LayoutTransform = new ScaleTransform(owner.State.Scale, owner.State.Scale);
         // Auf kleinen Bildschirmen wird der Text gescrollt, die Schaltflächen bleiben sichtbar.
         Root.MaxHeight = (SystemParameters.WorkArea.Height - 90) / owner.State.Scale;
@@ -21,6 +22,7 @@ public partial class AboutWindow : Window
     }
 
     private void OnWebsite(object sender, RoutedEventArgs e) => AppState.OpenPage("https://www.myarea.at");
+    private void OnPrivacy(object sender, RoutedEventArgs e) => AppState.OpenPage(BugReport.Repository + "/blob/main/docs/datenschutz.md");
     private void OnSource(object sender, RoutedEventArgs e) => AppState.OpenPage(BugReport.Repository);
 
     private void OnLicenses(object sender, RoutedEventArgs e)

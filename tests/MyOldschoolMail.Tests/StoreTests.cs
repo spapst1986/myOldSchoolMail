@@ -195,6 +195,20 @@ public sealed class StoreTests : IDisposable
     }
 
     [Fact]
+    public void Copying_a_file_in_use_takes_everything_and_changes_nothing()
+    {
+        Add("Eben erst gekommen");
+        var target = Path.Combine(_t.Folder, "neu", "mail.db");
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        var before = File.ReadAllBytes(Store.DatabasePath);
+        MailStore.CopyFile(Store.DatabasePath, target);
+        Assert.Equal(before, File.ReadAllBytes(Store.DatabasePath));
+        var copy = new MailStore(target);
+        Assert.Equal("Eben erst gekommen", Assert.Single(copy.ListMessages(MailFolderKind.Inbox, "")).Subject);
+        copy.ReleaseFile();
+    }
+
+    [Fact]
     public void Backups_with_the_old_spelling_are_still_found()
     {
         var folder = Path.Combine(_t.Folder, "Sicherung");
