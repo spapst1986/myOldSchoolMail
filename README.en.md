@@ -7,7 +7,7 @@
 A simple email program for Windows, made for people over 60: large text, large symbols, few functions, plain words.
 
 - IMAP and POP accounts, encrypted connections only (SSL/TLS or STARTTLS)
-- Inbox, sent, drafts, spam, trash, address book, search, attachments, printing
+- Inbox, sent, drafts, spam, trash, your own folders (IMAP), address book, search, attachments, printing
 - Mark as spam, block senders, and warnings about false senders such as someone posing as a bank
 - Before a link opens, it shows where the link goes and advises against signing in to a bank through an email
 - A calendar that only appears once it is switched on, without reminders

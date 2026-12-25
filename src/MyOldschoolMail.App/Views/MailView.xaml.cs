@@ -72,6 +72,10 @@ public partial class MailView : UserControl
     public void Open(MailFolderKind folder)
     {
         Folder = folder;
+        var own = Store.GetOwnFolders().FirstOrDefault(f => f.Id == folder);
+        FolderBar.Show(own != null);
+        FolderName.Text = own?.Name;
+        FolderName.ToolTip = own?.Name;
         _limit = PageSize;
         if (SearchBox.Text != "")
             SearchBox.Text = "";
@@ -149,8 +153,10 @@ public partial class MailView : UserControl
         PrintButton.Show(!draft && !narrowList && Folder != MailFolderKind.Junk);
         RestoreButton.Show(Folder == MailFolderKind.Trash && !narrowList);
         NotJunkButton.Show(Folder == MailFolderKind.Junk && !narrowList);
-        JunkButton.Show(Folder == MailFolderKind.Inbox && !narrowList);
-        BlockButton.Show(Folder == MailFolderKind.Inbox && !narrowList);
+        JunkButton.Show((Folder == MailFolderKind.Inbox || Folder.IsOwn()) && !narrowList);
+        BlockButton.Show(JunkButton.Visibility == Visibility.Visible);
+        MoveButton.Show((Folder is MailFolderKind.Inbox or MailFolderKind.Sent || Folder.IsOwn()) && !narrowList && Store.GetOwnFolders().Count > 0);
+        MoveButton.IsEnabled = open && MoveTargets().Any(t => t.Folder != Folder);
         DeleteButton.Show(!narrowList);
         EmptyButton.Show(Folder is MailFolderKind.Trash or MailFolderKind.Junk && (narrowList || BackButton.Visibility != Visibility.Visible));
         EmptyButton.IsEnabled = _rows.Count > 0 && SearchBox.Text == "";
@@ -196,7 +202,7 @@ public partial class MailView : UserControl
             if (info.Folder == MailFolderKind.Sent)
                 _others = message.Cc.Count > 0;
             _fromMe = own.Contains(info.FromAddress);
-            if (info.Folder is MailFolderKind.Inbox or MailFolderKind.Trash
+            if ((info.Folder is MailFolderKind.Inbox or MailFolderKind.Trash || info.Folder.IsOwn())
                 && SenderCheck.Check(message, Store.GetContacts(), own, Store.GetSenderRule(info.FromAddress)) is { } warning)
             {
                 SenderText.Text = warning.Text;
@@ -326,6 +332,24 @@ public partial class MailView : UserControl
         MoveOpen(MailFolderKind.Inbox);
         if (blocked)
             _shell.Notice(Texts.Get("Sender_Unblocked", address));
+    }
+
+    private void OnFolders(object sender, RoutedEventArgs e) => _shell.ShowFolders();
+
+    /// <summary>Nur Ordner desselben Kontos, denn verschoben wird auf dem Server.</summary>
+    private List<MoveTarget> MoveTargets() =>
+    [
+        .. Folder == MailFolderKind.Sent ? [] : new[] { new MoveTarget(MailFolderKind.Inbox, Texts.Get("Folder_Inbox")) },
+        .. Store.GetOwnFolders().Where(f => f.AccountId == _open?.AccountId).Select(f => new MoveTarget(f.Id, f.Name)),
+    ];
+
+    private void OnMove(object sender, RoutedEventArgs e)
+    {
+        var id = _open?.Id;
+        var target = FolderPicker.Pick(_shell, [.. MoveTargets().Where(t => t.Folder != Folder)]);
+        // Während der Frage kann der Abgleich die E-Mail oder den Ordner entfernt haben.
+        if (target != null && _open?.Id == id && MoveTargets().Contains(target))
+            MoveOpen(target.Folder, Texts.Get("Move_Done", target.Name));
     }
 
     private void OnJunk(object sender, RoutedEventArgs e) => MoveOpen(MailFolderKind.Junk, Texts.Get("Junk_Moved"));

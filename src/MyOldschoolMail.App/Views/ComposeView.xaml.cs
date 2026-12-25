@@ -75,6 +75,7 @@ public partial class ComposeView : UserControl
         if (draft.IsEmpty || SameContent(draft, _start))
             return;
         _shell.State.Composer.SaveDraft(draft);
+        _shell.State.FetchSoon();
         _shell.Notice(Texts.Get("Compose_DraftSaved"));
     }
 
@@ -87,7 +88,10 @@ public partial class ComposeView : UserControl
             && !MessageWindow.Ask(Texts.Get("Compose_DiscardTitle"), Texts.Get("Compose_DiscardText"), Texts.Get("Compose_Discard"), danger: true))
             return;
         if (_start.DraftRowId != 0)
+        {
             _shell.State.Store.DeleteForever(_start.DraftRowId);
+            _shell.State.FetchSoon();
+        }
         _done = true;
         _shell.ShowMail();
     }

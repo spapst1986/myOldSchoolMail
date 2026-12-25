@@ -54,6 +54,10 @@ namespace inbox {
     special_use = \\Sent
     auto = create
   }
+  mailbox Entwürfe {
+    special_use = \\Drafts
+    auto = create
+  }
   mailbox Papierkorb {
     special_use = \\Trash
     auto = create

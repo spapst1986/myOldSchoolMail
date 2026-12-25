@@ -37,6 +37,7 @@
                 <RadioButton x:Name="NavDrafts" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="file-pen" Content="{l:T Folder_Drafts}" Click="OnNav"/>
                 <RadioButton x:Name="NavJunk" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="shield-alert" Content="{l:T Folder_Junk}" Click="OnNav"/>
                 <RadioButton x:Name="NavTrash" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="trash-2" Content="{l:T Folder_Trash}" Click="OnNav"/>
+                <RadioButton x:Name="NavFolders" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="folders" Content="{l:T Nav_Folders}" Click="OnNav"/>
                 <RadioButton x:Name="NavReport" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="bug" Content="{l:T Report_Title}" Click="OnReport"/>
                 <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="settings" Content="{l:T Nav_Settings}" Click="OnNav"/>
                 <RadioButton x:Name="NavCalendar" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="calendar-days" Content="{l:T Nav_Calendar}" Click="OnNav"/>

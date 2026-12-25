@@ -39,7 +39,7 @@ public partial class MainWindow : Window
         // Der Bildschirm ist bei manchen Laptops kleiner als die übliche Fenstergröße.
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
-        state.MailChanged += () => { UpdateCounts(); _mail?.Refresh(); };
+        state.MailChanged += OnMailChanged;
         state.StatusChanged += UpdateStatus;
         state.SettingsChanged += ApplySettings;
         _noticeTimer.Tick += (_, _) => HideNotice();
@@ -64,8 +64,28 @@ public partial class MainWindow : Window
         _mail?.UpdateLayoutMode();
     }
 
+    private void OnMailChanged()
+    {
+        UpdateCounts();
+        if (Page.Content is FoldersView folders)
+            folders.Refresh();
+        // Der offene Ordner kann auf einem anderen Gerät gelöscht worden sein.
+        if (_mail?.Folder is { } open && open.IsOwn() && State.Store.GetOwnFolders().All(f => f.Id != open))
+        {
+            if (Page.Content == _mail)
+                ShowFolder(MailFolderKind.Inbox);
+            else
+                _mail.Open(MailFolderKind.Inbox);
+        }
+        else
+            _mail?.Refresh();
+    }
+
     private void UpdateCounts()
     {
+        var own = State.Store.GetOwnFolders();
+        NavFolders.Show(own.Count > 0);
+        SetCount(NavFolders, own.Sum(f => f.Unread));
         SetCount(NavInbox, State.Store.CountUnread(MailFolderKind.Inbox));
         SetCount(NavDrafts, State.Store.Count(MailFolderKind.Drafts));
 
@@ -110,7 +130,7 @@ public partial class MainWindow : Window
             compose.Leave();
         // Ohne Konto und beim Schreiben lenkt die Navigation nur ab.
         Navigation.Show(page is not ComposeView && State.Store.GetAccounts().Count > 0);
-        foreach (var other in _folders.Keys.Concat([NavContacts, NavCalendar, NavGames, NavSettings]))
+        foreach (var other in _folders.Keys.Concat([NavFolders, NavContacts, NavCalendar, NavGames, NavSettings]))
             other.IsChecked = other == nav;
         _nav = nav;
         Page.Content = page;
@@ -121,7 +141,7 @@ public partial class MainWindow : Window
     {
         _mail ??= new MailView(this);
         _mail.Open(folder);
-        SetPage(_mail, _folders.First(f => f.Value == folder).Key);
+        SetPage(_mail, folder.IsOwn() ? NavFolders : _folders.First(f => f.Value == folder).Key);
         UpdateCounts();
     }
 
@@ -133,6 +153,8 @@ public partial class MainWindow : Window
             return;
         SetPage(new ComposeView(this, draft ?? new Draft { AccountId = first.Id }), null);
     }
+
+    public void ShowFolders() => SetPage(new FoldersView(this), NavFolders);
 
     public void ShowGames() => SetPage(new GamesView(this), NavGames);
 
@@ -149,6 +171,8 @@ public partial class MainWindow : Window
         var nav = (RadioButton)sender;
         if (_folders.TryGetValue(nav, out var folder))
             ShowFolder(folder);
+        else if (nav == NavFolders)
+            ShowFolders();
         else if (nav == NavContacts)
             SetPage(new ContactsView(this), nav);
         else if (nav == NavCalendar)

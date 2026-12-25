@@ -124,6 +124,136 @@ public sealed class SyncTests : IDisposable
         Assert.Contains("Ende", smtp.Messages.Single());
     }
 
+    private MailFolderKind Own(string name) => Store.GetOwnFolders().Single(f => f.Name == name).Id;
+
+    [ServerFact]
+    public async Task Own_folders_are_shown_and_synced_in_both_directions()
+    {
+        var a = Store.SaveAccount(Mails.Account(_user));
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        await other.CreateAsync("Familie");
+        await other.CreateAsync("Reisen.Kroatien");
+        await other.CreateAsync("Familie.Gesendet");
+        await other.DeliverAsync(Mails.Raw("Taufe"), "Familie");
+        await other.DeliverAsync(Mails.Raw("Rechnung"));
+        await Sync(a);
+        // „Reisen“ ist auf dem Server nur eine Zwischenebene ohne E-Mails.
+        Assert.Equal(["Familie", "Familie › Gesendet", "Reisen › Kroatien"], Store.GetOwnFolders().Select(f => f.Name));
+        Assert.Equal(["Taufe"], Subjects(Own("Familie")));
+        Assert.Equal(1, Store.GetOwnFolders()[0].Unread);
+
+        // Am anderen Gerät gelesen und etwas Neues abgelegt.
+        await (await other.OpenAsync("Familie")).AddFlagsAsync(0, MessageFlags.Seen, true);
+        await Sync(a);
+        Assert.True(Store.ListMessages(Own("Familie")).Single().IsRead);
+        await other.DeliverAsync(Mails.Raw("Hochzeit"), "Familie");
+        await Sync(a);
+        Assert.Equal(["Hochzeit", "Taufe"], Subjects(Own("Familie")).Order());
+
+        // Hier verschoben: vom Posteingang in den Ordner, von dort in einen anderen und in den Papierkorb.
+        Store.Move(Store.ListMessages(MailFolderKind.Inbox).Single().Id, Own("Reisen › Kroatien"));
+        Store.Move(Store.ListMessages(Own("Familie")).Single(m => m.Subject == "Taufe").Id, MailFolderKind.Trash);
+        await Sync(a);
+        await Sync(a);
+        Assert.Equal(["Rechnung"], await other.SubjectsAsync("Reisen.Kroatien"));
+        Assert.Equal(["Rechnung"], Subjects(Own("Reisen › Kroatien")));
+        Assert.Equal(["Hochzeit"], await other.SubjectsAsync("Familie"));
+        Assert.Equal(["Taufe"], await other.SubjectsAsync("Papierkorb"));
+        Assert.Empty(await other.SubjectsAsync("INBOX"));
+        Assert.Empty(Store.GetPending(a.Id));
+
+        // Am anderen Gerät den ganzen Ordner gelöscht.
+        await other.DeleteAsync("Familie");
+        await Sync(a);
+        Assert.DoesNotContain("Familie", Store.GetOwnFolders().Select(f => f.Name));
+    }
+
+    [ServerFact]
+    public async Task An_unchanged_folder_is_skipped_until_something_happens_there()
+    {
+        var a = Store.SaveAccount(Mails.Account(_user));
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        await other.CreateAsync("Familie");
+        await other.DeliverAsync(Mails.Raw("Taufe"), "Familie");
+        await Sync(a);
+        var state = Store.GetOwnFolders().Single().State;
+        Assert.NotEqual("", state);
+        // Eine von Hand entfernte Kennung bliebe nur stehen, wenn der Ordner wirklich übersprungen wird.
+        Store.EnsureValidity(a.Id, Own("Familie"), 1);
+        await Sync(a);
+        Assert.Empty(Store.GetUids(a.Id, Own("Familie")));
+        await other.DeliverAsync(Mails.Raw("Hochzeit"), "Familie");
+        await Sync(a);
+        Assert.Equal(2, Store.GetUids(a.Id, Own("Familie")).Count);
+        Assert.Equal(["Hochzeit", "Taufe"], Subjects(Own("Familie")).Order());
+        Assert.NotEqual(state, Store.GetOwnFolders().Single().State);
+    }
+
+    [ServerFact]
+    public async Task Drafts_are_on_the_server_and_can_be_continued_on_both_sides()
+    {
+        using var smtp = new SmtpSink();
+        var a = Store.SaveAccount(Mails.Account(_user, smtpPort: smtp.Port));
+        var composer = new MailComposer(Store);
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        var id = composer.SaveDraft(new() { AccountId = a.Id, To = "Eva, halb get", Subject = "eins", Body = "Servus" });
+        await Sync(a);
+        await Sync(a);
+        Assert.Equal(["eins"], await other.SubjectsAsync("Entwürfe"));
+        Assert.True((await (await other.OpenAsync("Entwürfe")).FetchAsync(0, 0, MessageSummaryItems.Flags))[0].Flags!.Value.HasFlag(MessageFlags.Draft));
+        Assert.Equal(id, Store.ListMessages(MailFolderKind.Drafts).Single().Id);
+
+        // Weitergeschrieben ersetzt den alten Stand, zweimal zwischen zwei Abgleichen ebenso.
+        id = composer.SaveDraft(composer.OpenDraft(id) with { Subject = "zwei" });
+        var draft = composer.OpenDraft(composer.SaveDraft(composer.OpenDraft(id) with { Subject = "drei" }));
+        Assert.Equal("Eva, halb get", draft.To);
+        await Sync(a);
+        await Sync(a);
+        Assert.Equal(["drei"], await other.SubjectsAsync("Entwürfe"));
+        Assert.Equal(["drei"], Subjects(MailFolderKind.Drafts));
+
+        // Am anderen Gerät begonnen, hier fertig geschrieben und gesendet.
+        await other.DeliverAsync(Mails.Raw("vom Handy", "Text vom Handy"), "Entwürfe");
+        await Sync(a);
+        var phone = Store.ListMessages(MailFolderKind.Drafts).Single(m => m.Subject == "vom Handy");
+        Assert.True(phone.IsRead);
+        draft = composer.OpenDraft(phone.Id);
+        Assert.Equal(("Hans <hans@test.at>", "Text vom Handy"), (draft.To, draft.Body.Trim()));
+        await composer.SendAsync(draft, "geheim");
+        await Sync(a);
+        Assert.Equal(["drei"], await other.SubjectsAsync("Entwürfe"));
+        Assert.Equal(["vom Handy"], await other.SubjectsAsync("Gesendet"));
+
+        // Verworfen: in den Papierkorb und zurückgeholt, dann endgültig gelöscht.
+        id = Store.ListMessages(MailFolderKind.Drafts).Single().Id;
+        Store.Move(id, MailFolderKind.Trash);
+        await Sync(a);
+        Assert.Equal(["drei"], await other.SubjectsAsync("Papierkorb"));
+        Store.Move(id, MailFolderKind.Drafts);
+        await Sync(a);
+        Assert.Equal(["drei"], await other.SubjectsAsync("Entwürfe"));
+        Store.DeleteForever(id);
+        await Sync(a);
+        Assert.Empty(await other.SubjectsAsync("Entwürfe"));
+        Assert.Empty(Subjects(MailFolderKind.Drafts));
+        Assert.Empty(Store.GetPending(a.Id));
+    }
+
+    [ServerFact]
+    public async Task A_restored_backup_does_not_double_drafts()
+    {
+        var a = Store.SaveAccount(Mails.Account(_user));
+        new MailComposer(Store).SaveDraft(new() { AccountId = a.Id, Subject = "eins" });
+        var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "s"), DateTime.Now);
+        await Sync(a);
+        _t.Store = BackupService.Restore(Store, backup.Path);
+        await Sync(a);
+        await Sync(a);
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        Assert.Equal(["eins"], await other.SubjectsAsync("Entwürfe"));
+        Assert.Equal(["eins"], Subjects(MailFolderKind.Drafts));
+    }
+
     [Fact]
     public async Task A_refused_recipient_is_named_and_nothing_counts_as_sent()
     {

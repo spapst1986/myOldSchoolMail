@@ -474,4 +474,11 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_StatisticsText" xml:space="preserve"><value>Finished games are counted. Bummerl are the ones you received yourself.</value></data>
   <data name="Schnapsen_SitsOut" xml:space="preserve"><value>sits out</value></data>
   <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Card points: {0} to {1}</value></data>
+  <data name="Nav_Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="Folders_Title" xml:space="preserve"><value>My folders</value></data>
+  <data name="Folders_Text" xml:space="preserve"><value>These folders are kept by your email provider and are the same on all your devices.</value></data>
+  <data name="Folders_All" xml:space="preserve"><value>All folders</value></data>
+  <data name="Bar_Move" xml:space="preserve"><value>Move</value></data>
+  <data name="Move_Pick" xml:space="preserve"><value>Which folder?</value></data>
+  <data name="Move_Done" xml:space="preserve"><value>Moved to “{0}”.</value></data>
 </root>

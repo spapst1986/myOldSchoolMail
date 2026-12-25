@@ -32,6 +32,7 @@
                 <Button x:Name="PrintButton" Style="{StaticResource Tool}" l:Ui.Icon="printer" Content="{l:T Bar_Print}" Click="OnPrint"/>
                 <Button x:Name="RestoreButton" Style="{StaticResource Tool}" l:Ui.Icon="archive-restore" Content="{l:T Bar_Restore}" Click="OnRestore"/>
                 <Button x:Name="NotJunkButton" Style="{StaticResource Tool}" l:Ui.Icon="inbox" Content="{l:T Bar_NotJunk}" Click="OnNotJunk"/>
+                <Button x:Name="MoveButton" Style="{StaticResource Tool}" l:Ui.Icon="folder-input" Content="{l:T Bar_Move}" Click="OnMove"/>
                 <Button x:Name="JunkButton" Style="{StaticResource Tool}" l:Ui.Icon="shield-alert" Content="{l:T Bar_Junk}" Click="OnJunk"/>
                 <Button x:Name="BlockButton" Style="{StaticResource Tool}" l:Ui.Icon="ban" ToolTip="{l:T Bar_BlockTip}" Click="OnBlock"/>
                 <Button x:Name="DeleteButton" Style="{StaticResource Tool}" Tag="red" l:Ui.Icon="trash-2" Content="{l:T Bar_Delete}" Click="OnDelete"/>
@@ -45,6 +46,11 @@
             </Grid.ColumnDefinitions>
             <Border x:Name="ListPane" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
                 <DockPanel>
+                    <DockPanel x:Name="FolderBar" DockPanel.Dock="Top" Margin="12,10,12,0">
+                        <Button DockPanel.Dock="Right" Content="{l:T Folders_All}" l:Ui.Icon="folders" MinHeight="42" Padding="12,4" Margin="8,0,0,0" Click="OnFolders"/>
+                        <l:Icon Kind="folder" Width="28" Height="28" Foreground="{StaticResource Blue}" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="FolderName" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="12,10">
                         <Button x:Name="ClearSearch" DockPanel.Dock="Right" l:Ui.Icon="x" AutomationProperties.Name="{l:T Search_Clear}" ToolTip="{l:T Search_Clear}"
                                 Padding="10,8" Margin="8,0,0,0" Click="OnClearSearch" Visibility="Collapsed"/>

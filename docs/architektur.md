@@ -18,6 +18,12 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
   überträgt sie. „Rückgängig“ vor dem Abgleich streicht den Eintrag einfach wieder.
 - IMAP: E-Mails ohne Server-Kennung (gesendet, verschoben) werden über die Message-ID zugeordnet, damit nichts doppelt erscheint.
   Was am Server fehlt, wird auch lokal entfernt.
+- Eigene Ordner stehen in der Tabelle `folders`. Ihre Nummern beginnen bei 100 und gelten überall als `MailFolderKind`, deshalb
+  brauchen Verschieben, Löschen und Abgleich keine Sonderfälle. `folders.state` hält den letzten Stand des Servers (Anzahl,
+  nächste Kennung, ungelesen); stimmt er noch, wird der Ordner übersprungen. Wer lokal etwas ändert, das der Server nie
+  erfährt, muss `state` leeren. Verschwindet ein Ordner auf dem Server, verschwindet er auch hier.
+- Entwürfe liegen bei IMAP auch auf dem Server. Jedes Speichern ist dort eine neue E-Mail, die alte wird gelöscht.
+- Gmail archiviert, was man außerhalb des Papierkorbs löscht. Endgültiges Löschen geht dort deshalb über den Papierkorb.
 - POP: `pop_seen` merkt sich Abgeholtes. Der Papierkorb ist nur lokal; endgültiges Löschen wirkt auch auf dem Server.
 - Nach einer Wiederherstellung steht `keep_local` auf 1. Sonst würde der nächste Abgleich gerade die E-Mails wieder
   entfernen, die man zurückholen wollte.

@@ -101,7 +101,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; DROP TABLE sudoku; DROP TABLE schnapsen; PRAGMA user_version=1;";
+            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; PRAGMA user_version=1;";
             cmd.ExecuteNonQuery();
         }
         var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "Sicherung"), new DateTime(2026, 12, 24));
@@ -126,12 +126,51 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "DROP TABLE sudoku; DROP TABLE schnapsen; PRAGMA user_version=3;";
+            cmd.CommandText = "DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; PRAGMA user_version=3;";
             cmd.ExecuteNonQuery();
         }
         _t.Store = new MailStore(Store.DatabasePath);
         Assert.Single(Store.GetSenders(SenderRule.Blocked));
         Assert.Equal(4, Store.GetSudokuStatistics().Count);
+    }
+
+    [Fact]
+    public void Drafts_from_version_0_6_are_uploaded_once()
+    {
+        Add("Angefangen", uid: null, MailFolderKind.Drafts);
+        var pop = Store.SaveAccount(Mails.Account("pop", IncomingKind.Pop));
+        Store.AddMessage(pop.Id, MailFolderKind.Drafts, null, Mails.Raw("bleibt hier"), true);
+        using (var con = new SqliteConnection($"Data Source={Store.DatabasePath}"))
+        {
+            con.Open();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "DROP TABLE folders; PRAGMA user_version=5;";
+            cmd.ExecuteNonQuery();
+        }
+        _t.Store = new MailStore(Store.DatabasePath);
+        _t.Store = new MailStore(Store.DatabasePath);
+        Assert.Equal(PendingKind.Append, Assert.Single(Store.GetPending(_account.Id)).Kind);
+        Assert.Empty(Store.GetPending(pop.Id));
+    }
+
+    [Fact]
+    public void A_folder_that_vanished_on_the_server_takes_its_mails_but_not_those_still_on_their_way()
+    {
+        Store.SetOwnFolders(_account.Id, [("Familie", "Familie"), ("Reisen", "Reisen")]);
+        var (family, travel) = (Store.GetOwnFolders()[0].Id, Store.GetOwnFolders()[1].Id);
+        Assert.True(family.IsOwn() && travel.IsOwn());
+        Add("alt", folder: family);
+        Add("Hotel", folder: travel);
+        Store.Move(Add("unterwegs", uid: "8"), family);
+
+        Store.SetOwnFolders(_account.Id, [("Reisen", "Reisen"), ("Neu", "Neu")]);
+
+        Assert.Equal(["Neu", "Reisen"], Store.GetOwnFolders().Select(f => f.Name));
+        Assert.DoesNotContain(family, Store.GetOwnFolders().Select(f => f.Id));
+        Assert.Empty(Store.ListMessages(family));
+        Assert.Single(Store.ListMessages(travel));
+        // Ohne den Auftrag holt der nächste Abgleich sie wieder in den Posteingang.
+        Assert.Empty(Store.GetPending(_account.Id));
     }
 
     [Fact]

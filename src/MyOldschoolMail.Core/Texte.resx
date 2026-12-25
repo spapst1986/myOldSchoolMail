@@ -474,4 +474,11 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_StatisticsText" xml:space="preserve"><value>Gezählt werden fertige Partien. Bummerl sind die, die Sie selbst bekommen haben.</value></data>
   <data name="Schnapsen_SitsOut" xml:space="preserve"><value>setzt aus</value></data>
   <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Augen: {0} zu {1}</value></data>
+  <data name="Nav_Folders" xml:space="preserve"><value>Ordner</value></data>
+  <data name="Folders_Title" xml:space="preserve"><value>Eigene Ordner</value></data>
+  <data name="Folders_Text" xml:space="preserve"><value>Diese Ordner liegen bei Ihrem E-Mail-Anbieter und sind auf allen Ihren Geräten gleich.</value></data>
+  <data name="Folders_All" xml:space="preserve"><value>Alle Ordner</value></data>
+  <data name="Bar_Move" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="Move_Pick" xml:space="preserve"><value>In welchen Ordner?</value></data>
+  <data name="Move_Done" xml:space="preserve"><value>Verschoben nach „{0}“.</value></data>
 </root>

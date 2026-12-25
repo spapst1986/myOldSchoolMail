@@ -8,7 +8,7 @@ Ein einfaches E-Mail-Programm für Windows, gemacht für Menschen ab 60: große 
 wenige Funktionen, klare Texte.
 
 - IMAP- und POP-Konten, Verbindung nur verschlüsselt (SSL/TLS oder STARTTLS)
-- Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, Adressbuch, Suche, Anhänge, Drucken
+- Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, eigene Ordner (IMAP), Adressbuch, Suche, Anhänge, Drucken
 - Spam markieren, Absender sperren und Warnung bei falschen Absendern, z. B. einer angeblichen Bank
 - Kalender, der nur erscheint, wenn man ihn in den Einstellungen einschaltet; ohne Erinnerungen
 - Hinweis vor jedem Link, wohin er führt, und dass man sich bei Banken nie über einen Link anmelden soll
@@ -37,7 +37,9 @@ Beim Deinstallieren bleiben die E-Mails erhalten, sie liegen in einem eigenen Or
 
 ## Noch nicht möglich
 
-- Eigene Ordner auf dem IMAP-Server werden nicht angezeigt. Entwürfe liegen nur auf dem Computer.
+- Eigene Ordner lassen sich nicht im Programm anlegen, umbenennen oder löschen.
+- Blindkopie-Empfänger (Bcc) in Entwürfen, die ein anderes Programm begonnen hat, werden nicht übernommen.
+- Bei POP-Konten liegt außer dem Posteingang alles nur auf dem Computer, weil POP keine Ordner kennt.
 
 ## Entwickeln
 
