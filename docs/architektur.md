@@ -31,5 +31,16 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 
 ## Serverdaten
 
-`Providers` kennt GMX, WEB.DE, A1, T-Online, Gmail, iCloud und Yahoo. Für andere Adressen wird der Teil nach dem @ bei der
+`Providers` kennt GMX, WEB.DE, A1, T-Online, Gmail, iCloud, Yahoo und Microsoft. Für andere Adressen wird der Teil nach dem @ bei der
 Mozilla-Datenbank `autoconfig.thunderbird.net` abgefragt, danach werden übliche Servernamen versucht.
+
+## Microsoft-Konten
+
+`MicrosoftSignIn` meldet über den Browser an (OAuth 2.0 mit PKCE, Rückweg über `http://localhost`). Statt des Passworts liegt
+der Schlüssel (Refresh Token) DPAPI-verschlüsselt in der Datenbank. `AppState.SecretForAsync` holt damit den etwa eine Stunde
+gültigen Zugang. Einrichtung: [microsoft-anmeldung.md](microsoft-anmeldung.md).
+
+Outlook.com legt Gesendetes selbst ab und kann die Message-ID dabei ändern. Deshalb lädt das Programm dort keine Kopie hoch
+und ordnet notfalls über Betreff und Zeit zu.
+
+Gmail, iCloud und Yahoo nutzen bewusst App-Passwörter: Eine Browser-Anmeldung bei Google verlangt eine Prüfung der App durch Google.

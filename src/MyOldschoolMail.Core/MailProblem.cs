@@ -7,7 +7,7 @@ using MailKit.Security;
 
 namespace MyOldschoolMail.Core;
 
-public enum ProblemKind { Password, NoConnection, Certificate, Recipient, TooLarge, NotSupported, Server }
+public enum ProblemKind { Password, NoConnection, Certificate, Recipient, TooLarge, NotSupported, Server, AccessOff }
 
 /// <summary>Ein Fehler mit einem Text, den man ohne Technikwissen versteht.</summary>
 public sealed class MailProblem(ProblemKind kind, string message, Exception? inner = null) : Exception(message, inner)
@@ -21,8 +21,14 @@ public sealed class MailProblem(ProblemKind kind, string message, Exception? inn
             case MailProblem p:
                 return p;
             case AuthenticationException:
-                var hint = Providers.PasswordHintKey(account.Address);
-                return new(ProblemKind.Password, Texts.Get("Err_Password", account.Address) + (hint == null ? "" : "\n\n" + Texts.Get(hint)), ex);
+                if (account.SignIn == SignInKind.Microsoft)
+                    return new(ProblemKind.AccessOff, Texts.Get("Err_MicrosoftAccessOff"), ex);
+                var guide = Providers.FindGuide(account.Address);
+                return new(ProblemKind.Password, Texts.Get("Err_Password", account.Address) + (guide == null ? "" : "\n\n" + Texts.Get(guide.TextKey)), ex);
+            // So antwortet Outlook.com, wenn die Anmeldung stimmt, IMAP im Postfach aber ausgeschaltet ist.
+            case ImapCommandException when account.SignIn == SignInKind.Microsoft
+                && (ex.Message + (ex as ImapCommandException)?.ResponseText).Contains("not connected", StringComparison.OrdinalIgnoreCase):
+                return new(ProblemKind.AccessOff, Texts.Get("Err_MicrosoftAccessOff"), ex);
             case SslHandshakeException:
                 return new(ProblemKind.Certificate, Texts.Get("Err_Certificate"), ex);
             case SmtpCommandException { ErrorCode: SmtpErrorCode.RecipientNotAccepted } s:

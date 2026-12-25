@@ -2,7 +2,8 @@ using System.Xml.Linq;
 
 namespace MyOldschoolMail.Core;
 
-public sealed record ProviderSettings(ServerAddress? Imap, ServerAddress? Pop, ServerAddress Smtp, bool UserIsLocalPart = false)
+public sealed record ProviderSettings(ServerAddress? Imap, ServerAddress? Pop, ServerAddress Smtp, bool UserIsLocalPart = false,
+    SignInKind SignIn = SignInKind.Password)
 {
     public Account Apply(Account account, IncomingKind kind)
     {
@@ -16,10 +17,15 @@ public sealed record ProviderSettings(ServerAddress? Imap, ServerAddress? Pop, S
             Kind = kind,
             Incoming = (kind == IncomingKind.Imap ? Imap : Pop)!,
             Outgoing = Smtp,
+            SignIn = SignIn,
             UserName = UserIsLocalPart ? account.Address.Split('@')[0] : account.Address,
         };
     }
 }
+
+/// <summary>Was man beim Anbieter tun muss, bevor das Passwort hier funktioniert, und die Seite dazu.</summary>
+/// <param name="IsAppPassword">Es gilt nicht das normale Passwort, sondern ein eigenes für E-Mail-Programme.</param>
+public sealed record ProviderGuide(string TextKey, string? Url, bool IsAppPassword);
 
 /// <summary>
 /// Findet zur E-Mail-Adresse die Serverdaten: erst die eingebaute Liste, dann die öffentliche Mozilla-Datenbank
@@ -28,6 +34,8 @@ public sealed record ProviderSettings(ServerAddress? Imap, ServerAddress? Pop, S
 /// </summary>
 public static class Providers
 {
+    public const string ICloudSmtp = "smtp.mail.me.com";
+
     private static ServerAddress Ssl(string host, int port) => new(host, port, Encryption.Ssl);
     private static ServerAddress Tls(string host) => new(host, 587, Encryption.StartTls);
 
@@ -44,15 +52,20 @@ public static class Providers
         (["t-online.de", "magenta.de"],
             new(Ssl("secureimap.t-online.de", 993), Ssl("securepop.t-online.de", 995), Ssl("securesmtp.t-online.de", 465))),
         (["icloud.com", "me.com", "mac.com"],
-            new(Ssl("imap.mail.me.com", 993), null, Tls("smtp.mail.me.com"))),
+            new(Ssl("imap.mail.me.com", 993), null, Tls(ICloudSmtp), UserIsLocalPart: true)),
         (["yahoo.com", "yahoo.de", "yahoo.at", "ymail.com", "rocketmail.com"],
             new(Ssl("imap.mail.yahoo.com", 993), Ssl("pop.mail.yahoo.com", 995), Ssl("smtp.mail.yahoo.com", 465))),
     ];
 
     public static string Domain(string address) => address[(address.LastIndexOf('@') + 1)..].Trim().ToLowerInvariant();
 
+    private static readonly ProviderSettings Microsoft = new(Ssl("outlook.office365.com", 993), Ssl("outlook.office365.com", 995),
+        Tls("smtp-mail.outlook.com"), SignIn: SignInKind.Microsoft);
+
     public static ProviderSettings? FindKnown(string address)
     {
+        if (NeedsMicrosoftSignIn(address))
+            return Microsoft;
         var domain = Domain(address);
         return Known.FirstOrDefault(k => k.Domains.Contains(domain)).Settings;
     }
@@ -64,15 +77,20 @@ public static class Providers
         return name is "outlook" or "hotmail" or "live" or "msn";
     }
 
-    public static string? PasswordHintKey(string address) => Domain(address) switch
+    public static ProviderGuide? FindGuide(string address) => Domain(address) switch
     {
-        "gmail.com" or "googlemail.com" => "Hint_Gmail",
-        "icloud.com" or "me.com" or "mac.com" => "Hint_AppPassword",
-        var d when d.StartsWith("yahoo.") || d is "ymail.com" or "rocketmail.com" => "Hint_AppPassword",
-        var d when d.StartsWith("gmx.") || d is "web.de" or "email.de" => "Hint_Gmx",
-        "t-online.de" or "magenta.de" => "Hint_TOnline",
+        "gmail.com" or "googlemail.com" => new("Guide_Gmail", "https://myaccount.google.com/apppasswords", true),
+        "icloud.com" or "me.com" or "mac.com" => new("Guide_Apple", "https://account.apple.com", true),
+        var d when d.StartsWith("yahoo.") || d is "ymail.com" or "rocketmail.com" => new("Guide_Yahoo", "https://login.yahoo.com/account/security", true),
+        var d when d.StartsWith("gmx.") => new("Guide_Gmx", null, false),
+        "web.de" or "email.de" => new("Guide_Gmx", null, false),
+        "t-online.de" or "magenta.de" => new("Guide_TOnline", null, true),
         _ => null,
     };
+
+    /// <summary>Google zeigt das App-Passwort in Vierergruppen; die Abstände gehören nicht dazu.</summary>
+    public static string CleanPassword(string address, string password) =>
+        FindGuide(address)?.TextKey == "Guide_Gmail" ? string.Concat(password.Where(c => !char.IsWhiteSpace(c))) : password;
 
     public static async Task<ProviderSettings> FindAsync(string address, HttpClient http, CancellationToken ct = default)
     {

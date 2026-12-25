@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 1;
+    public const int SchemaVersion = 2;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -44,6 +44,11 @@ public sealed class MailStore
         Exec(con, "PRAGMA journal_mode=WAL");
         if (version == SchemaVersion)
             return;
+        if (version == 1)
+        {
+            Exec(con, "BEGIN; ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0; PRAGMA user_version=2; COMMIT;");
+            return;
+        }
         Exec(con, $"""
             BEGIN;
             CREATE TABLE accounts(
@@ -51,7 +56,8 @@ public sealed class MailStore
                 kind INTEGER NOT NULL,
                 in_host TEXT NOT NULL, in_port INTEGER NOT NULL, in_enc INTEGER NOT NULL,
                 out_host TEXT NOT NULL, out_port INTEGER NOT NULL, out_enc INTEGER NOT NULL,
-                password TEXT NOT NULL, leave_on_server INTEGER NOT NULL, sync_months INTEGER NOT NULL);
+                password TEXT NOT NULL, leave_on_server INTEGER NOT NULL, sync_months INTEGER NOT NULL,
+                sign_in INTEGER NOT NULL DEFAULT 0);
             CREATE TABLE messages(
                 id INTEGER PRIMARY KEY,
                 account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
@@ -101,6 +107,7 @@ public sealed class MailStore
         ProtectedPassword = r.GetString(11),
         LeaveOnServer = r.GetBoolean(12),
         SyncMonths = r.GetInt32(13),
+        SignIn = (SignInKind)r.GetInt32(14),
     });
 
     public Account SaveAccount(Account a)
@@ -110,23 +117,27 @@ public sealed class MailStore
             ("$dn", a.DisplayName), ("$ad", a.Address), ("$un", a.UserName), ("$k", (int)a.Kind),
             ("$ih", a.Incoming.Host), ("$ip", a.Incoming.Port), ("$ie", (int)a.Incoming.Encryption),
             ("$oh", a.Outgoing.Host), ("$op", a.Outgoing.Port), ("$oe", (int)a.Outgoing.Encryption),
-            ("$pw", a.ProtectedPassword), ("$ls", a.LeaveOnServer), ("$sm", a.SyncMonths), ("$id", a.Id),
+            ("$pw", a.ProtectedPassword), ("$ls", a.LeaveOnServer), ("$sm", a.SyncMonths), ("$si", (int)a.SignIn), ("$id", a.Id),
         ];
         using var con = Open();
         if (a.Id == 0)
         {
             var id = (long)Scalar(con, """
-                INSERT INTO accounts(display_name,address,user_name,kind,in_host,in_port,in_enc,out_host,out_port,out_enc,password,leave_on_server,sync_months)
-                VALUES($dn,$ad,$un,$k,$ih,$ip,$ie,$oh,$op,$oe,$pw,$ls,$sm) RETURNING id
+                INSERT INTO accounts(display_name,address,user_name,kind,in_host,in_port,in_enc,out_host,out_port,out_enc,password,leave_on_server,sync_months,sign_in)
+                VALUES($dn,$ad,$un,$k,$ih,$ip,$ie,$oh,$op,$oe,$pw,$ls,$sm,$si) RETURNING id
                 """, args)!;
             return a with { Id = id };
         }
         Exec(con, """
             UPDATE accounts SET display_name=$dn,address=$ad,user_name=$un,kind=$k,in_host=$ih,in_port=$ip,in_enc=$ie,
-                out_host=$oh,out_port=$op,out_enc=$oe,password=$pw,leave_on_server=$ls,sync_months=$sm WHERE id=$id
+                out_host=$oh,out_port=$op,out_enc=$oe,password=$pw,leave_on_server=$ls,sync_months=$sm,sign_in=$si WHERE id=$id
             """, args);
         return a;
     }
+
+    /// <summary>Speichert nur den erneuerten Schlüssel, damit gleichzeitige Änderungen am Konto nicht verloren gehen.</summary>
+    public void SetSecret(long accountId, string protectedPassword) => Exec(
+        "UPDATE accounts SET password=$p WHERE id=$id", ("$p", protectedPassword), ("$id", accountId));
 
     /// <summary>Entfernt das Konto und seine lokalen E-Mails. Auf dem Server ändert sich nichts.</summary>
     public void DeleteAccount(long id) => Exec("DELETE FROM accounts WHERE id=$id", ("$id", id));
@@ -365,6 +376,21 @@ public sealed class MailStore
             UPDATE messages SET uid=$u, is_read=$r, keep_local=0 WHERE id=(
                 SELECT id FROM messages WHERE account_id=$a AND folder=$f AND uid IS NULL AND message_id=$m LIMIT 1)
             """, ("$u", uid), ("$r", isRead), ("$a", accountId), ("$f", (int)folder), ("$m", messageId)) > 0;
+    }
+
+    /// <summary>
+    /// Outlook.com legt Gesendetes selbst ab und kann dabei die Message-ID ändern. Dann zählen Betreff und Uhrzeit.
+    /// </summary>
+    public bool AdoptSent(long accountId, string uid, string? subject, DateTimeOffset? date)
+    {
+        if (date is not { } d)
+            return false;
+        using var con = Open();
+        return Exec(con, """
+            UPDATE messages SET uid=$u, keep_local=0 WHERE id=(
+                SELECT id FROM messages WHERE account_id=$a AND folder=$f AND uid IS NULL AND subject=$s AND ABS(date-$d)<=120
+                ORDER BY ABS(date-$d) LIMIT 1)
+            """, ("$u", uid), ("$a", accountId), ("$f", (int)MailFolderKind.Sent), ("$s", MessageText.OneLine(subject)), ("$d", d.ToUnixTimeSeconds())) > 0;
     }
 
     public void SetReadFromServer(long rowId, bool isRead) => Exec(

@@ -187,8 +187,8 @@ public partial class ComposeView : UserControl
         try
         {
             var state = _shell.State;
-            var password = state.PasswordFor((Account)FromBox.SelectedItem);
-            await Task.Run(() => state.Composer.SendAsync(draft, password));
+            var secret = await state.SecretForAsync((Account)FromBox.SelectedItem);
+            await Task.Run(() => state.Composer.SendAsync(draft, secret));
             _done = true;
         }
         catch (Exception ex)

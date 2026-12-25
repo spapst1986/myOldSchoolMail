@@ -229,7 +229,7 @@ public partial class MailView : UserControl
         var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk;
         if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target),
                 Texts.Get(suspicious ? "Link_OpenAnyway" : "Link_Open"), suspicious))
-            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            AppState.OpenPage(url);
     }
 
     // ---- Anhänge ----

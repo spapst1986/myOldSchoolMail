@@ -1,3 +1,4 @@
+using Microsoft.Data.Sqlite;
 using MyOldschoolMail.Core;
 
 namespace MyOldschoolMail.Tests;
@@ -89,6 +90,40 @@ public sealed class StoreTests : IDisposable
         Assert.Empty(Store.GetPending(_account.Id));
         Assert.True(File.Exists(Path.Combine(_t.Folder, "vor-wiederherstellung.db")));
         Assert.Equal([backup.Path], Directory.GetFiles(folder));
+    }
+
+    [Fact]
+    public void A_backup_from_version_0_1_can_still_be_restored()
+    {
+        Add("Wichtig");
+        // Stand vor der Microsoft-Anmeldung: die Spalte gab es noch nicht.
+        using (var con = new SqliteConnection($"Data Source={Store.DatabasePath}"))
+        {
+            con.Open();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; PRAGMA user_version=1;";
+            cmd.ExecuteNonQuery();
+        }
+        var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "Sicherung"), new DateTime(2026, 12, 24));
+
+        _t.Store = BackupService.Restore(Store, backup.Path);
+
+        var account = Assert.Single(Store.GetAccounts());
+        Assert.Equal(_account with { Id = account.Id }, account);
+        Assert.Single(Store.ListMessages(MailFolderKind.Inbox));
+        Store.SaveAccount(account with { SignIn = SignInKind.Microsoft });
+        Assert.Equal(SignInKind.Microsoft, Store.GetAccounts()[0].SignIn);
+    }
+
+    [Fact]
+    public void The_server_copy_of_a_sent_mail_is_recognised_without_its_id()
+    {
+        Add("Gruß", uid: null, MailFolderKind.Sent);
+        Assert.False(Store.AdoptSent(_account.Id, "3", "Anderer Betreff", DateTimeOffset.Now));
+        Assert.False(Store.AdoptSent(_account.Id, "3", "Gruß", DateTimeOffset.Now.AddHours(1)));
+        Assert.True(Store.AdoptSent(_account.Id, "3", "Gruß", DateTimeOffset.Now.AddSeconds(5)));
+        Assert.False(Store.AdoptSent(_account.Id, "4", "Gruß", DateTimeOffset.Now));
+        Assert.Equal("3", Assert.Single(Store.GetUids(_account.Id, MailFolderKind.Sent)).Uid);
     }
 
     [Fact]

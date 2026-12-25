@@ -9,6 +9,7 @@ public partial class AccountView : UserControl
 {
     private readonly MainWindow _shell;
     private readonly Account? _existing;
+    private CancellationTokenSource? _waiting;
 
     public AccountView(MainWindow shell, Account? existing)
     {
@@ -37,12 +38,38 @@ public partial class AccountView : UserControl
             Period0.IsChecked = existing.SyncMonths == 0;
             ShowServers(existing);
         }
-        Loaded += (_, _) => (existing == null ? (Control)NameBox : PasswordBox).Focus();
+        // Beim Weggehen darf keine Anmeldung im Hintergrund offen bleiben.
+        Unloaded += (_, _) => _waiting?.Cancel();
+        Loaded += (_, _) => (existing == null || IsMicrosoft ? (Control)NameBox : PasswordBox).Focus();
     }
 
     private string Password
     {
         get => ShowPassword.IsChecked == true ? PlainBox.Text : PasswordBox.Password;
+    }
+
+    private bool IsMicrosoft => _existing?.SignIn == SignInKind.Microsoft || (_existing == null && Providers.NeedsMicrosoftSignIn(AddressBox.Text));
+
+    /// <summary>Erklärt je nach Anbieter gleich beim Eintippen, welches Passwort gebraucht wird.</summary>
+    private void OnAddress(object sender, TextChangedEventArgs e)
+    {
+        var guide = Providers.FindGuide(AddressBox.Text);
+        GuideText.Text = IsMicrosoft ? Texts.Get("Account_MicrosoftHint") : guide != null ? Texts.Get(guide.TextKey) : "";
+        GuideBox.Show(GuideText.Text != "");
+        GuideButton.Show(guide?.Url != null);
+        Intro.Show(_existing == null && GuideText.Text == "");
+        PasswordPanel.Show(!IsMicrosoft);
+        // Bei Microsoft stehen die Server fest.
+        Manual.Show(!IsMicrosoft);
+        Servers.Show(!IsMicrosoft && Manual.IsChecked == true);
+        if (_existing == null)
+            PasswordLabel.Text = Texts.Get(guide?.IsAppPassword == true ? "Account_AppPassword" : "Account_Password");
+    }
+
+    private void OnGuide(object sender, RoutedEventArgs e)
+    {
+        if (Providers.FindGuide(AddressBox.Text)?.Url is { } url)
+            AppState.OpenPage(url);
     }
 
     private void OnShowPassword(object sender, RoutedEventArgs e)
@@ -119,8 +146,13 @@ public partial class AccountView : UserControl
     {
         var state = _shell.State;
         var account = Typed();
+        if (IsMicrosoft)
+        {
+            await GoMicrosoftAsync(account);
+            return;
+        }
         var keptPassword = _existing != null && Password == "" ? state.Vault.Unprotect(_existing.ProtectedPassword) : null;
-        var password = keptPassword ?? Password;
+        var password = keptPassword ?? Providers.CleanPassword(account.Address, Password);
         if (account.DisplayName == "" || password == "" || !MailComposer.IsAddress(account.Address))
         {
             Complain(account.Address != "" && !MailComposer.IsAddress(account.Address)
@@ -132,13 +164,7 @@ public partial class AccountView : UserControl
             Complain(Texts.Get("Account_Exists"));
             return;
         }
-        if (Providers.NeedsMicrosoftSignIn(account.Address))
-        {
-            Complain(Texts.Get("Err_Microsoft"));
-            return;
-        }
-
-        Form.IsEnabled = false;
+        Form.IsEnabled = Actions.IsEnabled = false;
         Checking.Show(true);
         try
         {
@@ -177,12 +203,101 @@ public partial class AccountView : UserControl
         }
         finally
         {
-            Form.IsEnabled = true;
+            Form.IsEnabled = Actions.IsEnabled = true;
             Checking.Show(false);
         }
         _shell.ShowFolder(MailFolderKind.Inbox);
         _ = state.FetchAsync();
     }
+
+    // ---- Microsoft ----
+
+    private async Task GoMicrosoftAsync(Account account)
+    {
+        var state = _shell.State;
+        if (account.DisplayName == "" || !MailComposer.IsAddress(account.Address))
+        {
+            Complain(account.DisplayName == "" ? Texts.Get("Account_NeedName") : Texts.Get("Compose_BadAddress", account.Address));
+            return;
+        }
+        if (_existing == null && state.Store.GetAccounts().Any(a => a.Address.Equals(account.Address, StringComparison.OrdinalIgnoreCase)))
+        {
+            Complain(Texts.Get("Account_Exists"));
+            return;
+        }
+        if (!state.Microsoft.IsConfigured)
+        {
+            Complain(Texts.Get("Err_MicrosoftNotReady"));
+            return;
+        }
+        if (_existing == null)
+            account = Providers.FindKnown(account.Address)!.Apply(account, account.Kind);
+        using var stop = _waiting = new CancellationTokenSource();
+        try
+        {
+            var login = await SignInAsync(account, stop.Token);
+            if (login == null)
+                return;
+            account = account with { UserName = login.SignedInAs, ProtectedPassword = state.Vault.Protect(login.RefreshToken) };
+            ShowWaiting(false);
+            Form.IsEnabled = Actions.IsEnabled = false;
+            Checking.Show(true);
+            await Task.Run(() => MailSync.TestAsync(account, login.AccessToken, stop.Token));
+            stop.Token.ThrowIfCancellationRequested();
+            state.RememberLogin(state.Store.SaveAccount(account).Id, login);
+        }
+        catch (OperationCanceledException) when (stop.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (Exception ex)
+        {
+            ShowWaiting(false);
+            _shell.ShowProblem(ex);
+            return;
+        }
+        finally
+        {
+            _waiting = null;
+            ShowWaiting(false);
+            Form.IsEnabled = Actions.IsEnabled = true;
+            Checking.Show(false);
+        }
+        _shell.ShowFolder(MailFolderKind.Inbox);
+        _ = state.FetchAsync();
+    }
+
+    /// <summary>Wer nur Name oder Zeitraum ändert, muss sich nicht neu anmelden, solange der alte Schlüssel gilt.</summary>
+    private async Task<MicrosoftLogin?> SignInAsync(Account account, CancellationToken ct)
+    {
+        var microsoft = _shell.State.Microsoft;
+        if (_existing != null && _shell.State.Vault.Unprotect(_existing.ProtectedPassword) is { } key)
+        {
+            try
+            {
+                return await microsoft.RenewAsync(_existing.UserName, key, ct);
+            }
+            catch (MailProblem p) when (p.Kind == ProblemKind.Password)
+            {
+                // Abgelaufen oder widerrufen: dann eben über den Browser.
+            }
+        }
+        ShowWaiting(true);
+        var login = await microsoft.SignInAsync(account.Address, uri => AppState.OpenPage(uri.AbsoluteUri), ct);
+        _shell.Activate();
+        return login.SignedInAs.Equals(account.Address, StringComparison.OrdinalIgnoreCase)
+            || MessageWindow.Ask(Texts.Get("Account_New"), Texts.Get("Err_MicrosoftOther", login.SignedInAs, account.Address), Texts.Get("Yes"))
+            ? login : null;
+    }
+
+    private void ShowWaiting(bool show)
+    {
+        Waiting.Show(show);
+        Form.Show(!show);
+        Actions.Show(!show);
+    }
+
+    private void OnStopWaiting(object sender, RoutedEventArgs e) => _waiting?.Cancel();
 
     private static ServerAddress? Server(TextBox host, TextBox port, ComboBox encryption) =>
         host.Text.Trim() != "" && int.TryParse(port.Text, out var p) && p is > 0 and < 65536 && encryption.SelectedIndex >= 0

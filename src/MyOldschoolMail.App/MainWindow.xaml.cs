@@ -75,7 +75,8 @@ public partial class MainWindow : Window
         // Bei einem falschen Passwort führt die Meldung gleich zum richtigen Konto.
         if (State.Problem is MailProblem { Kind: ProblemKind.Password } p && State.ProblemAccount is { } account)
         {
-            if (MessageWindow.Ask(Texts.Get("Problem_Title"), p.Message, Texts.Get("Problem_EnterPassword")))
+            if (MessageWindow.Ask(Texts.Get("Problem_Title"), p.Message,
+                    Texts.Get(account.SignIn == SignInKind.Microsoft ? "Problem_SignIn" : "Problem_EnterPassword")))
                 ShowAccount(account);
             return;
         }
@@ -84,7 +85,12 @@ public partial class MainWindow : Window
 
     public void ShowProblem(Exception? problem, string? title = null)
     {
-        if (problem != null)
+        if (problem is MailProblem { Kind: ProblemKind.AccessOff })
+        {
+            if (MessageWindow.Ask(title ?? Texts.Get("Problem_Title"), problem.Message, Texts.Get("OpenPage")))
+                AppState.OpenPage("https://outlook.live.com/mail/");
+        }
+        else if (problem != null)
             MessageWindow.Show(title ?? Texts.Get("Problem_Title"), problem.Message, "triangle-alert");
     }
 

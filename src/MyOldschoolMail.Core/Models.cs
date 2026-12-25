@@ -4,6 +4,8 @@ public enum MailFolderKind { Inbox = 0, Sent = 1, Drafts = 2, Junk = 3, Trash = 
 
 public enum IncomingKind { Imap = 0, Pop = 1 }
 
+public enum SignInKind { Password = 0, Microsoft = 1 }
+
 /// <summary>None gibt es nur für die Tests gegen einen lokalen Server, die Oberfläche bietet es nicht an.</summary>
 public enum Encryption { Ssl = 0, StartTls = 1, None = 2 }
 
@@ -19,7 +21,12 @@ public sealed record Account
     public ServerAddress Incoming { get; init; } = new("", 993, Encryption.Ssl);
     public ServerAddress Outgoing { get; init; } = new("", 587, Encryption.StartTls);
 
-    /// <summary>Verschlüsselt durch den <see cref="IPasswordVault"/>, nie im Klartext.</summary>
+    public SignInKind SignIn { get; init; }
+
+    /// <summary>
+    /// Passwort oder, bei Microsoft, der Schlüssel zum Erneuern des Zugangs.
+    /// Verschlüsselt durch den <see cref="IPasswordVault"/>, nie im Klartext.
+    /// </summary>
     public string ProtectedPassword { get; init; } = "";
 
     /// <summary>Nur POP: E-Mails nach dem Abholen auf dem Server lassen.</summary>

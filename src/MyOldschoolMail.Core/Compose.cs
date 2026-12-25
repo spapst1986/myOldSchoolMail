@@ -206,14 +206,14 @@ public sealed class MailComposer(MailStore store)
         return id;
     }
 
-    public async Task SendAsync(Draft d, string password, CancellationToken ct = default)
+    public async Task SendAsync(Draft d, string secret, CancellationToken ct = default)
     {
         var account = store.GetAccounts().First(a => a.Id == d.AccountId);
         var m = Build(d, account, isDraft: false);
         try
         {
             using var client = new SmtpClient { Timeout = 120_000 };
-            await MailSync.ConnectAsync(client, account.Outgoing, account.UserName, password, ct);
+            await MailSync.ConnectAsync(client, account, secret, ct);
             client.Timeout = 120_000;
             await client.SendAsync(m, ct);
             try

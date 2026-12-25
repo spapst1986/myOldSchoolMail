@@ -24,15 +24,10 @@ An: {3}</value></data>
   <data name="Err_Server" xml:space="preserve"><value>Der E-Mail-Anbieter meldet einen Fehler:
 {0}</value></data>
   <data name="Err_NoUidl" xml:space="preserve"><value>Dieser Anbieter unterstützt das Abholen mit POP nur unvollständig. Bitte richten Sie das Konto mit IMAP ein.</value></data>
-  <data name="Err_Microsoft" xml:space="preserve"><value>Microsoft erlaubt bei Outlook-, Hotmail- und Live-Adressen kein Passwort mehr in E-Mail-Programmen, sondern nur noch die Anmeldung über den Browser. Das kann dieses Programm noch nicht.</value></data>
   <data name="Err_PasswordUnreadable" xml:space="preserve"><value>Das gespeicherte Passwort für {0} ist auf diesem Computer nicht lesbar. Bitte geben Sie es neu ein.</value></data>
   <data name="Err_Unexpected" xml:space="preserve"><value>Es ist ein unerwarteter Fehler aufgetreten. Ihre E-Mails sind gespeichert. Wenn das öfter vorkommt, starten Sie das Programm bitte neu.
 
 {0}</value></data>
-  <data name="Hint_Gmail" xml:space="preserve"><value>Bei Gmail brauchen Sie ein eigenes „App-Passwort“. Sie erstellen es im Google-Konto unter Sicherheit, nachdem die Bestätigung in zwei Schritten eingeschaltet ist.</value></data>
-  <data name="Hint_AppPassword" xml:space="preserve"><value>Dieser Anbieter verlangt ein eigenes „App-Passwort“. Sie erstellen es auf der Internetseite des Anbieters unter Sicherheit.</value></data>
-  <data name="Hint_Gmx" xml:space="preserve"><value>Bei GMX und WEB.DE muss der Zugriff erst erlaubt werden: auf der Internetseite anmelden, dann E-Mail, Einstellungen, „POP3/IMAP Abruf“ einschalten.</value></data>
-  <data name="Hint_TOnline" xml:space="preserve"><value>Bei T-Online gilt hier das eigene „Passwort für E-Mail-Programme“, nicht das normale Passwort.</value></data>
   <data name="Folder_Inbox" xml:space="preserve"><value>Posteingang</value></data>
   <data name="Folder_Sent" xml:space="preserve"><value>Gesendet</value></data>
   <data name="Folder_Drafts" xml:space="preserve"><value>Entwürfe</value></data>
@@ -208,8 +203,45 @@ An: {3}</value></data>
   <data name="Account_Go" xml:space="preserve"><value>Weiter</value></data>
   <data name="Account_Checking" xml:space="preserve"><value>Zugang wird geprüft …</value></data>
   <data name="Account_NeedAll" xml:space="preserve"><value>Bitte füllen Sie Name, E-Mail-Adresse und Passwort aus.</value></data>
+  <data name="Account_NeedName" xml:space="preserve"><value>Bitte geben Sie Ihren Namen ein.</value></data>
   <data name="Account_NeedServer" xml:space="preserve"><value>Bitte füllen Sie die Server, die Ports und den Benutzernamen aus.</value></data>
   <data name="Account_Exists" xml:space="preserve"><value>Dieses Konto gibt es schon.</value></data>
   <data name="Account_KindChanged" xml:space="preserve"><value>Dieser Anbieter bietet nur die andere Art des Zugriffs an. Das Konto wurde entsprechend eingerichtet.</value></data>
   <data name="Account_Restore" xml:space="preserve"><value>Ich habe eine Sicherung</value></data>
+  <data name="Err_MicrosoftNotReady" xml:space="preserve"><value>Outlook-, Hotmail- und Live-Adressen brauchen eine Freischaltung durch Microsoft, die in dieser Version noch fehlt.</value></data>
+  <data name="Err_MicrosoftAgain" xml:space="preserve"><value>Microsoft verlangt für {0} eine neue Anmeldung.</value></data>
+  <data name="Err_MicrosoftDenied" xml:space="preserve"><value>Die Anmeldung bei Microsoft wurde abgebrochen oder abgelehnt.</value></data>
+  <data name="Err_MicrosoftAccessOff" xml:space="preserve"><value>Die Anmeldung bei Microsoft hat geklappt, aber der Zugriff für E-Mail-Programme ist in Ihrem Postfach noch ausgeschaltet.
+
+So schalten Sie ihn ein:
+1. Auf „Seite öffnen“ klicken und anmelden.
+2. Oben rechts auf das Zahnrad, dann „E-Mail“ und „Weiterleitung und IMAP“.
+3. Den Zugriff mit IMAP (oder POP) einschalten und speichern.
+
+Versuchen Sie es danach noch einmal.</value></data>
+  <data name="Err_MicrosoftOther" xml:space="preserve"><value>Sie haben sich bei Microsoft als {0} angemeldet, hier aber {1} eingegeben. Soll das Konto {0} für diese Adresse verwendet werden?</value></data>
+  <data name="Browser_Done" xml:space="preserve"><value>Fertig. Sie können dieses Fenster schließen und zu myOldschoolMail zurückkehren.</value></data>
+  <data name="Browser_Failed" xml:space="preserve"><value>Die Anmeldung hat nicht geklappt. Bitte kehren Sie zu myOldschoolMail zurück.</value></data>
+  <data name="Guide_Gmail" xml:space="preserve"><value>Google verlangt für E-Mail-Programme ein eigenes App-Passwort:
+1. Auf „Seite öffnen“ klicken und bei Google anmelden.
+2. Einen Namen eingeben, zum Beispiel „Mail“, und das Passwort erstellen.
+3. Die angezeigten 16 Zeichen hier als Passwort eingeben.
+Fehlt die Seite, schalten Sie bei Google zuerst die Bestätigung in zwei Schritten ein.</value></data>
+  <data name="Guide_Apple" xml:space="preserve"><value>Apple verlangt für E-Mail-Programme ein eigenes Passwort:
+1. Auf „Seite öffnen“ klicken und bei Apple anmelden.
+2. Unter „Anmeldung und Sicherheit“ „App-spezifische Passwörter“ wählen und eines erstellen.
+3. Das angezeigte Passwort hier eingeben.
+Dafür muss bei Apple die Zwei-Faktor-Anmeldung eingeschaltet sein.</value></data>
+  <data name="Guide_Yahoo" xml:space="preserve"><value>Yahoo verlangt für E-Mail-Programme ein eigenes App-Passwort:
+1. Auf „Seite öffnen“ klicken und bei Yahoo anmelden.
+2. Bei den externen Verbindungen ein App-Passwort erstellen, zum Beispiel mit dem Namen „Mail“.
+3. Das angezeigte Passwort hier eingeben.</value></data>
+  <data name="Guide_Gmx" xml:space="preserve"><value>Bei GMX und WEB.DE muss der Zugriff erst erlaubt werden: auf der Internetseite anmelden, dann in den E-Mail-Einstellungen „POP3/IMAP Abruf“ einschalten.</value></data>
+  <data name="Guide_TOnline" xml:space="preserve"><value>Bei T-Online gilt hier das eigene „Passwort für E-Mail-Programme“, nicht das normale Passwort.</value></data>
+  <data name="OpenPage" xml:space="preserve"><value>Seite öffnen</value></data>
+  <data name="Account_AppPassword" xml:space="preserve"><value>App-Passwort</value></data>
+  <data name="Account_MicrosoftHint" xml:space="preserve"><value>Das Passwort geben Sie gleich im Browser auf der Seite von Microsoft ein. Dieses Programm erfährt es nicht.</value></data>
+  <data name="Account_WaitBrowser" xml:space="preserve"><value>Bitte melden Sie sich jetzt im Browser an.</value></data>
+  <data name="Account_WaitBrowserText" xml:space="preserve"><value>Die Seite von Microsoft wurde geöffnet. Wenn Sie dort fertig sind, geht es hier von selbst weiter.</value></data>
+  <data name="Problem_SignIn" xml:space="preserve"><value>Neu anmelden</value></data>
 </root>

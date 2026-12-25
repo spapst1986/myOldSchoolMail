@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -32,6 +33,8 @@ public sealed class AppState
 {
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMinutes(3) };
     private readonly DispatcherTimer _soon = new() { Interval = TimeSpan.FromSeconds(4) };
+    private readonly Dictionary<long, MicrosoftLogin> _microsoftLogins = [];
+    private readonly SemaphoreSlim _renewing = new(1);
     private Task? _running;
     private bool _again;
 
@@ -39,7 +42,8 @@ public sealed class AppState
     public MailStore Store { get; private set; }
     public MailComposer Composer { get; private set; }
     public IPasswordVault Vault { get; } = new WindowsPasswordVault();
-    public HttpClient Http { get; } = new();
+    public HttpClient Http { get; } = new() { Timeout = TimeSpan.FromSeconds(30) };
+    public MicrosoftSignIn Microsoft { get; }
 
     /// <summary>E-Mails haben sich im Hintergrund geändert.</summary>
     public event Action? MailChanged;
@@ -57,6 +61,9 @@ public sealed class AppState
         Folder = folder;
         Store = new MailStore(Path.Combine(folder, "mail.db"));
         Composer = new MailComposer(Store);
+        // Zum Ausprobieren lässt sich die Kennung der App-Registrierung auch neben die EXE legen.
+        var idFile = Path.Combine(AppContext.BaseDirectory, "microsoft-id.txt");
+        Microsoft = new MicrosoftSignIn(Http, File.Exists(idFile) ? File.ReadAllText(idFile).Trim() : MicrosoftSignIn.DefaultClientId);
         _timer.Tick += (_, _) => _ = FetchAsync();
         _soon.Tick += (_, _) => { _soon.Stop(); _ = FetchAsync(); };
     }
@@ -145,8 +152,8 @@ public sealed class AppState
             });
             try
             {
-                var password = PasswordFor(account);
-                await Task.Run(() => new MailSync(Store).SyncAsync(account, password, progress));
+                var secret = await SecretForAsync(account);
+                await Task.Run(() => new MailSync(Store).SyncAsync(account, secret, progress));
             }
             catch (Exception ex)
             {
@@ -159,8 +166,39 @@ public sealed class AppState
         SetStatus(problem != null ? Texts.Get("Status_Failed") : Texts.Get("Status_Fetched", DateTime.Now.ToString("HH:mm")));
     }
 
-    public string PasswordFor(Account account) => Vault.Unprotect(account.ProtectedPassword)
-        ?? throw new MailProblem(ProblemKind.Password, Texts.Get("Err_PasswordUnreadable", account.Address));
+    /// <summary>Das Passwort oder bei Microsoft ein gültiger Zugang, der bei Bedarf erneuert wird.</summary>
+    public async Task<string> SecretForAsync(Account account)
+    {
+        var secret = Vault.Unprotect(account.ProtectedPassword);
+        if (account.SignIn != SignInKind.Microsoft)
+            return secret ?? throw new MailProblem(ProblemKind.Password, Texts.Get("Err_PasswordUnreadable", account.Address));
+
+        // Abholen und Senden können gleichzeitig kommen; erneuert wird trotzdem nur einmal.
+        await _renewing.WaitAsync();
+        try
+        {
+            if (_microsoftLogins.TryGetValue(account.Id, out var login) && login.ValidUntil > DateTimeOffset.Now.AddMinutes(5))
+                return login.AccessToken;
+            // Der Schlüssel kann seit dem Laden des Kontos erneuert worden sein.
+            var stored = Store.GetAccounts().FirstOrDefault(a => a.Id == account.Id)?.ProtectedPassword ?? account.ProtectedPassword;
+            secret = Vault.Unprotect(stored) ?? throw new MailProblem(ProblemKind.Password, Texts.Get("Err_MicrosoftAgain", account.Address));
+            login = await Microsoft.RenewAsync(account.UserName, secret);
+            RememberLogin(account.Id, login);
+            return login.AccessToken;
+        }
+        finally
+        {
+            _renewing.Release();
+        }
+    }
+
+    public void RememberLogin(long accountId, MicrosoftLogin login)
+    {
+        _microsoftLogins[accountId] = login;
+        Store.SetSecret(accountId, Vault.Protect(login.RefreshToken));
+    }
+
+    public static void OpenPage(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
     public void SetStatus(string text)
     {
@@ -202,6 +240,7 @@ public sealed class AppState
                 await running;
             var (store, backupFolder) = (Store, BackupFolder);
             Store = await Task.Run(() => BackupService.Restore(store, path));
+            _microsoftLogins.Clear();
             Composer = new MailComposer(Store);
             BackupFolder = backupFolder;
         }

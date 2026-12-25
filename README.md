@@ -9,6 +9,13 @@ wenige Funktionen, klare Texte.
 - Datensicherung in einen Ordner nach Wahl, z. B. auf einen USB-Stick, und Wiederherstellung
 - drei Schriftgrößen
 
+## E-Mail-Adressen
+
+- **GMX, WEB.DE, A1, T-Online und die meisten anderen:** Adresse und Passwort genügen, bei manchen nach einer Freigabe beim Anbieter.
+- **Gmail, iCloud, Yahoo:** mit einem App-Passwort. Das Programm erklärt die Schritte und öffnet die richtige Seite.
+- **Outlook, Hotmail, Live, MSN:** Anmeldung im Browser bei Microsoft. Dafür fehlt noch die einmalige Registrierung:
+  [docs/microsoft-anmeldung.md](docs/microsoft-anmeldung.md).
+
 ## Installation
 
 `myOldschoolMail.exe` (Windows 10 oder 11, 64 Bit) in einen Ordner kopieren und starten. Eine Installation ist nicht nötig.
@@ -17,8 +24,6 @@ Die Datei ist noch nicht signiert, deshalb fragt Windows beim ersten Start nach:
 
 ## Noch nicht möglich
 
-- **Outlook.com, Hotmail, Live:** Microsoft nimmt dort kein Passwort mehr an, nur die Anmeldung über den Browser.
-- **Gmail, iCloud, Yahoo:** nur mit einem App-Passwort des Anbieters.
 - Eigene Ordner auf dem IMAP-Server werden nicht angezeigt. Entwürfe liegen nur auf dem Computer.
 
 ## Entwickeln

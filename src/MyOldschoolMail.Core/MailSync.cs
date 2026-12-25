@@ -14,15 +14,16 @@ public sealed class MailSync(MailStore store)
     private const int MaxAttempts = 5;
     private const int BatchSize = 50;
 
+    /// <param name="secret">Das Passwort oder bei Microsoft der aktuelle Zugang.</param>
     /// <param name="progress">Meldet, wie viele E-Mails geladen sind und wie viele es insgesamt werden.</param>
     /// <returns>Anzahl der neuen, ungelesenen E-Mails im Posteingang.</returns>
-    public async Task<int> SyncAsync(Account account, string password, IProgress<(int Done, int Total)>? progress = null, CancellationToken ct = default)
+    public async Task<int> SyncAsync(Account account, string secret, IProgress<(int Done, int Total)>? progress = null, CancellationToken ct = default)
     {
         try
         {
             return account.Kind == IncomingKind.Imap
-                ? await SyncImapAsync(account, password, progress, ct)
-                : await SyncPopAsync(account, password, progress, ct);
+                ? await SyncImapAsync(account, secret, progress, ct)
+                : await SyncPopAsync(account, secret, progress, ct);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
@@ -31,15 +32,18 @@ public sealed class MailSync(MailStore store)
     }
 
     /// <summary>Prüft beim Einrichten Empfang und Versand, ohne etwas zu verändern.</summary>
-    public static async Task TestAsync(Account account, string password, CancellationToken ct = default)
+    public static async Task TestAsync(Account account, string secret, CancellationToken ct = default)
     {
         try
         {
             using IMailService incoming = account.Kind == IncomingKind.Imap ? new ImapClient() : new Pop3Client();
-            await ConnectAsync(incoming, account.Incoming, account.UserName, password, ct);
+            await ConnectAsync(incoming, account, secret, ct);
+            // Outlook.com nimmt die Anmeldung auch an, wenn der Zugriff im Postfach ausgeschaltet ist; erst das Öffnen scheitert.
+            if (incoming is ImapClient imap)
+                await imap.Inbox.OpenAsync(FolderAccess.ReadOnly, ct);
             await incoming.DisconnectAsync(true, ct);
             using var outgoing = new SmtpClient();
-            await ConnectAsync(outgoing, account.Outgoing, account.UserName, password, ct);
+            await ConnectAsync(outgoing, account, secret, ct);
             await outgoing.DisconnectAsync(true, ct);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
@@ -48,8 +52,9 @@ public sealed class MailSync(MailStore store)
         }
     }
 
-    internal static async Task ConnectAsync(IMailService client, ServerAddress server, string user, string password, CancellationToken ct)
+    internal static async Task ConnectAsync(IMailService client, Account account, string secret, CancellationToken ct)
     {
+        var server = client is SmtpClient ? account.Outgoing : account.Incoming;
         client.Timeout = 30_000;
         await client.ConnectAsync(server.Host, server.Port, server.Encryption switch
         {
@@ -59,15 +64,22 @@ public sealed class MailSync(MailStore store)
         }, ct);
         // Server ohne Anmeldung gibt es beim Senden nur im Test.
         if (client is not SmtpClient smtp || smtp.Capabilities.HasFlag(SmtpCapabilities.Authentication))
-            await client.AuthenticateAsync(user, password, ct);
+        {
+            // iCloud möchte beim Empfang meist nur den Teil vor dem @, beim Versand die ganze Adresse.
+            var user = client is SmtpClient && server.Host == Providers.ICloudSmtp ? account.Address : account.UserName;
+            if (account.SignIn == SignInKind.Microsoft)
+                await client.AuthenticateAsync(new SaslMechanismOAuth2(user, secret), ct);
+            else
+                await client.AuthenticateAsync(user, secret, ct);
+        }
     }
 
     // ---- IMAP ----
 
-    private async Task<int> SyncImapAsync(Account account, string password, IProgress<(int, int)>? progress, CancellationToken ct)
+    private async Task<int> SyncImapAsync(Account account, string secret, IProgress<(int, int)>? progress, CancellationToken ct)
     {
         using var client = new ImapClient();
-        await ConnectAsync(client, account.Incoming, account.UserName, password, ct);
+        await ConnectAsync(client, account, secret, ct);
         var folders = await FindFoldersAsync(client, ct);
         await SendPendingAsync(account, client, folders, ct);
         var fresh = 0;
@@ -132,7 +144,7 @@ public sealed class MailSync(MailStore store)
         {
             try
             {
-                await SendPendingAsync(client, folders, change, ct);
+                await SendPendingAsync(account, client, folders, change, ct);
                 store.FinishPending(change.Id);
             }
             catch (Exception ex) when (ex is ImapCommandException or MessageNotFoundException or FolderNotFoundException)
@@ -146,14 +158,14 @@ public sealed class MailSync(MailStore store)
         }
     }
 
-    private async Task SendPendingAsync(ImapClient client, Dictionary<MailFolderKind, IMailFolder> folders, PendingChange change, CancellationToken ct)
+    private async Task SendPendingAsync(Account account, ImapClient client, Dictionary<MailFolderKind, IMailFolder> folders, PendingChange change, CancellationToken ct)
     {
         if (!folders.TryGetValue(change.Source, out var source))
             return;
         if (change.Kind == PendingKind.Append)
         {
-            // Gmail legt gesendete E-Mails selbst ab; der Abgleich ordnet sie danach zu.
-            if (client.Capabilities.HasFlag(ImapCapabilities.GMailExt1) || store.GetMessage(change.MessageRowId) is not { } message)
+            // Gmail und Outlook.com legen gesendete E-Mails selbst ab; der Abgleich ordnet sie danach zu.
+            if (account.SignIn == SignInKind.Microsoft || client.Capabilities.HasFlag(ImapCapabilities.GMailExt1) || store.GetMessage(change.MessageRowId) is not { } message)
                 return;
             if (await source.AppendAsync(message, MessageFlags.Seen, ct) is { } appended)
                 store.SetUid(change.MessageRowId, change.Source, appended.Id.ToString());
@@ -242,6 +254,9 @@ public sealed class MailSync(MailStore store)
                 var read = flags.HasFlag(MessageFlags.Seen);
                 if (store.Adopt(account.Id, kind, uid, messageId, read))
                     continue;
+                if (kind == MailFolderKind.Sent && account.SignIn == SignInKind.Microsoft
+                    && store.AdoptSent(account.Id, uid, s.Envelope?.Subject, s.Envelope?.Date))
+                    continue;
                 byte[] raw;
                 try
                 {
@@ -264,10 +279,10 @@ public sealed class MailSync(MailStore store)
 
     // ---- POP ----
 
-    private async Task<int> SyncPopAsync(Account account, string password, IProgress<(int, int)>? progress, CancellationToken ct)
+    private async Task<int> SyncPopAsync(Account account, string secret, IProgress<(int, int)>? progress, CancellationToken ct)
     {
         using var client = new Pop3Client();
-        await ConnectAsync(client, account.Incoming, account.UserName, password, ct);
+        await ConnectAsync(client, account, secret, ct);
         if (client.Count > 0 && !client.Capabilities.HasFlag(Pop3Capabilities.UIDL))
             throw new MailProblem(ProblemKind.NotSupported, Texts.Get("Err_NoUidl"));
         var uids = client.Count > 0 ? await client.GetMessageUidsAsync(ct) : [];
