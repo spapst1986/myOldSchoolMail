@@ -64,17 +64,22 @@
                                 <RadioButton x:Name="Players3" GroupName="Players" Content="{l:T Schnapsen_Players3}" Click="OnOption"/>
                                 <RadioButton x:Name="Players4" GroupName="Players" Content="{l:T Schnapsen_Players4}" Click="OnOption"/>
                             </WrapPanel>
-                            <TextBlock Text="{l:T Schnapsen_Cards}" Style="{StaticResource H2}" Margin="0,10,0,12"/>
-                            <WrapPanel>
-                                <RadioButton x:Name="GermanBox" GroupName="Cards" Click="OnOption"/>
-                                <RadioButton x:Name="FrenchBox" GroupName="Cards" Click="OnOption"/>
-                            </WrapPanel>
-                            <Button Content="{l:T CardPictures_Open}" l:Ui.Icon="image" HorizontalAlignment="Left" Margin="0,4,0,0" Click="OnPictures"/>
                             <WrapPanel Margin="0,14,0,0">
                                 <Button Style="{StaticResource Filled}" Content="{l:T Schnapsen_New}" l:Ui.Icon="check" Margin="0,0,12,10" Click="OnStart"/>
                                 <Button x:Name="ContinueButton" Content="{l:T Sudoku_Continue}" l:Ui.Icon="arrow-left" Margin="0,0,0,10" Click="OnContinue"/>
                             </WrapPanel>
                             <TextBlock x:Name="ReplaceText" Text="{l:T Schnapsen_Replace}" FontSize="18" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Schnapsen_Cards}" Style="{StaticResource H2}"/>
+                            <WrapPanel>
+                                <RadioButton x:Name="GermanBox" GroupName="Cards" Click="OnOption"/>
+                                <RadioButton x:Name="OberBox" GroupName="Cards" Click="OnOption"/>
+                                <RadioButton x:Name="FrenchBox" GroupName="Cards" Click="OnOption"/>
+                            </WrapPanel>
+                            <Button Content="{l:T CardPictures_Open}" l:Ui.Icon="image" HorizontalAlignment="Left" Margin="0,4,0,0" Click="OnPictures"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Card}">

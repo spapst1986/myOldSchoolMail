@@ -26,6 +26,7 @@ public partial class SchnapsenView : UserControl
 
     private AppState State => _shell.State;
     private bool German => _options.GermanCards;
+    private CardDeck Deck => _options.Deck;
 
     public SchnapsenView(MainWindow shell)
     {
@@ -46,22 +47,23 @@ public partial class SchnapsenView : UserControl
 
     private void ShowSamples()
     {
-        GermanBox.Content = Sample(true, Texts.Get("Schnapsen_CardsGerman"));
-        FrenchBox.Content = Sample(false, Texts.Get("Schnapsen_CardsFrench"));
+        GermanBox.Content = Sample(CardDeck.German, Texts.Get("Schnapsen_CardsGerman"));
+        OberBox.Content = Sample(CardDeck.GermanOberUnter, Texts.Get("Schnapsen_CardsOber"));
+        FrenchBox.Content = Sample(CardDeck.French, Texts.Get("Schnapsen_CardsFrench"));
     }
 
     private void OnPictures(object sender, RoutedEventArgs e)
     {
-        new CardPicturesWindow(_shell, German).ShowDialog();
+        new CardPicturesWindow(_shell, Deck).ShowDialog();
         ShowSamples();
     }
 
-    private static StackPanel Sample(bool german, string name)
+    private static StackPanel Sample(CardDeck deck, string name)
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
         foreach (var rank in new[] { Cards.Ace, Cards.King, Cards.Ober, Cards.Unter })
-            panel.Children.Add(new CardFace(62) { Card = Cards.Of(rank % Cards.Suits, rank), German = german, Margin = new(0, 0, 5, 0) });
-        panel.Children.Insert(0, new TextBlock { Text = name, MinWidth = 125, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 10, 0) });
+            panel.Children.Add(new CardFace(62) { Card = Cards.Of(rank % Cards.Suits, rank), Deck = deck, Margin = new(0, 0, 5, 0) });
+        panel.Children.Insert(0, new TextBlock { Text = name, Width = 175, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 10, 0) });
         return panel;
     }
 
@@ -92,7 +94,7 @@ public partial class SchnapsenView : UserControl
     {
         var r = _options.Rules;
         (r.Players switch { 2 => Players2, 3 => Players3, _ => Players4 }).IsChecked = true;
-        (German ? GermanBox : FrenchBox).IsChecked = true;
+        (Deck switch { CardDeck.German => GermanBox, CardDeck.GermanOberUnter => OberBox, _ => FrenchBox }).IsChecked = true;
         (_options.Level switch { SchnapsenLevel.Easy => EasyBox, SchnapsenLevel.Medium => MediumBox, _ => HardBox }).IsChecked = true;
         WaitBox.IsChecked = _options.WaitAfterTrick;
         FirstTrickBox.IsChecked = _options.SeeFirstTrick;
@@ -110,7 +112,7 @@ public partial class SchnapsenView : UserControl
         TalonBox.Show(r.Players == 3);
         RingRules.Show(r.Players == 4);
         HelpBids.Show(r.Players > 2);
-        HelpText.Text = r.Players switch { 2 => Texts.Get("Schnapsen_Help2"), 3 => Texts.Get("Schnapsen_Help3"), _ => Texts.Get("Schnapsen_Help4") };
+        HelpText.Text = r.Players switch { 2 => Texts.Get("Schnapsen_Help2", CardFace.RankName(Cards.Ober, Deck)), 3 => Texts.Get("Schnapsen_Help3"), _ => Texts.Get("Schnapsen_Help4") };
         _ai = new SchnapsenAi(new Random(), _options.Level);
     }
 
@@ -119,7 +121,9 @@ public partial class SchnapsenView : UserControl
         static bool On(System.Windows.Controls.Primitives.ToggleButton b) => b.IsChecked == true;
         _options = new()
         {
-            GermanCards = On(GermanBox),
+            GermanCards = !On(FrenchBox),
+            // Bei französischen Karten bleibt die Wahl für später erhalten.
+            OberAndUnter = On(OberBox) || (On(FrenchBox) && _options.OberAndUnter),
             Level = On(EasyBox) ? SchnapsenLevel.Easy : On(MediumBox) ? SchnapsenLevel.Medium : SchnapsenLevel.Hard,
             WaitAfterTrick = On(WaitBox),
             SeeFirstTrick = On(FirstTrickBox),
@@ -204,7 +208,7 @@ public partial class SchnapsenView : UserControl
         game.Apply(action);
         _said[player] = action.Move switch
         {
-            SchnapsenMove.Trump when action.Value == 4 => Texts.Get("Schnapsen_SayTurned", CardFace.CardName(game.Turned, German)),
+            SchnapsenMove.Trump when action.Value == 4 => Texts.Get("Schnapsen_SayTurned", CardFace.CardName(game.Turned, Deck)),
             SchnapsenMove.Trump => Texts.Get("Schnapsen_SayTrump", CardFace.SuitName(game.Trump, German)),
             SchnapsenMove.Bid => action.Value == 0 ? player == game.Forehand && game.Contract == Contract.Normal ? ContractName(Contract.Normal) : Texts.Get("Schnapsen_Pass") : ContractName((Contract)action.Value),
             SchnapsenMove.Discard => Texts.Get("Schnapsen_SayDiscarded"),
@@ -343,8 +347,8 @@ public partial class SchnapsenView : UserControl
             // Die zweite Karte einer Ansage liegt offen neben dem Spieler.
             for (var i = 0; i < shown.Count; i++)
             {
-                var card = new CardFace(62) { Card = shown[i], German = German, ToolTip = CardFace.CardName(shown[i], German) };
-                AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(shown[i], German));
+                var card = new CardFace(62) { Card = shown[i], Deck = Deck, ToolTip = CardFace.CardName(shown[i], Deck) };
+                AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(shown[i], Deck));
                 var (cx, cy) = SeatOf(p) switch { 1 => (222, 22 + i * 100), 2 => (596 + i * 68, 10), _ => (678, 22 + i * 100) };
                 Put(card, cx, cy);
             }
@@ -354,8 +358,8 @@ public partial class SchnapsenView : UserControl
 
         if (hand is { Players: 2, TalonLeft: > 0 })
         {
-            var open = new CardFace(78) { Card = hand.Talon[^1], German = German };
-            AutomationProperties.SetName(open, CardFace.CardName(hand.Talon[^1], German));
+            var open = new CardFace(78) { Card = hand.Talon[^1], Deck = Deck };
+            AutomationProperties.SetName(open, CardFace.CardName(hand.Talon[^1], Deck));
             if (hand.ClosedBy < 0)
                 Put(open, 195, 110);
             if (hand.TalonLeft > 1)
@@ -373,8 +377,8 @@ public partial class SchnapsenView : UserControl
             if (trick[p] < 0 || ended && p == 0)
                 continue;
             var (x, y) = SeatOf(p) switch { 1 => (305, 130), 2 => (402, 122), 3 => (596, 130), _ => (499, 155) };
-            var card = new CardFace(88) { Card = trick[p], German = German };
-            AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(trick[p], German));
+            var card = new CardFace(88) { Card = trick[p], Deck = Deck };
+            AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(trick[p], Deck));
             // Der Stich gehört sichtbar dem Gewinner.
             if (_shownTrick != null && p == hand.LastWinner)
                 Put(new Border { Width = 98, Height = 88 * 1.56 + 10, CornerRadius = new(11), Background = (Brush)FindResource("BlueTint") }, x, y - 5);
@@ -433,8 +437,8 @@ public partial class SchnapsenView : UserControl
             for (var p = 0; p < trick.Cards.Length; p++)
                 if (trick.Cards[p] >= 0)
                 {
-                    var card = new CardFace(60) { Card = trick.Cards[p], German = German, Margin = new(0, 0, 2, 0) };
-                    AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(trick.Cards[p], German));
+                    var card = new CardFace(60) { Card = trick.Cards[p], Deck = Deck, Margin = new(0, 0, 2, 0) };
+                    AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(trick.Cards[p], Deck));
                     cards.Children.Add(card);
                 }
             TricksList.Children.Add(cards);
@@ -482,11 +486,11 @@ public partial class SchnapsenView : UserControl
             var button = new Button
             {
                 Style = (Style)FindResource("PlayingCard"),
-                Content = new CardFace(98) { Card = card, German = German },
+                Content = new CardFace(98) { Card = card, Deck = Deck },
                 Margin = new(3, chosen ? 0 : 14, 3, chosen ? 14 : 0),
                 Opacity = mine && (legal & (1 << card)) == 0 ? 0.5 : 1,
             };
-            AutomationProperties.SetName(button, CardFace.CardName(card, German));
+            AutomationProperties.SetName(button, CardFace.CardName(card, Deck));
             button.Click += (_, _) => OnCard(card, mine, discarding);
             HandPanel.Children.Add(button);
         }
