@@ -13,7 +13,7 @@ namespace MyOldschoolMail.App;
 /// </summary>
 public static class DefaultMailApp
 {
-    private const string Name = "myOldschoolMail";
+    private const string Name = "myOldSchoolMail";
     private const string ProgId = "MyArea.myOldschoolMail.mailto";
     private const string ClassKey = @"Software\Classes\" + ProgId;
     private const string AppKey = @"Software\MyArea.at\myOldschoolMail";
@@ -53,7 +53,11 @@ public static class DefaultMailApp
             links.SetValue("mailto", ProgId);
         }
         using (var key = Registry.CurrentUser.CreateSubKey(ListKey))
+        {
+            // Sonst behielte Windows die alte Schreibweise „myOldschoolMail“.
+            key.DeleteValue(Name, throwOnMissingValue: false);
             key.SetValue(Name, AppKey + @"\Capabilities");
+        }
         SHChangeNotify(AssocChanged, 0, 0, 0);
     }
 

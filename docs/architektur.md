@@ -6,6 +6,11 @@
 | `src/MyOldschoolMail.App` | WPF-Oberfläche; ein Fenster, die Seiten liegen in `Views` |
 | `tests/MyOldschoolMail.Tests` | Tests für Core, dazu Prüfungen auf fehlende Texte und Symbole |
 
+## Schreibweise
+
+Das Programm heißt `myOldSchoolMail`. Bis 0.10.0 war das „s“ klein. Projekte, EXE, Datenordner, Velopack-Kennung und die Einträge in der
+Registrierung heißen absichtlich weiter `myOldschoolMail`, damit vorhandene Installationen, Updates und Daten weiter funktionieren.
+
 ## Daten
 
 Alles liegt in einer SQLite-Datei: `%LOCALAPPDATA%\myOldschoolMail\mail.db`. E-Mails werden im Original gespeichert.

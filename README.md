@@ -1,6 +1,6 @@
 <img src="assets/logo.png" width="120" alt="">
 
-# myOldschoolMail
+# myOldSchoolMail
 
 [English](README.en.md)
 
@@ -31,7 +31,7 @@ Herausgeber ist [MyArea.at](https://www.myarea.at). Das Programm ist kostenlos u
 ## Installation
 
 Das Installationsprogramm `MyArea.MyOldschoolMail-win-Setup.exe` (Windows 10 oder 11, 64 Bit) von den
-[Releases](https://github.com/spapst1986/myoldschoolmail/releases) laden und starten. Es braucht keine Administratorrechte.
+[Releases](https://github.com/spapst1986/myOldSchoolMail/releases) laden und starten. Es braucht keine Administratorrechte.
 Die Datei ist noch nicht signiert, deshalb fragt Windows nach: „Weitere Informationen“, dann „Trotzdem ausführen“.
 Beim Deinstallieren bleiben die E-Mails erhalten, sie liegen in einem eigenen Ordner.
 
@@ -56,7 +56,7 @@ Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version ver�
 
 ## Fehler melden
 
-Im Programm links unten auf „Fehler melden“ oder direkt unter [Issues](https://github.com/spapst1986/myoldschoolmail/issues).
+Im Programm links unten auf „Fehler melden“ oder direkt unter [Issues](https://github.com/spapst1986/myOldSchoolMail/issues).
 Meldungen sind öffentlich: bitte keine Passwörter und keine privaten E-Mails.
 
 ## Lizenz und Haftung

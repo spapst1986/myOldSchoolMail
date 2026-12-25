@@ -8,7 +8,7 @@ namespace MyOldschoolMail.Core;
 /// </summary>
 public static partial class BugReport
 {
-    public const string Repository = "https://github.com/spapst1986/myoldschoolmail";
+    public const string Repository = "https://github.com/spapst1986/myOldSchoolMail";
 
     /// <summary>GitHub lehnt zu lange Adressen ab.</summary>
     private const int MaxUrl = 6000;

@@ -17,4 +17,4 @@ trap 'rm -rf "$publish"' EXIT
 dotnet publish src/MyOldschoolMail.App --configuration Release --runtime win-x64 --output "$publish"
 dotnet tool restore
 dotnet vpk '[win]' pack --packId "$id" --packVersion "$version" --packDir "$publish" --mainExe myOldschoolMail.exe \
-  --packTitle myOldschoolMail --packAuthors MyArea.at --icon src/MyOldschoolMail.App/app.ico --runtime win-x64 --outputDir "$target"
+  --packTitle myOldSchoolMail --packAuthors MyArea.at --icon src/MyOldschoolMail.App/app.ico --runtime win-x64 --outputDir "$target"

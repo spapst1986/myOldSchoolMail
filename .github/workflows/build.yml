@@ -1,4 +1,4 @@
-name: myOldschoolMail Build und Tests
+name: myOldSchoolMail Build und Tests
 
 # Sparsam mit Actions-Minuten, wie in MyMoney2 und SCM3:
 #   - Draft-PRs und reine Doku-Änderungen bauen nicht, ein Merge oder Push auf main auch nicht.
@@ -50,6 +50,6 @@ jobs:
         run: tools/release.sh publish
       - uses: actions/upload-artifact@v4
         with:
-          name: myOldschoolMail
+          name: myOldSchoolMail
           path: publish/*-Setup.exe
           retention-days: 14
