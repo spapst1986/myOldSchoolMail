@@ -368,7 +368,8 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_Players3" xml:space="preserve"><value>Zu dritt: Dreierschnapsen</value></data>
   <data name="Schnapsen_Players4" xml:space="preserve"><value>Zu viert: Bauernschnapsen</value></data>
   <data name="Schnapsen_Cards" xml:space="preserve"><value>Welche Karten?</value></data>
-  <data name="Schnapsen_CardsGerman" xml:space="preserve"><value>Doppeldeutsch</value></data>
+  <data name="Schnapsen_CardsGerman" xml:space="preserve"><value>Doppeldeutsch mit Dame und Bube</value></data>
+  <data name="Schnapsen_CardsOber" xml:space="preserve"><value>Doppeldeutsch mit Ober und Unter</value></data>
   <data name="Schnapsen_CardsFrench" xml:space="preserve"><value>Französisch</value></data>
   <data name="Schnapsen_Strength" xml:space="preserve"><value>Wie gut sollen die Computerspieler sein?</value></data>
   <data name="Schnapsen_Easy" xml:space="preserve"><value>Leicht</value></data>
@@ -391,7 +392,7 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider zählt doppelt</value></data>
   <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Wer ohne einen einzigen Punkt verliert, bekommt zwei Bummerl.</value></data>
   <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>Kurz erklärt</value></data>
-  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer zuerst 66 Augen hat, gewinnt das Spiel und bekommt 1 bis 3 Punkte. Wer zuerst 7 Punkte hat, gewinnt die Partie, der andere bekommt ein Bummerl. König und Ober oder Dame einer Farbe zählen beim Ausspielen 20 Augen, in Trumpf 40. Das sagt das Programm von selbst an.</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer zuerst 66 Augen hat, gewinnt das Spiel und bekommt 1 bis 3 Punkte. Wer zuerst 7 Punkte hat, gewinnt die Partie, der andere bekommt ein Bummerl. König und {0} einer Farbe zählen beim Ausspielen 20 Augen, in Trumpf 40. Das sagt das Programm von selbst an.</value></data>
   <data name="Schnapsen_Help3" xml:space="preserve"><value>Wer die höchste Ansage macht, spielt allein gegen die beiden anderen und darf zwei Karten tauschen. Gewonnen hat, wer zuerst 24 Punkte erreicht. Wer dann am wenigsten hat, bekommt ein Bummerl.</value></data>
   <data name="Schnapsen_Help4" xml:space="preserve"><value>Sie spielen mit dem Partner gegenüber gegen die beiden anderen. Links vom Geber wird nach drei Karten der Trumpf bestimmt. Dann kann jeder ein höheres Spiel ansagen. Gewonnen hat, wer zuerst 24 Punkte erreicht.</value></data>
   <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): mit den ersten drei Stichen, zu dritt vier, 66 Augen. Gang (9): alle Stiche ohne Trumpf. Bauernschnapser (12): alle Stiche mit Trumpf. Kontraschnapser (12) und Kontrabauernschnapser (24) sagen die Gegner des Trumpfansagers an. Diese Stiche muss der Ansager selbst machen.</value></data>

@@ -327,6 +327,9 @@ public sealed class SchnapsenTests : IDisposable
     {
         var options = new SchnapsenOptions { GermanCards = false, WaitAfterTrick = true, Level = SchnapsenLevel.Hard, Rules = new() { Players = 3, BettlerPoints = 5 } };
         Assert.Equal(options, SchnapsenOptions.Load(options.Save()));
+        Assert.Equal(CardDeck.French, options.Deck);
+        Assert.Equal(CardDeck.German, SchnapsenOptions.Load("""{"Rules":{"Players":2},"GermanCards":true}""").Deck);
+        Assert.Equal(CardDeck.GermanOberUnter, SchnapsenOptions.Load(new SchnapsenOptions { OberAndUnter = true }.Save()).Deck);
         Assert.Equal(new SchnapsenOptions(), SchnapsenOptions.Load("{\"Rules\":{\"Players\":9}}"));
         Assert.Equal(new SchnapsenOptions(), SchnapsenOptions.Load("x"));
     }

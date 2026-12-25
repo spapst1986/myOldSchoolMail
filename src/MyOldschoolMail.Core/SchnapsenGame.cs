@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace MyOldschoolMail.Core;
 
@@ -39,6 +40,9 @@ public sealed record SchnapsenRules
     };
 }
 
+/// <summary>Das Kartenbild. Die beiden doppeldeutschen haben dieselben Zeichnungen und unterscheiden sich nur in D und B oder O und U.</summary>
+public enum CardDeck { German, GermanOberUnter, French }
+
 /// <summary>Alles von der Einrichtungsseite. Karten, Spielstärke und Pause wirken sofort, die Regeln ab der nächsten Partie.</summary>
 public sealed record SchnapsenOptions
 {
@@ -46,6 +50,13 @@ public sealed record SchnapsenOptions
 
     /// <summary>Doppeldeutsche statt französischer Karten.</summary>
     public bool GermanCards { get; init; } = true;
+
+    /// <summary>Auf den doppeldeutschen Karten Ober und Unter statt Dame und Bube.</summary>
+    public bool OberAndUnter { get; init; }
+
+    [JsonIgnore]
+    public CardDeck Deck => !GermanCards ? CardDeck.French : OberAndUnter ? CardDeck.GermanOberUnter : CardDeck.German;
+
     public SchnapsenLevel Level { get; init; } = SchnapsenLevel.Medium;
 
     /// <summary>Nach jedem Stich auf einen Klick warten.</summary>

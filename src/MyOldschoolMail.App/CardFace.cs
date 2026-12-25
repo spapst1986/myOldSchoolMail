@@ -15,7 +15,9 @@ public sealed class CardFace : FrameworkElement
 
     /// <summary>−1 = Rückseite.</summary>
     public int Card { get; init; } = -1;
-    public bool German { get; init; }
+    public CardDeck Deck { get; init; }
+
+    private bool German => Deck != CardDeck.French;
 
     public CardFace(double width) => (Width, Height) = (width, width * 1.56);
 
@@ -33,10 +35,12 @@ public sealed class CardFace : FrameworkElement
         _ => Texts.Get("Schnapsen_SuitF3"),
     };
 
-    public static string CardName(int card, bool german) => SuitName(Cards.Suit(card), german) + " " + Cards.Rank(card) switch
+    public static string CardName(int card, CardDeck deck) => SuitName(Cards.Suit(card), deck != CardDeck.French) + " " + RankName(Cards.Rank(card), deck);
+
+    public static string RankName(int rank, CardDeck deck) => rank switch
     {
-        Cards.Unter => Texts.Get(german ? "Schnapsen_RankUnter" : "Schnapsen_RankJack"),
-        Cards.Ober => Texts.Get(german ? "Schnapsen_RankOber" : "Schnapsen_RankQueen"),
+        Cards.Unter => Texts.Get(deck == CardDeck.GermanOberUnter ? "Schnapsen_RankUnter" : "Schnapsen_RankJack"),
+        Cards.Ober => Texts.Get(deck == CardDeck.GermanOberUnter ? "Schnapsen_RankOber" : "Schnapsen_RankQueen"),
         Cards.King => Texts.Get("Schnapsen_RankKing"),
         Cards.Ten => Texts.Get("Schnapsen_RankTen"),
         _ => Texts.Get("Schnapsen_RankAce"),
@@ -158,13 +162,13 @@ public sealed class CardFace : FrameworkElement
             Cards.King => "K",
             Cards.Ten => "10",
             Cards.Ace => "A",
-            Cards.Ober => German ? "O" : Texts.Get("Schnapsen_LetterQueen"),
-            _ => German ? "U" : Texts.Get("Schnapsen_LetterJack"),
+            Cards.Ober => Deck == CardDeck.GermanOberUnter ? "O" : Texts.Get("Schnapsen_LetterQueen"),
+            _ => Deck == CardDeck.GermanOberUnter ? "U" : Texts.Get("Schnapsen_LetterJack"),
         };
         var color = (Brush)FindResource(!German && Cards.Suit(Card) >= 2 ? "Red" : "Ink");
         var text = new FormattedText(letter, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Bold, rank == Cards.Ten ? 25 : 28, color,
             VisualTreeHelper.GetDpi(this).PixelsPerDip);
-        // Auf doppeldeutschen Karten erkennt man den Ober daran, dass sein Farbzeichen oben steht, beim Unter steht es unten.
+        // Auf doppeldeutschen Karten erkennt man den Ober (die Dame) daran, dass das Farbzeichen oben steht, beim Unter steht es unten.
         var symbolOnTop = German && rank == Cards.Ober;
         dc.DrawText(text, new(15.5 - text.Width / 2, symbolOnTop ? 21 : 1));
         if (symbolOnTop)

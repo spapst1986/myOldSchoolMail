@@ -13,12 +13,14 @@ public partial class CardPicturesWindow : Window
 {
     private static readonly string[] Extensions = [".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".webp"];
     private readonly MailStore _store;
-    private readonly bool _german;
+    private readonly CardDeck _deck;
 
-    public CardPicturesWindow(MainWindow owner, bool german)
+    private bool German => _deck != CardDeck.French;
+
+    public CardPicturesWindow(MainWindow owner, CardDeck deck)
     {
         _store = owner.State.Store;
-        _german = german;
+        _deck = deck;
         InitializeComponent();
         Owner = owner;
         Height = Math.Min(760, SystemParameters.WorkArea.Height * 0.94);
@@ -33,27 +35,27 @@ public partial class CardPicturesWindow : Window
             for (var rank = Cards.Ace; rank >= Cards.Unter; rank--)
             {
                 var card = Cards.Of(suit, rank);
-                var name = CardFace.CardName(card, _german);
-                var button = new Button { Content = new CardFace(104) { Card = card, German = _german }, Padding = new(6), Margin = new(0, 0, 10, 10), ToolTip = name };
+                var name = CardFace.CardName(card, _deck);
+                var button = new Button { Content = new CardFace(104) { Card = card, Deck = _deck }, Padding = new(6), Margin = new(0, 0, 10, 10), ToolTip = name };
                 AutomationProperties.SetName(button, name);
                 button.Click += (_, _) => Pick(card);
                 List.Children.Add(button);
             }
-        ClearButton.IsEnabled = CardPictures.Any(_german);
+        ClearButton.IsEnabled = CardPictures.Any(German);
     }
 
     private void Pick(int card)
     {
         var dialog = new OpenFileDialog
         {
-            Title = CardFace.CardName(card, _german),
+            Title = CardFace.CardName(card, _deck),
             Filter = Texts.Get("CardPictures_Filter") + "|" + string.Join(';', Extensions.Select(e => "*" + e)),
         };
         if (dialog.ShowDialog(this) != true)
             return;
         try
         {
-            CardPictures.Set(_store, _german, card, dialog.FileName);
+            CardPictures.Set(_store, German, card, dialog.FileName);
         }
         catch (Exception ex) when (CardPictures.IsBadPicture(ex))
         {
@@ -71,10 +73,10 @@ public partial class CardPicturesWindow : Window
         try
         {
             foreach (var file in Directory.GetFiles(dialog.FolderName).Where(f => Extensions.Contains(Path.GetExtension(f).ToLowerInvariant())).Order())
-                if (CardFileName.Parse(file, _german) is { } card && !found.Contains(card))
+                if (CardFileName.Parse(file, German) is { } card && !found.Contains(card))
                     try
                     {
-                        CardPictures.Set(_store, _german, card, file);
+                        CardPictures.Set(_store, German, card, file);
                         found.Add(card);
                     }
                     catch (Exception ex) when (CardPictures.IsBadPicture(ex))
@@ -94,7 +96,7 @@ public partial class CardPicturesWindow : Window
     {
         if (!MessageWindow.Ask(Texts.Get("CardPictures_Clear"), Texts.Get("CardPictures_ClearText"), Texts.Get("CardPictures_Clear")))
             return;
-        CardPictures.Clear(_store, _german);
+        CardPictures.Clear(_store, German);
         ShowCards();
     }
 }
