@@ -15,7 +15,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Wie in build.yml: Der Test-Mailserver braucht Dovecot 2.3.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       DOTNET_NOLOGO: true
