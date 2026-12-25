@@ -4,6 +4,9 @@ namespace MyOldschoolMail.Core;
 
 public enum Contract { Normal, Bettler, Schnapser, Gang, Zehnergang, Kontraschnapser, Bauernschnapser, Farbenring, Kontrabauernschnapser, Herrenschnapser }
 
+/// <summary>Ein fertiger Stich: je Spieler die Karte, −1 = hat ausgesetzt.</summary>
+public sealed record WonTrick(int Winner, int[] Cards);
+
 /// <summary>Karten sind Zahlen von 0 bis 19: Farbe × 5 + Rang. Mengen von Karten sind Bits.</summary>
 public static class Cards
 {
@@ -64,6 +67,9 @@ public sealed class SchnapsenHand
     public int LastWinner { get; private set; } = -1;
     public int TricksDone { get; private set; }
 
+    /// <summary>Alle Stiche der Reihe nach, nur zum Ansehen; beim Vorausdenken leer.</summary>
+    public List<WonTrick> Won { get; } = [];
+
     /// <summary>Seite 0 ist der Ansager mit seinem Partner.</summary>
     public int[] Points { get; private init; } = new int[2];
     public int[] Tricks { get; private init; } = new int[2];
@@ -83,6 +89,9 @@ public sealed class SchnapsenHand
     /// <summary>Was alle wissen: Karten, die ein Spieler sicher hat oder sicher nicht hat.</summary>
     public int[] Known { get; private init; }
     public int[] Excluded { get; private init; }
+
+    /// <summary>Je Spieler die zweite Karte einer Ansage. Sie bleibt offen liegen, bis sie gespielt wird.</summary>
+    public int[] Shown { get; }
     private bool _searching;
 
     public SchnapsenHand(int players, Contract contract, int declarer, int trump, int leader, int[] hands, int[]? talon = null,
@@ -92,6 +101,7 @@ public sealed class SchnapsenHand
         (Hands, Talon) = ((int[])hands.Clone(), talon == null ? [] : (int[])talon.Clone());
         Trick = [.. Enumerable.Repeat(-1, players)];
         (Known, Excluded) = (new int[players], new int[players]);
+        Shown = new int[players];
         Leader = ToMove = leader == sitsOut ? Next(leader) : leader;
     }
 
@@ -103,6 +113,7 @@ public sealed class SchnapsenHand
         (Points, Tricks, Played) = ([h.Points[0], h.Points[1]], [h.Tricks[0], h.Tricks[1]], h.Played);
         (ClosedBy, _closedOpponentPoints, _closedOpponentTricks) = (h.ClosedBy, h._closedOpponentPoints, h._closedOpponentTricks);
         (Over, Value, Known, Excluded, _searching) = (h.Over, h.Value, h.Known, h.Excluded, true);
+        Shown = h.Shown;
     }
 
     /// <summary>Eine Kopie zum Vorausdenken, auf Wunsch mit anders verteilten Karten.</summary>
@@ -182,7 +193,10 @@ public sealed class SchnapsenHand
     {
         var (player, side) = (ToMove, Side(ToMove));
         if (!_searching)
+        {
             Learn(player, card);
+            Shown[player] &= ~(1 << card);
+        }
         LastMeld = Meld(card);
         Hands[player] &= ~(1 << card);
         Trick[player] = card;
@@ -191,7 +205,11 @@ public sealed class SchnapsenHand
         {
             Points[side] += LastMeld;
             if (!_searching)
-                Known[player] |= 1 << (Cards.Suit(card) * 5 + Cards.King + Cards.Ober - Cards.Rank(card));
+            {
+                var other = 1 << (Cards.Suit(card) * 5 + Cards.King + Cards.Ober - Cards.Rank(card));
+                Known[player] |= other;
+                Shown[player] |= other;
+            }
             // Beim Schnapser zählt nur, was der Ansager selbst ansagt.
             if (Points[side] >= 66 && Tricks[side] > 0 && (!IsSchnapser || player == Declarer))
             {
@@ -230,7 +248,10 @@ public sealed class SchnapsenHand
             if (Trick[p] >= 0)
                 Points[side] += Cards.Points(Trick[p]);
         if (!_searching)
+        {
             LastTrick = (int[])Trick.Clone();
+            Won.Add(new(winner, LastTrick));
+        }
         Array.Fill(Trick, -1);
         Tricks[side]++;
         TricksDone++;

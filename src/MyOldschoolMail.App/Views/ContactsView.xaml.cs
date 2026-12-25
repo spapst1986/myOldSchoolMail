@@ -35,7 +35,7 @@ public partial class ContactsView : UserControl
     private void OnWrite(object sender, RoutedEventArgs e)
     {
         if (Selected is { } c)
-            _shell.Compose(new Draft { To = MailComposer.Format(c.Name, c.Address) });
+            _shell.ComposeNew(MailComposer.Format(c.Name, c.Address));
     }
 
     private void OnNew(object sender, RoutedEventArgs e) => Edit(new(0, "", ""));

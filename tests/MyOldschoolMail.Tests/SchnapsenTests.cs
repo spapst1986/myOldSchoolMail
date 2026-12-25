@@ -66,6 +66,25 @@ public sealed class SchnapsenTests : IDisposable
     }
 
     [Fact]
+    public void The_second_card_of_a_meld_stays_open_until_it_is_played()
+    {
+        var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0,
+            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Eichel, Cards.Unter)), Hand(C(Laub, Cards.Unter), C(Schellen, Cards.Ober), C(Eichel, Cards.Ober))]);
+        Play(h, C(Laub, Cards.King));
+        Assert.Equal((20, Hand(C(Laub, Cards.Ober)), 0), (h.LastMeld, h.Shown[0], h.Shown[1]));
+        // Vorausdenken ändert am Tisch nichts.
+        var ahead = h.Imagine();
+        Play(ahead, C(Laub, Cards.Unter), C(Laub, Cards.Ober));
+        Assert.Equal((Hand(C(Laub, Cards.Ober)), 0), (h.Shown[0], h.Won.Count));
+        Play(h, C(Laub, Cards.Unter));
+        Assert.Equal(Hand(C(Laub, Cards.Ober)), h.Shown[0]);
+        Play(h, C(Laub, Cards.Ober));
+        Assert.Equal(0, h.Shown[0]);
+        Assert.Equal([C(Laub, Cards.King), C(Laub, Cards.Unter)], Assert.Single(h.Won).Cards);
+        Assert.Equal(0, h.Won[0].Winner);
+    }
+
+    [Fact]
     public void Failing_after_closing_the_stock_costs_points()
     {
         int[] talon = [C(Laub, Cards.Unter), C(Laub, Cards.Ober), C(Laub, Cards.King), C(Herz, Cards.Ober)];

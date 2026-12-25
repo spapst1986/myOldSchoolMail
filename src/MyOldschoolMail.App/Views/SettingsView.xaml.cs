@@ -24,6 +24,7 @@ public partial class SettingsView : UserControl
         new[] { Size0, Size1, Size2 }[State.TextSize].IsChecked = true;
         (Texts.Language == "de" ? GermanBox : EnglishBox).IsChecked = true;
         Accounts.ItemsSource = State.Store.GetAccounts();
+        SignatureBox.Text = State.Composer.Signature.Replace("\n", "\r\n");
         ShowBlocked();
         CalendarBox.IsChecked = State.CalendarEnabled;
         GamesBox.IsChecked = State.GamesEnabled;
@@ -81,6 +82,15 @@ public partial class SettingsView : UserControl
             _shell.ShowAccount(null);
         else
             Refresh();
+    }
+
+    // ---- Unterschrift ----
+
+    private void OnSignature(object sender, TextChangedEventArgs e)
+    {
+        // Beim Laden der Seite ist noch nichts geändert.
+        if (IsLoaded)
+            State.Composer.Signature = SignatureBox.Text;
     }
 
     // ---- Gesperrte Absender ----

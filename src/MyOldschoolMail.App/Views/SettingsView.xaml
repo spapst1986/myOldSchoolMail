@@ -45,6 +45,14 @@
             </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="{l:T Settings_Signature}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{l:T Settings_SignatureText}" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+                    <TextBox x:Name="SignatureBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="120" MaxHeight="260"
+                             VerticalContentAlignment="Top" Padding="12,8" SpellCheck.IsEnabled="True" TextChanged="OnSignature" AutomationProperties.Name="{l:T Settings_Signature}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="{l:T Settings_Blocked}" Style="{StaticResource H2}"/>
                     <TextBlock x:Name="NoneBlocked" Text="{l:T Settings_BlockedNone}" Style="{StaticResource Hint}"/>
                     <ItemsControl x:Name="Blocked">

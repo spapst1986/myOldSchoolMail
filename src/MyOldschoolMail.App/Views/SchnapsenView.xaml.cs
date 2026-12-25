@@ -19,6 +19,9 @@ public partial class SchnapsenView : UserControl
     private int[]? _shownTrick;
     private TaskCompletionSource? _click;
     private int _discard;
+
+    /// <summary>Solange jemand Stiche ansieht, wartet das Spiel.</summary>
+    private TaskCompletionSource? _viewing;
     private bool _waiting;
 
     private AppState State => _shell.State;
@@ -34,7 +37,7 @@ public partial class SchnapsenView : UserControl
         ShowOptions();
         _game = State.Store.LoadSchnapsen();
         // Beim Verlassen der Seite darf im Hintergrund nichts weiterspielen.
-        Unloaded += (_, _) => _run++;
+        Unloaded += (_, _) => { _run++; CloseTricks(); };
         if (_game != null)
             Continue();
         else
@@ -53,6 +56,7 @@ public partial class SchnapsenView : UserControl
     private void ShowPanel(UIElement panel)
     {
         _run++;
+        CloseTricks();
         foreach (var p in new UIElement[] { TablePanel, SetupPanel, StatisticsPanel })
             p.Show(p == panel);
         CloseButton.IsEnabled = ExchangeButton.IsEnabled = false;
@@ -79,6 +83,7 @@ public partial class SchnapsenView : UserControl
         (German ? GermanBox : FrenchBox).IsChecked = true;
         (_options.Level switch { SchnapsenLevel.Easy => EasyBox, SchnapsenLevel.Medium => MediumBox, _ => HardBox }).IsChecked = true;
         WaitBox.IsChecked = _options.WaitAfterTrick;
+        FirstTrickBox.IsChecked = _options.SeeFirstTrick;
         BettlerBox.IsChecked = r.Bettler;
         (r.BettlerPoints == 5 ? Bettler5 : Bettler4).IsChecked = true;
         PartnerBox.IsChecked = r.PartnerSitsOut;
@@ -105,6 +110,7 @@ public partial class SchnapsenView : UserControl
             GermanCards = On(GermanBox),
             Level = On(EasyBox) ? SchnapsenLevel.Easy : On(MediumBox) ? SchnapsenLevel.Medium : SchnapsenLevel.Hard,
             WaitAfterTrick = On(WaitBox),
+            SeeFirstTrick = On(FirstTrickBox),
             Rules = new()
             {
                 Players = On(Players2) ? 2 : On(Players3) ? 3 : 4,
@@ -158,6 +164,7 @@ public partial class SchnapsenView : UserControl
             var ai = _ai;
             var action = await Task.Run(() => game.Think(ai));
             await pause;
+            await TricksClosedAsync();
             if (run != _run)
                 return;
             await ApplyAsync(action, run);
@@ -218,6 +225,7 @@ public partial class SchnapsenView : UserControl
             }
             else
                 await Task.Delay(1800);
+            await TricksClosedAsync();
             if (run != _run)
                 return;
             (_shownTrick, _waiting) = (null, false);
@@ -300,7 +308,7 @@ public partial class SchnapsenView : UserControl
         var hand = game.Hand;
         for (var p = 0; p < game.Players; p++)
         {
-            var (x, y) = SeatOf(p) switch { 1 => (110, 24), 2 => (450, 4), 3 => (790, 24), _ => (110, 262) };
+            var (x, y) = SeatOf(p) switch { 1 => (110, 24), 2 => (450, 4), 3 => (790, 24), _ => (110, 316) };
             if (p == 0)
             {
                 // Das Fragefenster läge darüber.
@@ -311,7 +319,8 @@ public partial class SchnapsenView : UserControl
             var panel = new StackPanel { MinWidth = 150 };
             panel.Children.Add(new TextBlock { Text = game.Players == 4 && p == 2 ? Texts.Get("Schnapsen_Partner", NameOf(p)) : NameOf(p), FontSize = 20, FontWeight = FontWeights.Bold, Foreground = Brushes.White, TextAlignment = TextAlignment.Center });
             var backs = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new(0, 4, 0, 5) };
-            for (var i = 0; i < Cards.Count(game.CardsOf(p)); i++)
+            var shown = Cards.List(hand?.Shown[p] ?? 0);
+            for (var i = 0; i < Cards.Count(game.CardsOf(p)) - shown.Count; i++)
                 backs.Children.Add(new CardFace(30) { Margin = new(i == 0 ? 0 : -12, 0, 0, 0) });
             panel.Children.Add(backs);
             if (hand?.SitsOut == p)
@@ -319,7 +328,17 @@ public partial class SchnapsenView : UserControl
             else if (_said[p] != "")
                 panel.Children.Add(Bubble(_said[p]));
             Put(panel, x, y);
+            // Die zweite Karte einer Ansage liegt offen neben dem Spieler.
+            for (var i = 0; i < shown.Count; i++)
+            {
+                var card = new CardFace(62) { Card = shown[i], German = German, ToolTip = CardFace.CardName(shown[i], German) };
+                AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(shown[i], German));
+                var (cx, cy) = SeatOf(p) switch { 1 => (222, 22 + i * 100), 2 => (596 + i * 68, 10), _ => (678, 22 + i * 100) };
+                Put(card, cx, cy);
+            }
         }
+        if (hand != null)
+            ShowPiles(hand);
 
         if (hand is { Players: 2, TalonLeft: > 0 })
         {
@@ -331,13 +350,15 @@ public partial class SchnapsenView : UserControl
                 Put(new CardFace(78), hand.ClosedBy < 0 ? 140 : 165, 110);
         }
 
-        if ((_shownTrick ?? hand?.Trick) is not { } trick || hand == null || game.Phase == SchnapsenPhase.HandOver && _shownTrick == null)
+        if ((_shownTrick ?? hand?.Trick) is not { } trick || hand == null)
             return;
+        // Endet das Spiel mit einer Ansage, bleibt die ausgespielte Karte der anderen sichtbar.
+        var ended = hand.Over && _shownTrick == null;
         var first = _shownTrick != null ? -1 : hand.Leader;
         for (var i = 0; i < game.Players; i++)
         {
             var p = first < 0 ? i : (first + i) % game.Players;
-            if (trick[p] < 0)
+            if (trick[p] < 0 || ended && p == 0)
                 continue;
             var (x, y) = SeatOf(p) switch { 1 => (305, 130), 2 => (402, 122), 3 => (596, 130), _ => (499, 155) };
             var card = new CardFace(88) { Card = trick[p], German = German };
@@ -347,6 +368,84 @@ public partial class SchnapsenView : UserControl
                 Put(new Border { Width = 98, Height = 88 * 1.56 + 10, CornerRadius = new(11), Background = (Brush)FindResource("BlueTint") }, x, y - 5);
             Put(card, x, y);
         }
+    }
+
+    // ---- Gewonnene Stiche ----
+
+    /// <summary>Partner legen ihre Stiche zusammen: ein Stapel für Ihre Seite, einer für die andere.</summary>
+    private void ShowPiles(SchnapsenHand hand)
+    {
+        // Der Stich, der noch offen liegt, kommt erst danach auf den Stapel.
+        var done = _shownTrick != null ? hand.Won.SkipLast(1) : hand.Won;
+        var own = done.Where(t => hand.Side(t.Winner) == hand.Side(0)).ToList();
+        var other = done.Where(t => hand.Side(t.Winner) != hand.Side(0)).ToList();
+        if (own.Count > 0)
+            Put(Pile(own.Count, () => ShowTricks(Texts.Get("Schnapsen_MyTricks"), own)), 832, 366);
+        if (other.Count == 0)
+            return;
+        var (x, y) = hand.Players == 2 ? (800, 20) : hand.Side(1) != hand.Side(0) ? (110, 164) : (790, 164);
+        Put(Pile(other.Count, _options.SeeFirstTrick ? () => ShowTricks(Texts.Get("Schnapsen_FirstTrick"), [other[0]]) : null), x, y);
+    }
+
+    /// <param name="look">null = darf man nicht ansehen.</param>
+    private StackPanel Pile(int count, Action? look)
+    {
+        const double step = 4;
+        var block = new Canvas { Width = 46 + (count - 1) * step, Height = 46 * 1.56 };
+        for (var i = 0; i < count; i++)
+        {
+            var back = new CardFace(46);
+            Canvas.SetLeft(back, i * step);
+            block.Children.Add(back);
+        }
+        var panel = new StackPanel();
+        panel.Children.Add(block);
+        panel.Children.Add(new TextBlock { Text = Texts.Get("Schnapsen_Tricks", count), FontSize = 17, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White, TextAlignment = TextAlignment.Center, Margin = new(0, 1, 0, 2) });
+        if (look != null)
+        {
+            var button = new Button { Content = Texts.Get("Schnapsen_Look"), MinHeight = 42, Padding = new(8, 3, 10, 3), FontSize = 17 };
+            Ui.SetIcon(button, "eye");
+            button.Click += (_, _) => look();
+            panel.Children.Add(button);
+        }
+        return panel;
+    }
+
+    private void ShowTricks(string title, IReadOnlyList<WonTrick> tricks)
+    {
+        TricksTitle.Text = title;
+        TricksList.Children.Clear();
+        foreach (var trick in tricks)
+        {
+            var cards = new StackPanel { Orientation = Orientation.Horizontal, Margin = new(9, 4, 9, 8) };
+            for (var p = 0; p < trick.Cards.Length; p++)
+                if (trick.Cards[p] >= 0)
+                {
+                    var card = new CardFace(60) { Card = trick.Cards[p], German = German, Margin = new(0, 0, 2, 0) };
+                    AutomationProperties.SetName(card, NameOf(p) + ": " + CardFace.CardName(trick.Cards[p], German));
+                    cards.Children.Add(card);
+                }
+            TricksList.Children.Add(cards);
+        }
+        _viewing ??= new TaskCompletionSource();
+        TricksPanel.Show(true);
+        TricksBack.Focus();
+    }
+
+    private void OnTricksBack(object sender, RoutedEventArgs e) => CloseTricks();
+
+    private void CloseTricks()
+    {
+        TricksPanel.Show(false);
+        var viewing = _viewing;
+        _viewing = null;
+        viewing?.TrySetResult();
+    }
+
+    private async Task TricksClosedAsync()
+    {
+        while (_viewing is { } viewing)
+            await viewing.Task;
     }
 
     private Border Bubble(string text) => new()

@@ -42,6 +42,14 @@
                                 </StackPanel>
                             </Border>
                             <StackPanel x:Name="HandPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+                            <Border x:Name="TricksPanel" Background="{StaticResource Surface}" BorderBrush="{StaticResource FieldBorder}" BorderThickness="1.5" CornerRadius="10" Padding="22,14"
+                                    MaxWidth="870" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock x:Name="TricksTitle" Style="{StaticResource H1}" FontSize="26" TextAlignment="Center" Margin="0,0,0,8"/>
+                                    <WrapPanel x:Name="TricksList" HorizontalAlignment="Center"/>
+                                    <Button x:Name="TricksBack" Style="{StaticResource Filled}" Content="{l:T Schnapsen_BackToGame}" l:Ui.Icon="arrow-left" FontSize="20" HorizontalAlignment="Center" Margin="0,8,0,0" Click="OnTricksBack"/>
+                                </StackPanel>
+                            </Border>
                         </Grid>
                     </Viewbox>
                 </Border>
@@ -77,6 +85,7 @@
                                 <RadioButton x:Name="HardBox" GroupName="Strength" Content="{l:T Schnapsen_Hard}" Click="OnOption"/>
                             </WrapPanel>
                             <CheckBox x:Name="WaitBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_Wait}" TextWrapping="Wrap"/></CheckBox>
+                            <CheckBox x:Name="FirstTrickBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_SeeFirstTrick}" TextWrapping="Wrap"/></CheckBox>
                         </StackPanel>
                     </Border>
                     <Border x:Name="RulesCard" Style="{StaticResource Card}">

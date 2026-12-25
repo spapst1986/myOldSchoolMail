@@ -242,7 +242,7 @@ public partial class MailView : UserControl
         {
             var address = Uri.UnescapeDataString(link.Target.AbsoluteUri["mailto:".Length..].Split('?')[0]);
             if (_open != null)
-                _shell.Compose(new Draft { AccountId = _open.AccountId, To = address });
+                _shell.ComposeNew(address, _open.AccountId);
             return;
         }
         var url = link.Target.AbsoluteUri;
@@ -307,7 +307,7 @@ public partial class MailView : UserControl
         Refresh();
     }
 
-    private void OnNew(object sender, RoutedEventArgs e) => _shell.Compose();
+    private void OnNew(object sender, RoutedEventArgs e) => _shell.ComposeNew();
     private void OnFetch(object sender, RoutedEventArgs e) => _ = _shell.State.FetchAsync();
     private void OnEdit(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.OpenDraft(_open!.Id));
     private void OnReply(object sender, RoutedEventArgs e) => _shell.Compose(_shell.State.Composer.Reply(_open!.Id, false));
@@ -317,7 +317,7 @@ public partial class MailView : UserControl
     private void OnPrint(object sender, RoutedEventArgs e)
     {
         if (_open != null && Store.GetMessage(_open.Id) is { } message)
-            Body.Print(message);
+            Body.Print(_shell, message);
     }
 
     private void OnRestore(object sender, RoutedEventArgs e) => MoveOpen(MailFolderKind.Inbox);

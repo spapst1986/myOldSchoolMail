@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using MyOldschoolMail.Core;
 
@@ -264,21 +265,11 @@ public partial class SudokuView : UserControl
 
     private void OnPrint(object sender, RoutedEventArgs e)
     {
-        var dialog = new PrintDialog();
-        if (dialog.ShowDialog() != true)
-            return;
-        try
-        {
-            var page = PrintPage(_game!, new(dialog.PrintableAreaWidth, dialog.PrintableAreaHeight));
-            dialog.PrintVisual(page, Texts.Get("Nav_Sudoku"));
-        }
-        catch (Exception ex)
-        {
-            _shell.ShowProblem(ex);
-        }
+        var game = _game!;
+        PrintWindow.Show(_shell, new DocumentPrintJob(Texts.Get("Nav_Sudoku"), size => PrintPage(game, size)));
     }
 
-    private static DockPanel PrintPage(SudokuGame game, Size size)
+    private static FixedDocument PrintPage(SudokuGame game, Size size)
     {
         var margin = 56.0; // rund 1,5 cm
         var page = new DockPanel { Margin = new(margin), Width = Math.Max(100, size.Width - 2 * margin), Height = Math.Max(100, size.Height - 2 * margin) };
@@ -286,10 +277,12 @@ public partial class SudokuView : UserControl
         DockPanel.SetDock(title, Dock.Top);
         page.Children.Add(title);
         page.Children.Add(new SudokuBoard { ForPrint = true, Game = game, VerticalAlignment = VerticalAlignment.Top });
-        page.Measure(size);
-        page.Arrange(new(size));
-        page.UpdateLayout();
-        return page;
+        var sheet = new FixedPage { Width = size.Width, Height = size.Height };
+        sheet.Children.Add(page);
+        var document = new FixedDocument();
+        document.DocumentPaginator.PageSize = size;
+        document.Pages.Add(new PageContent { Child = sheet });
+        return document;
     }
 
     // ---- Statistik ----

@@ -210,16 +210,16 @@ public sealed partial class MessageBody : Grid
 
     // ---- Drucken ----
 
-    public void Print(MimeMessage message)
+    public void Print(MainWindow shell, MimeMessage message)
     {
-        if (_view != null && _web?.CoreWebView2 is { } core)
-        {
-            core.ShowPrintUI(CoreWebView2PrintDialogKind.System);
-            return;
-        }
-        var dialog = new PrintDialog();
-        if (dialog.ShowDialog() != true)
-            return;
+        var title = MessageText.OneLine(message.Subject);
+        PrintWindow.Show(shell, _view != null && _web?.CoreWebView2 is { } core
+            ? new WebPrintJob(title, core)
+            : new DocumentPrintJob(title, size => PrintDocument(message, size)));
+    }
+
+    private FlowDocument PrintDocument(MimeMessage message, Size size)
+    {
         var document = TextDocument(message, 16);
         var header = new Paragraph { Margin = new Thickness(0, 0, 0, 16), BorderBrush = Brushes.Gray, BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 0, 0, 8) };
         header.Inlines.Add(new Bold(new Run(MessageText.OneLine(message.Subject))));
@@ -234,10 +234,10 @@ public sealed partial class MessageBody : Grid
             header.Inlines.Add(new Run(line));
         }
         document.Blocks.InsertBefore(document.Blocks.FirstBlock, header);
-        document.PageWidth = dialog.PrintableAreaWidth;
-        document.PageHeight = dialog.PrintableAreaHeight;
+        document.PageWidth = size.Width;
+        document.PageHeight = size.Height;
         document.ColumnWidth = double.PositiveInfinity;
         document.PagePadding = new Thickness(60);
-        dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, MessageText.OneLine(message.Subject));
+        return document;
     }
 }

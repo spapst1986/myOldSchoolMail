@@ -32,6 +32,10 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 
 - HTML-E-Mails: `HtmlView` entfernt Skripte und Formulare, eine Content-Security-Policy sperrt den Rest, WebView2 läuft ohne JavaScript.
   Bilder aus dem Internet lädt erst ein Klick. Ohne WebView2 erscheint die E-Mail als Text.
+- Drucken geht über das eigene `PrintWindow` mit Seitenansicht und Druckerwahl, denn das Druckfenster von Windows 11 zeigt für
+  Win32-Programme keine Vorschau. Text und Sudoku (`DocumentPrintJob`) erscheinen als Bilder, HTML-E-Mails (`WebPrintJob`) als
+  PDF-Datei in einem zweiten WebView2. Gedruckt wird immer das Original. Unter Wine geht das Drucken selbst nicht.
+- Die Unterschrift (Einstellung `signature`) setzt `MailComposer` beim Anlegen ein. Ein geöffneter Entwurf bekommt sie nicht noch einmal.
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
 
@@ -89,6 +93,8 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
 - `SchnapsenAi` bekommt zwar das ganze Blatt, verteilt aber vor dem Rechnen alles neu, was der Spieler nicht wissen kann. Ein Test
   prüft, dass andere verdeckte Karten den Zug nicht ändern. Die Stufen unterscheiden sich in der Zahl gedachter Verteilungen und
   darin, wie oft er unaufmerksam spielt.
+- Fertige Stiche stehen in `SchnapsenHand.Won`, die offen liegende zweite Karte einer Ansage in `Shown`. Beide dienen nur der
+  Anzeige; der Computer merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
 - Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
 - Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
 

@@ -147,11 +147,17 @@ public partial class MainWindow : Window
 
     public void ShowMail() => ShowFolder(_mail?.Folder ?? MailFolderKind.Inbox);
 
-    public void Compose(Draft? draft = null)
+    /// <summary>Eine neue, leere E-Mail.</summary>
+    public void ComposeNew(string to = "", long? accountId = null)
     {
-        if (State.Store.GetAccounts() is not [var first, ..])
-            return;
-        SetPage(new ComposeView(this, draft ?? new Draft { AccountId = first.Id }), null);
+        if (State.Store.GetAccounts() is [var first, ..])
+            Compose(State.Composer.New(accountId ?? first.Id, to));
+    }
+
+    public void Compose(Draft draft)
+    {
+        if (State.Store.GetAccounts().Count > 0)
+            SetPage(new ComposeView(this, draft), null);
     }
 
     public void ShowFolders() => SetPage(new FoldersView(this), NavFolders);
@@ -268,7 +274,7 @@ public partial class MainWindow : Window
     private void OnKey(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control && Page.Content is not (ComposeView or AccountView))
-            Compose();
+            ComposeNew();
         else if (e.Key == Key.F5 && State.Store.GetAccounts().Count > 0)
             _ = State.FetchAsync();
         else if (Page.Content is MailView mail && mail.HandleKey(e))

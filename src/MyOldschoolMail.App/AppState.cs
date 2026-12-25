@@ -291,11 +291,16 @@ public sealed class AppState
 
     private static string TempRoot => Path.Combine(Path.GetTempPath(), "myOldschoolMail");
 
-    public static string WriteTemp(string name, byte[] data)
+    public static string TempFile(string name)
     {
         var folder = Path.Combine(TempRoot, Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, name);
+        return Path.Combine(folder, name);
+    }
+
+    public static string WriteTemp(string name, byte[] data)
+    {
+        var path = TempFile(name);
         WriteFromInternet(path, data);
         // Änderungen gingen beim Aufräumen verloren; schreibgeschützt fragt Word nach einem anderen Speicherort.
         File.SetAttributes(path, FileAttributes.ReadOnly);
