@@ -8,12 +8,12 @@ public sealed class BugReportTests
     [Fact]
     public void Url_opens_a_filled_form_and_asks_for_the_screenshot()
     {
-        var url = BugReport.Url("Drucken geht nicht & hängt\nseit gestern", "myOldschoolMail 1.0", hasScreenshot: true);
+        var url = BugReport.Url("Drucken geht nicht & hängt\nseit gestern", "myOldSchoolMail 1.0", hasScreenshot: true);
         Assert.StartsWith(BugReport.Repository + "/issues/new?", url.AbsoluteUri);
         var query = HttpUtility.ParseQueryString(url.Query);
         Assert.Equal("Drucken geht nicht & hängt", query["title"]);
         Assert.Contains("seit gestern", query["body"]);
-        Assert.Contains("myOldschoolMail 1.0", query["body"]);
+        Assert.Contains("myOldSchoolMail 1.0", query["body"]);
         Assert.Contains(Texts.Get("Report_PasteHere"), query["body"]);
         Assert.DoesNotContain(Texts.Get("Report_PasteHere"), HttpUtility.ParseQueryString(BugReport.Url("x", "y", false).Query)["body"]);
     }

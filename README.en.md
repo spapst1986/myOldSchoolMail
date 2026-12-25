@@ -1,6 +1,6 @@
 <img src="assets/logo.png" width="120" alt="">
 
-# myOldschoolMail
+# myOldSchoolMail
 
 [Deutsch](README.md)
 
@@ -22,7 +22,7 @@ Published by [MyArea.at](https://www.myarea.at). The program is free and was cre
 ## Installation
 
 Download the installer `MyArea.MyOldschoolMail-win-Setup.exe` (Windows 10 or 11, 64-bit) from the
-[releases](https://github.com/spapst1986/myoldschoolmail/releases) and start it. It needs no administrator rights. The file is
+[releases](https://github.com/spapst1986/myOldSchoolMail/releases) and start it. It needs no administrator rights. The file is
 not signed yet, so Windows asks: choose "More info", then "Run anyway". Uninstalling keeps your emails.
 
 Gmail, iCloud and Yahoo need an app password; the program explains the steps. Outlook, Hotmail and Live sign in through the
@@ -30,7 +30,7 @@ browser, which still needs a one-time registration with Microsoft ([instructions
 
 ## Reporting problems
 
-Use "Report problem" at the bottom left of the program, or [Issues](https://github.com/spapst1986/myoldschoolmail/issues).
+Use "Report problem" at the bottom left of the program, or [Issues](https://github.com/spapst1986/myOldSchoolMail/issues).
 Reports are public: please do not include passwords or private emails.
 
 ## Development

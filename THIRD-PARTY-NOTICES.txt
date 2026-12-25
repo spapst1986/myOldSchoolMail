@@ -1,6 +1,6 @@
-Third-party components in myOldschoolMail
+Third-party components in myOldSchoolMail
 
-myOldschoolMail itself is licensed under the MIT License (see LICENSE).
+myOldSchoolMail itself is licensed under the MIT License (see LICENSE).
 It contains the following components.
 
 ==============================================================================

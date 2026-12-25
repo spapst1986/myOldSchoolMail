@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="AppName" xml:space="preserve"><value>myOldschoolMail</value></data>
+  <data name="AppName" xml:space="preserve"><value>myOldSchoolMail</value></data>
   <data name="Attachment" xml:space="preserve"><value>Anhang</value></data>
   <data name="From" xml:space="preserve"><value>Von:</value></data>
   <data name="To" xml:space="preserve"><value>An:</value></data>
@@ -220,8 +220,8 @@ So schalten Sie ihn ein:
 
 Versuchen Sie es danach noch einmal.</value></data>
   <data name="Err_MicrosoftOther" xml:space="preserve"><value>Sie haben sich bei Microsoft als {0} angemeldet, hier aber {1} eingegeben. Soll das Konto {0} für diese Adresse verwendet werden?</value></data>
-  <data name="Browser_Done" xml:space="preserve"><value>Fertig. Sie können dieses Fenster schließen und zu myOldschoolMail zurückkehren.</value></data>
-  <data name="Browser_Failed" xml:space="preserve"><value>Die Anmeldung hat nicht geklappt. Bitte kehren Sie zu myOldschoolMail zurück.</value></data>
+  <data name="Browser_Done" xml:space="preserve"><value>Fertig. Sie können dieses Fenster schließen und zu myOldSchoolMail zurückkehren.</value></data>
+  <data name="Browser_Failed" xml:space="preserve"><value>Die Anmeldung hat nicht geklappt. Bitte kehren Sie zu myOldSchoolMail zurück.</value></data>
   <data name="Guide_Gmail" xml:space="preserve"><value>Google verlangt für E-Mail-Programme ein eigenes App-Passwort:
 1. Auf „Seite öffnen“ klicken und bei Google anmelden.
 2. Einen Namen eingeben, zum Beispiel „Mail“, und das Passwort erstellen.
@@ -502,18 +502,18 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_FirstTrick" xml:space="preserve"><value>Der erste Stich der Gegner</value></data>
   <data name="Schnapsen_BackToGame" xml:space="preserve"><value>Zurück zum Spiel</value></data>
   <data name="Settings_Default" xml:space="preserve"><value>Standard-E-Mail-Programm</value></data>
-  <data name="Settings_DefaultText" xml:space="preserve"><value>Wenn Sie im Internet oder in einem anderen Programm auf eine E-Mail-Adresse klicken, kann sich myOldschoolMail öffnen.</value></data>
-  <data name="Settings_DefaultIs" xml:space="preserve"><value>myOldschoolMail ist Ihr Standard-E-Mail-Programm. Es öffnet sich, wenn Sie irgendwo auf eine E-Mail-Adresse klicken.</value></data>
+  <data name="Settings_DefaultText" xml:space="preserve"><value>Wenn Sie im Internet oder in einem anderen Programm auf eine E-Mail-Adresse klicken, kann sich myOldSchoolMail öffnen.</value></data>
+  <data name="Settings_DefaultIs" xml:space="preserve"><value>myOldSchoolMail ist Ihr Standard-E-Mail-Programm. Es öffnet sich, wenn Sie irgendwo auf eine E-Mail-Adresse klicken.</value></data>
   <data name="Settings_DefaultSet" xml:space="preserve"><value>Als Standard festlegen</value></data>
-  <data name="Settings_DefaultSteps11" xml:space="preserve"><value>Das letzte Wort hat Windows. Es öffnen sich jetzt die Windows-Einstellungen mit der Seite von myOldschoolMail.
+  <data name="Settings_DefaultSteps11" xml:space="preserve"><value>Das letzte Wort hat Windows. Es öffnen sich jetzt die Windows-Einstellungen mit der Seite von myOldSchoolMail.
 
 1. Klicken Sie dort oben auf den Knopf zum Festlegen als Standard.
-2. Fehlt dieser Knopf, klicken Sie auf „MAILTO“ und wählen Sie myOldschoolMail.
+2. Fehlt dieser Knopf, klicken Sie auf „MAILTO“ und wählen Sie myOldSchoolMail.
 3. Schließen Sie die Windows-Einstellungen wieder.</value></data>
   <data name="Settings_DefaultSteps10" xml:space="preserve"><value>Das letzte Wort hat Windows. Es öffnen sich jetzt die Windows-Einstellungen mit den Standard-Apps.
 
 1. Klicken Sie dort unter „E-Mail“ auf das angezeigte Programm.
-2. Wählen Sie myOldschoolMail.
+2. Wählen Sie myOldSchoolMail.
 3. Schließen Sie die Windows-Einstellungen wieder.</value></data>
   <data name="Settings_DefaultOpen" xml:space="preserve"><value>Einstellungen öffnen</value></data>
   <data name="Settings_Signature" xml:space="preserve"><value>Ihre Unterschrift (Signatur)</value></data>

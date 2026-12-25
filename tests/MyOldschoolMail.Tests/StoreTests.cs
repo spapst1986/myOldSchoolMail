@@ -195,6 +195,15 @@ public sealed class StoreTests : IDisposable
     }
 
     [Fact]
+    public void Backups_with_the_old_spelling_are_still_found()
+    {
+        var folder = Path.Combine(_t.Folder, "Sicherung");
+        var created = BackupService.Create(Store, folder, new DateTime(2026, 12, 1)).Path;
+        File.Move(created, Path.Combine(folder, Path.GetFileName(created).Replace("myOldSchoolMail", "myOldschoolMail")));
+        Assert.Equal(new DateTime(2026, 12, 1), Assert.Single(BackupService.List(folder)).Created);
+    }
+
+    [Fact]
     public void Only_own_old_backups_are_cleaned_up()
     {
         var folder = Path.Combine(_t.Folder, "Sicherung");

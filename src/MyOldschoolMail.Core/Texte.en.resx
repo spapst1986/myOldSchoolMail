@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="AppName" xml:space="preserve"><value>myOldschoolMail</value></data>
+  <data name="AppName" xml:space="preserve"><value>myOldSchoolMail</value></data>
   <data name="Attachment" xml:space="preserve"><value>Attachment</value></data>
   <data name="From" xml:space="preserve"><value>From:</value></data>
   <data name="To" xml:space="preserve"><value>To:</value></data>
@@ -220,8 +220,8 @@ To switch it on:
 
 Then try again.</value></data>
   <data name="Err_MicrosoftOther" xml:space="preserve"><value>You signed in with Microsoft as {0}, but entered {1} here. Should the account {0} be used for this address?</value></data>
-  <data name="Browser_Done" xml:space="preserve"><value>Done. You can close this window and return to myOldschoolMail.</value></data>
-  <data name="Browser_Failed" xml:space="preserve"><value>Signing in did not work. Please return to myOldschoolMail.</value></data>
+  <data name="Browser_Done" xml:space="preserve"><value>Done. You can close this window and return to myOldSchoolMail.</value></data>
+  <data name="Browser_Failed" xml:space="preserve"><value>Signing in did not work. Please return to myOldSchoolMail.</value></data>
   <data name="Guide_Gmail" xml:space="preserve"><value>Google requires a separate app password for email programs:
 1. Click “Open page” and sign in to Google.
 2. Enter a name, for example “Mail”, and create the password.
@@ -502,18 +502,18 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_FirstTrick" xml:space="preserve"><value>The opponents’ first trick</value></data>
   <data name="Schnapsen_BackToGame" xml:space="preserve"><value>Back to the game</value></data>
   <data name="Settings_Default" xml:space="preserve"><value>Default e-mail program</value></data>
-  <data name="Settings_DefaultText" xml:space="preserve"><value>When you click an e-mail address on the internet or in another program, myOldschoolMail can open.</value></data>
-  <data name="Settings_DefaultIs" xml:space="preserve"><value>myOldschoolMail is your default e-mail program. It opens whenever you click an e-mail address.</value></data>
+  <data name="Settings_DefaultText" xml:space="preserve"><value>When you click an e-mail address on the internet or in another program, myOldSchoolMail can open.</value></data>
+  <data name="Settings_DefaultIs" xml:space="preserve"><value>myOldSchoolMail is your default e-mail program. It opens whenever you click an e-mail address.</value></data>
   <data name="Settings_DefaultSet" xml:space="preserve"><value>Set as default</value></data>
-  <data name="Settings_DefaultSteps11" xml:space="preserve"><value>Windows has the final say. The Windows settings will now open on the page for myOldschoolMail.
+  <data name="Settings_DefaultSteps11" xml:space="preserve"><value>Windows has the final say. The Windows settings will now open on the page for myOldSchoolMail.
 
 1. Click the button at the top that sets the default.
-2. If that button is missing, click “MAILTO” and choose myOldschoolMail.
+2. If that button is missing, click “MAILTO” and choose myOldSchoolMail.
 3. Close the Windows settings again.</value></data>
   <data name="Settings_DefaultSteps10" xml:space="preserve"><value>Windows has the final say. The Windows settings will now open with the default apps.
 
 1. Under “Email”, click the program shown there.
-2. Choose myOldschoolMail.
+2. Choose myOldSchoolMail.
 3. Close the Windows settings again.</value></data>
   <data name="Settings_DefaultOpen" xml:space="preserve"><value>Open settings</value></data>
   <data name="Settings_Signature" xml:space="preserve"><value>Your signature</value></data>

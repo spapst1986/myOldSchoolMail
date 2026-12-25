@@ -11,7 +11,7 @@ Voraussetzung ist ein Azure-Konto. Reicht die Anmeldung mit dem Microsoft-Konto 
 selbst kostet nichts.
 
 1. <https://entra.microsoft.com> öffnen, dann **App-Registrierungen** und **Neue Registrierung**.
-2. Name: `myOldschoolMail`. Diesen Namen sehen die Benutzer bei der Anmeldung.
+2. Name: `myOldSchoolMail`. Diesen Namen sehen die Benutzer bei der Anmeldung.
 3. Unterstützte Kontotypen: eine Auswahl, die **persönliche Microsoft-Konten** einschließt.
 4. Umleitungs-URI: Plattform **Öffentlicher Client/nativ (mobil und Desktop)**, Adresse `http://localhost`.
 5. **Registrieren** anklicken und die **Anwendungs-ID (Client)** kopieren.

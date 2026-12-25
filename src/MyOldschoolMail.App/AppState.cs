@@ -134,7 +134,7 @@ public sealed class AppState
     public string BackupFolder
     {
         get => Store.GetSetting("backupfolder") ??
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "myOldschoolMail Sicherung");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "myOldSchoolMail Sicherung");
         set => Store.SetSetting("backupfolder", value);
     }
 

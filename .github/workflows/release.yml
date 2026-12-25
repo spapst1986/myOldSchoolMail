@@ -57,4 +57,4 @@ jobs:
       - name: Als Entwurf ablegen
         run: >
           dotnet vpk '[win]' upload github --channel win --repoUrl "$REPO" --token "$GH_TOKEN" --outputDir release
-          --tag "v$version" --releaseName "myOldschoolMail $version" --targetCommitish "$GITHUB_SHA"
+          --tag "v$version" --releaseName "myOldSchoolMail $version" --targetCommitish "$GITHUB_SHA"

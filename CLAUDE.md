@@ -1,4 +1,4 @@
-# myOldschoolMail
+# myOldSchoolMail
 
 E-Mail-Programm für Windows, Zielgruppe ab 60. WPF, .NET 10. Zuerst lesen: [docs/architektur.md](docs/architektur.md).
 

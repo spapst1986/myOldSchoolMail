@@ -9,7 +9,10 @@ public sealed record BackupFile(string Path, DateTime Created, long Size);
 /// <summary>Sichert alle Daten in eine ZIP-Datei in einem Ordner nach Wahl und stellt sie von dort wieder her.</summary>
 public static class BackupService
 {
-    private const string Prefix = "myOldschoolMail ";
+    private const string Prefix = "myOldSchoolMail ";
+
+    // Bis 0.10.0 hieß das Programm „myOldschoolMail“; diese Sicherungen zählen weiter mit.
+    private static readonly EnumerationOptions AnyCase = new() { MatchCasing = MatchCasing.CaseInsensitive };
     private const string EntryName = "mail.db";
     public const int KeepCount = 5;
 
@@ -42,7 +45,7 @@ public static class BackupService
     {
         if (!Directory.Exists(folder))
             return [];
-        return [.. Directory.GetFiles(folder, Prefix + "*.zip")
+        return [.. Directory.GetFiles(folder, Prefix + "*.zip", AnyCase)
             .Select(p => (Path: p, Ok: DateTime.TryParseExact(Path.GetFileNameWithoutExtension(p)[Prefix.Length..], "yyyy-MM-dd HH-mm-ss",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out var d), Date: d))
             .Where(x => x.Ok)
