@@ -1,0 +1,21 @@
+<Window x:Class="MyOldschoolMail.App.CardPicturesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:MyOldschoolMail.App"
+        Title="{l:T CardPictures_Title}" Width="820" MinWidth="560" MinHeight="420" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" Background="{StaticResource Surface}" Foreground="{StaticResource Ink}">
+    <DockPanel x:Name="Root" Margin="20">
+        <TextBlock DockPanel.Dock="Top" Text="{l:T CardPictures_Title}" Style="{StaticResource H1}" FontSize="24" Margin="0,0,0,8"/>
+        <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Button Style="{StaticResource Filled}" Content="{l:T CardPictures_Done}" l:Ui.Icon="check" IsCancel="True" Margin="0,0,12,0"/>
+            <Button Content="{l:T CardPictures_Folder}" l:Ui.Icon="folder-open" Margin="0,0,12,0" Click="OnFolder"/>
+            <Button x:Name="ClearButton" Content="{l:T CardPictures_Clear}" l:Ui.Icon="undo-2" Click="OnClear"/>
+        </WrapPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
+            <StackPanel>
+                <TextBlock Text="{l:T CardPictures_Text}" FontSize="18" LineHeight="26" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <WrapPanel x:Name="List" MaxWidth="660" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -501,4 +501,27 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Print_NoPrinter" xml:space="preserve"><value>No printer is set up on this computer.</value></data>
   <data name="Print_Sent" xml:space="preserve"><value>Printing.</value></data>
   <data name="Print_Failed" xml:space="preserve"><value>The printer did not accept the job. Please check that the printer is switched on and has paper.</value></data>
+  <data name="Card_eichel_0" xml:space="preserve"><value>Rudolf Harras</value></data>
+  <data name="Card_eichel_1" xml:space="preserve"><value>William Tell</value></data>
+  <data name="Card_eichel_4" xml:space="preserve"><value>Winter</value></data>
+  <data name="Card_laub_0" xml:space="preserve"><value>Walter Fürst</value></data>
+  <data name="Card_laub_1" xml:space="preserve"><value>Ulrich Rudenz</value></data>
+  <data name="Card_laub_4" xml:space="preserve"><value>Autumn</value></data>
+  <data name="Card_herz_0" xml:space="preserve"><value>Kuoni the Shepherd</value></data>
+  <data name="Card_herz_1" xml:space="preserve"><value>Hermann Gessler</value></data>
+  <data name="Card_herz_4" xml:space="preserve"><value>Spring</value></data>
+  <data name="Card_schellen_0" xml:space="preserve"><value>Itel Reding</value></data>
+  <data name="Card_schellen_1" xml:space="preserve"><value>W. Stauffacher</value></data>
+  <data name="Card_schellen_4" xml:space="preserve"><value>Summer</value></data>
+  <data name="CardPictures_Open" xml:space="preserve"><value>Your own card pictures …</value></data>
+  <data name="CardPictures_Title" xml:space="preserve"><value>Your own card pictures</value></data>
+  <data name="CardPictures_Text" xml:space="preserve"><value>Click a card and choose a picture for it. For a whole folder, the program recognises the cards by their file names, for example “Hearts King.jpg”. The pictures stay on this computer.</value></data>
+  <data name="CardPictures_Folder" xml:space="preserve"><value>Pictures from a folder</value></data>
+  <data name="CardPictures_Clear" xml:space="preserve"><value>Remove own pictures</value></data>
+  <data name="CardPictures_ClearText" xml:space="preserve"><value>You will see the built-in cards again. Your picture files on the computer are kept.</value></data>
+  <data name="CardPictures_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="CardPictures_Filter" xml:space="preserve"><value>Pictures</value></data>
+  <data name="CardPictures_Bad" xml:space="preserve"><value>“{0}” cannot be opened as a picture.</value></data>
+  <data name="CardPictures_Found" xml:space="preserve"><value>{0} of 20 cards got a picture from this folder.</value></data>
+  <data name="CardPictures_NoneFound" xml:space="preserve"><value>There was no matching picture in this folder. The file name must contain the suit and the card, for example “Hearts King.jpg”.</value></data>
 </root>

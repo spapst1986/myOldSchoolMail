@@ -97,6 +97,9 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
   Anzeige; der Computer merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
 - Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
 - Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
+  Vom überlieferten doppeldeutschen Blatt stammen nur die Themen (Wilhelm Tell, Jahreszeiten). Bilder käuflicher Karten gehören
+  weder ins Programm noch ins Repo, auch nicht als Vorlage.
+- Eigene Kartenbilder des Benutzers (`CardPictures`) liegen verkleinert in den Einstellungen und damit in der Sicherung.
 
 ## Fehler melden
 

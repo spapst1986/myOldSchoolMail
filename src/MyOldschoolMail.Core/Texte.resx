@@ -501,4 +501,27 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Print_NoPrinter" xml:space="preserve"><value>Auf diesem Computer ist kein Drucker eingerichtet.</value></data>
   <data name="Print_Sent" xml:space="preserve"><value>Wird gedruckt.</value></data>
   <data name="Print_Failed" xml:space="preserve"><value>Der Drucker hat den Auftrag nicht angenommen. Bitte schauen Sie, ob der Drucker eingeschaltet ist und Papier hat.</value></data>
+  <data name="Card_eichel_0" xml:space="preserve"><value>Rudolf Harras</value></data>
+  <data name="Card_eichel_1" xml:space="preserve"><value>Wilhelm Tell</value></data>
+  <data name="Card_eichel_4" xml:space="preserve"><value>Winter</value></data>
+  <data name="Card_laub_0" xml:space="preserve"><value>Walter Fürst</value></data>
+  <data name="Card_laub_1" xml:space="preserve"><value>Ulrich Rudenz</value></data>
+  <data name="Card_laub_4" xml:space="preserve"><value>Herbst</value></data>
+  <data name="Card_herz_0" xml:space="preserve"><value>Kuoni der Hirt</value></data>
+  <data name="Card_herz_1" xml:space="preserve"><value>Hermann Geßler</value></data>
+  <data name="Card_herz_4" xml:space="preserve"><value>Frühling</value></data>
+  <data name="Card_schellen_0" xml:space="preserve"><value>Itel Reding</value></data>
+  <data name="Card_schellen_1" xml:space="preserve"><value>W. Stauffacher</value></data>
+  <data name="Card_schellen_4" xml:space="preserve"><value>Sommer</value></data>
+  <data name="CardPictures_Open" xml:space="preserve"><value>Eigene Kartenbilder …</value></data>
+  <data name="CardPictures_Title" xml:space="preserve"><value>Eigene Kartenbilder</value></data>
+  <data name="CardPictures_Text" xml:space="preserve"><value>Klicken Sie auf eine Karte und wählen Sie ein Bild dafür aus. Bei einem ganzen Ordner erkennt das Programm die Karten am Dateinamen, zum Beispiel „Herz König.jpg“. Die Bilder bleiben auf diesem Computer.</value></data>
+  <data name="CardPictures_Folder" xml:space="preserve"><value>Bilder aus einem Ordner</value></data>
+  <data name="CardPictures_Clear" xml:space="preserve"><value>Eigene Bilder entfernen</value></data>
+  <data name="CardPictures_ClearText" xml:space="preserve"><value>Danach sehen Sie wieder die mitgelieferten Karten. Ihre Bilddateien auf dem Computer bleiben erhalten.</value></data>
+  <data name="CardPictures_Done" xml:space="preserve"><value>Fertig</value></data>
+  <data name="CardPictures_Filter" xml:space="preserve"><value>Bilder</value></data>
+  <data name="CardPictures_Bad" xml:space="preserve"><value>„{0}“ lässt sich nicht als Bild öffnen.</value></data>
+  <data name="CardPictures_Found" xml:space="preserve"><value>{0} von 20 Karten haben ein Bild aus diesem Ordner bekommen.</value></data>
+  <data name="CardPictures_NoneFound" xml:space="preserve"><value>In diesem Ordner war kein passendes Bild. Im Dateinamen müssen Farbe und Karte stehen, zum Beispiel „Herz König.jpg“.</value></data>
 </root>

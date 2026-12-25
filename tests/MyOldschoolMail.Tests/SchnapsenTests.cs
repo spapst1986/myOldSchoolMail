@@ -65,6 +65,24 @@ public sealed class SchnapsenTests : IDisposable
         Assert.Equal(3, h.Value); // Gegner ohne Stich
     }
 
+    [Theory]
+    [InlineData("Herz König.jpg", true, 2, Cards.King)]
+    [InlineData("herzass.png", true, 2, Cards.Ace)]
+    [InlineData("Karte-Schellen-10.JPG", true, 3, Cards.Ten)]
+    [InlineData("eichel_o.png", true, 0, Cards.Ober)]
+    [InlineData("10_of_hearts.png", false, 2, Cards.Ten)]
+    [InlineData("queen_of_spades2.png", false, 1, Cards.Ober)]
+    [InlineData("KaroBube.gif", false, 3, Cards.Unter)]
+    public void Card_is_recognised_by_file_name(string file, bool german, int suit, int rank) =>
+        Assert.Equal(Cards.Of(suit, rank), CardFileName.Parse(file, german));
+
+    [Theory]
+    [InlineData("Herz 7.jpg")]
+    [InlineData("Rückseite.jpg")]
+    [InlineData("Herz und Laub Ass.jpg")]
+    [InlineData("Urlaub 2020.jpg")]
+    public void Other_files_are_no_cards(string file) => Assert.Null(CardFileName.Parse(file, true));
+
     [Fact]
     public void The_second_card_of_a_meld_stays_open_until_it_is_played()
     {

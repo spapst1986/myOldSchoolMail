@@ -5,10 +5,11 @@ using MyOldschoolMail.Core;
 
 namespace MyOldschoolMail.App;
 
-/// <summary>Zeichnet eine Spielkarte aus den Bildern in Cards.xaml, im Verhältnis 100 zu 156.</summary>
+/// <summary>Zeichnet eine Spielkarte aus den Bildern in Cards.xaml oder einem eigenen Bild, im Verhältnis 100 zu 156.</summary>
 public sealed class CardFace : FrameworkElement
 {
     private static readonly Typeface Bold = new(new("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Condensed);
+    private static readonly Brush Parchment = new SolidColorBrush(Color.FromRgb(0xFF, 0xF6, 0xDD));
     private static readonly string[] GermanSuits = ["eichel", "laub", "herz", "schellen"];
     private static readonly string[] FrenchSuits = ["club", "spade", "heart", "diamond"];
 
@@ -47,6 +48,8 @@ public sealed class CardFace : FrameworkElement
         var edge = new Pen((Brush)FindResource("Ink"), 1);
         if (Card < 0)
             Back(dc, edge);
+        else if (CardPictures.Get(German, Card) is { } picture)
+            Own(dc, edge, picture);
         else
             Front(dc, edge);
         dc.Pop();
@@ -66,6 +69,21 @@ public sealed class CardFace : FrameworkElement
         dc.Pop();
     }
 
+    private static void Own(DrawingContext dc, Pen edge, ImageSource picture)
+    {
+        var card = new Rect(0.5, 0.5, 99, 155);
+        dc.DrawRoundedRectangle(Brushes.White, null, card, 8, 8);
+        // Ein paar Prozent dehnen fällt nicht auf. Passt das Bild gar nicht, bleibt es ganz und bekommt einen Rand.
+        var shape = picture.Height / picture.Width / (card.Height / card.Width);
+        var area = shape is > 0.88 and < 1.14 ? card
+            : shape > 1 ? new Rect(50 - card.Width / shape / 2, card.Y, card.Width / shape, card.Height)
+            : new Rect(card.X, 78 - card.Height * shape / 2, card.Width, card.Height * shape);
+        dc.PushClip(new RectangleGeometry(card, 8, 8));
+        dc.DrawImage(picture, area);
+        dc.Pop();
+        dc.DrawRoundedRectangle(null, edge, card, 8, 8);
+    }
+
     private void Front(DrawingContext dc, Pen edge)
     {
         var (suit, rank) = (Cards.Suit(Card), Cards.Rank(Card));
@@ -77,9 +95,13 @@ public sealed class CardFace : FrameworkElement
         {
             if (half == 1)
                 dc.PushTransform(new RotateTransform(180, 50, 78));
-            var court = rank switch { Cards.King => "king", Cards.Ober => German ? "ober" : "queen", Cards.Unter => German ? "unter" : "jack", _ => null };
+            var court = rank switch { Cards.King => "king", Cards.Ober => German ? "ober" : "queen", Cards.Unter => German ? "unter" : "jack",
+                Cards.Ace when German => "ace", _ => null };
             if (court != null)
-                Draw(dc, (Drawing)FindResource($"card-{court}-{name}"), 7, 78 - 64.5, 0.43);
+            {
+                Draw(dc, (Drawing)FindResource($"card-{court}-{name}"), 5, 5, 0.45);
+                dc.DrawRoundedRectangle(Brushes.White, new Pen(edge.Brush, 0.8), new(0.5, 0.5, 27, 58), 8, 8);
+            }
             else if (rank == Cards.Ten)
                 foreach (var (x, y) in new[] { (40.0, 12.0), (60, 12), (40, 33), (60, 33), (50, 55) })
                     Draw(dc, symbol, x - 9.5, y, 0.19);
@@ -87,10 +109,46 @@ public sealed class CardFace : FrameworkElement
             if (half == 1)
                 dc.Pop();
         }
-        if (rank == Cards.Ace)
+        dc.DrawRoundedRectangle(null, edge, new(0.5, 0.5, 99, 155), 8, 8);
+        if (rank == Cards.Ten)
+            return;
+        if (rank == Cards.Ace && !German)
             Draw(dc, symbol, 22, 50, 0.56);
-        else if (rank != Cards.Ten)
-            dc.DrawLine(edge, new(8, 78), new(92, 78));
+        else if (German)
+            Ribbon(dc, rank == Cards.King ? Texts.Get("Schnapsen_RankKing") : FigureName(suit, rank), new Pen(edge.Brush, 0.8));
+        else
+            dc.DrawLine(edge, new(5, 78), new(95, 78));
+    }
+
+    private static string FigureName(int suit, int rank) => Texts.Get((suit, rank) switch
+    {
+        (0, Cards.Unter) => "Card_eichel_0",
+        (0, Cards.Ober) => "Card_eichel_1",
+        (1, Cards.Unter) => "Card_laub_0",
+        (1, Cards.Ober) => "Card_laub_1",
+        (2, Cards.Unter) => "Card_herz_0",
+        (2, Cards.Ober) => "Card_herz_1",
+        (3, Cards.Unter) => "Card_schellen_0",
+        (3, Cards.Ober) => "Card_schellen_1",
+        (0, _) => "Card_eichel_4",
+        (1, _) => "Card_laub_4",
+        (2, _) => "Card_herz_4",
+        _ => "Card_schellen_4",
+    });
+
+    /// <summary>Der Name der Figur in der Mitte, wie auf alten Karten. Zum Spielen braucht man ihn nicht.</summary>
+    private void Ribbon(DrawingContext dc, string name, Pen edge)
+    {
+        // Auf kleinen Karten wäre die Schrift nur ein Gekritzel.
+        if (ActualWidth < 80)
+        {
+            dc.DrawRectangle(Parchment, edge, new(5, 76, 90, 4));
+            return;
+        }
+        dc.DrawRectangle(Parchment, edge, new(5, 71.5, 90, 13));
+        var text = new FormattedText(name, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Bold, 9.5, (Brush)FindResource("Ink"),
+            VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        dc.DrawText(text, new(50 - text.Width / 2, 78 - text.Height / 2));
     }
 
     private void Corner(DrawingContext dc, int rank, Drawing symbol)

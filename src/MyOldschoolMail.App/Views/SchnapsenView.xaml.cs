@@ -32,8 +32,8 @@ public partial class SchnapsenView : UserControl
         _shell = shell;
         _options = shell.State.Schnapsen;
         InitializeComponent();
-        GermanBox.Content = Sample(true, Texts.Get("Schnapsen_CardsGerman"));
-        FrenchBox.Content = Sample(false, Texts.Get("Schnapsen_CardsFrench"));
+        CardPictures.Load(State.Store);
+        ShowSamples();
         ShowOptions();
         _game = State.Store.LoadSchnapsen();
         // Beim Verlassen der Seite darf im Hintergrund nichts weiterspielen.
@@ -42,6 +42,18 @@ public partial class SchnapsenView : UserControl
             Continue();
         else
             ShowSetup();
+    }
+
+    private void ShowSamples()
+    {
+        GermanBox.Content = Sample(true, Texts.Get("Schnapsen_CardsGerman"));
+        FrenchBox.Content = Sample(false, Texts.Get("Schnapsen_CardsFrench"));
+    }
+
+    private void OnPictures(object sender, RoutedEventArgs e)
+    {
+        new CardPicturesWindow(_shell, German).ShowDialog();
+        ShowSamples();
     }
 
     private static StackPanel Sample(bool german, string name)
