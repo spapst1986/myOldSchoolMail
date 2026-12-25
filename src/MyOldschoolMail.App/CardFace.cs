@@ -164,8 +164,13 @@ public sealed class CardFace : FrameworkElement
         var color = (Brush)FindResource(!German && Cards.Suit(Card) >= 2 ? "Red" : "Ink");
         var text = new FormattedText(letter, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Bold, rank == Cards.Ten ? 25 : 28, color,
             VisualTreeHelper.GetDpi(this).PixelsPerDip);
-        dc.DrawText(text, new(15.5 - text.Width / 2, 1));
-        Draw(dc, symbol, 5.5, 36, 0.2);
+        // Auf doppeldeutschen Karten erkennt man den Ober daran, dass sein Farbzeichen oben steht, beim Unter steht es unten.
+        var symbolOnTop = German && rank == Cards.Ober;
+        dc.DrawText(text, new(15.5 - text.Width / 2, symbolOnTop ? 21 : 1));
+        if (symbolOnTop)
+            Draw(dc, symbol, 3.5, 4, 0.22);
+        else
+            Draw(dc, symbol, 5.5, 36, 0.2);
     }
 
     private static void Draw(DrawingContext dc, Drawing drawing, double x, double y, double scale)
