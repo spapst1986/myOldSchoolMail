@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Markup;
 using MyOldschoolMail.Core;
+using Velopack;
 
 namespace MyOldschoolMail.App;
 
@@ -14,6 +15,16 @@ public partial class App : Application
     private string[] _args = [];
 
     public const string LogName = "fehler.log";
+
+    [STAThread]
+    private static void Main()
+    {
+        // Muss vor allem anderen stehen: Beim Installieren und Aktualisieren ruft Velopack das Programm kurz ohne Fenster auf.
+        VelopackApp.Build().SetAutoApplyOnStartup(false).Run();
+        var app = new App();
+        app.InitializeComponent();
+        app.Run();
+    }
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -78,6 +89,13 @@ public partial class App : Application
                 window.WindowState = WindowState.Maximized;
             window.Activate();
         }), null, -1, false);
+    }
+
+    /// <summary>Beendet das Programm, tauscht es aus und startet die neue Version.</summary>
+    public void ApplyUpdate(Updater updater)
+    {
+        updater.ApplyAfterExit(_args);
+        Shutdown();
     }
 
     /// <summary>Startet das Programm neu, z. B. in einer anderen Sprache.</summary>

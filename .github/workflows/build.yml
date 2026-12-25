@@ -46,9 +46,9 @@ jobs:
           MOSM_TEST_SERVER: '1'
         run: dotnet test MyOldschoolMail.slnx --no-build --configuration Release
       - name: Programm erstellen
-        run: dotnet publish src/MyOldschoolMail.App --configuration Release --runtime win-x64 --output publish
+        run: tools/release.sh publish
       - uses: actions/upload-artifact@v4
         with:
           name: myOldschoolMail
-          path: publish/myOldschoolMail.exe
+          path: publish/*-Setup.exe
           retention-days: 14

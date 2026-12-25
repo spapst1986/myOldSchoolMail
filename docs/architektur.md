@@ -61,6 +61,20 @@ Gmail, iCloud und Yahoo nutzen bewusst App-Passwörter: Eine Browser-Anmeldung b
 Wechsel in den Einstellungen startet das Programm neu, weil `{l:T …}` nur einmal beim Aufbau einer Seite gelesen wird.
 Datumsangaben immer über `Texts.Date`.
 
+## Updates
+
+`Updater` sucht beim Start mit Velopack bei den GitHub-Releases nach einer neuen Version. Geladen und eingespielt wird erst nach
+„Jetzt aktualisieren“; ohne Internet oder ohne Installation geschieht nichts. Die Velopack-Kennung `MyArea.MyOldschoolMail`
+muss anders heißen als der Datenordner `myOldschoolMail`, weil das Deinstallieren `%LOCALAPPDATA%\<Kennung>` löscht.
+Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
+
+## Sudoku
+
+- `SudokuGenerator` leert ein volles Feld, solange es genau eine Lösung gibt. `SudokuLogic` löst danach ohne Raten; der schwerste
+  nötige Schritt bestimmt die Stufe. Dieselben Schritte liefern die Erklärungen der Tipps.
+- Punkte: 100 minus angezeigte Fehler. Dieselbe falsche Zahl im selben Feld zählt einmal, Tipps kosten nichts.
+- Das laufende Spiel liegt nach jedem Zug in den Einstellungen (`sudokugame`), gelöste Spiele in der Tabelle `sudoku`.
+
 ## Fehler melden
 
 `BugReport` öffnet ein vorausgefülltes GitHub-Formular im Browser. Ein direkter Versand bräuchte einen Zugangsschlüssel in der

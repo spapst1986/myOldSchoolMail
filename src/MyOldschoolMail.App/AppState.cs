@@ -99,6 +99,26 @@ public sealed class AppState
         set { Store.SetSetting("calendar", value ? "1" : "0"); SettingsChanged?.Invoke(); }
     }
 
+    public bool GamesEnabled
+    {
+        get => Store.GetSetting("games") == "1";
+        set { Store.SetSetting("games", value ? "1" : "0"); SettingsChanged?.Invoke(); }
+    }
+
+    /// <summary>Die zuletzt gewählte Stufe.</summary>
+    public SudokuLevel SudokuLevel
+    {
+        get => int.TryParse(Store.GetSetting("sudokulevel"), out var v) ? (SudokuLevel)Math.Clamp(v, 0, 3) : SudokuLevel.Easy;
+        set => Store.SetSetting("sudokulevel", ((int)value).ToString());
+    }
+
+    /// <summary>Fehler sofort zeigen statt erst am Ende.</summary>
+    public bool SudokuCheckAtOnce
+    {
+        get => Store.GetSetting("sudokucheck") != "0";
+        set => Store.SetSetting("sudokucheck", value ? "1" : "0");
+    }
+
     public bool AutoBackup
     {
         get => Store.GetSetting("autobackup") != "0";

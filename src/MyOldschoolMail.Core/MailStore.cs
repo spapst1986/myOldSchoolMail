@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 3;
+    public const int SchemaVersion = 4;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -47,7 +47,7 @@ public sealed class MailStore
         if (version > 0)
         {
             Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
-                + SendersTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
+                + (version < 3 ? SendersTable : "") + SudokuTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -89,6 +89,7 @@ public sealed class MailStore
                 day TEXT NOT NULL, time TEXT);
             CREATE INDEX ix_events_day ON events(day);
             {SendersTable}
+            {SudokuTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             PRAGMA user_version={SchemaVersion};
             COMMIT;
@@ -96,6 +97,7 @@ public sealed class MailStore
     }
 
     private const string SendersTable = "CREATE TABLE senders(address TEXT PRIMARY KEY COLLATE NOCASE, rule INTEGER NOT NULL);";
+    private const string SudokuTable = "CREATE TABLE sudoku(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, points INTEGER NOT NULL, mistakes INTEGER NOT NULL, hints INTEGER NOT NULL);";
 
     // ---- Konten ----
 
@@ -503,6 +505,32 @@ public sealed class MailStore
     public void DeleteEntry(long id) => Exec("DELETE FROM events WHERE id=$id", ("$id", id));
 
     private static string Iso(DateOnly d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    // ---- Sudoku ----
+
+    /// <summary>Das angefangene Spiel.</summary>
+    public SudokuGame? LoadSudoku() => SudokuGame.Load(GetSetting("sudokugame"));
+
+    public void SaveSudoku(SudokuGame game) => SetSetting("sudokugame", game.Save());
+
+    /// <summary>Trägt ein gelöstes Spiel ein und beendet es, damit es nicht doppelt zählt.</summary>
+    public void FinishSudoku(SudokuGame game)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        Exec(con, "INSERT INTO sudoku(level,points,mistakes,hints) VALUES($l,$p,$m,$h)",
+            ("$l", (int)game.Puzzle.Level), ("$p", game.Points), ("$m", game.Mistakes), ("$h", game.Hints));
+        Exec(con, "DELETE FROM settings WHERE key='sudokugame'");
+        tx.Commit();
+    }
+
+    /// <summary>Immer alle vier Stufen, auch noch nie gespielte.</summary>
+    public IReadOnlyList<SudokuStatistics> GetSudokuStatistics()
+    {
+        var played = Query("SELECT level,COUNT(*),SUM(mistakes=0),SUM(points),SUM(hints) FROM sudoku GROUP BY level",
+            r => new SudokuStatistics((SudokuLevel)r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3), r.GetInt32(4)));
+        return [.. Enum.GetValues<SudokuLevel>().Select(l => played.FirstOrDefault(p => p.Level == l) ?? new(l, 0, 0, 0, 0))];
+    }
 
     // ---- Einstellungen ----
 

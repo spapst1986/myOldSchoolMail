@@ -101,7 +101,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; PRAGMA user_version=1;";
+            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; DROP TABLE sudoku; PRAGMA user_version=1;";
             cmd.ExecuteNonQuery();
         }
         var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "Sicherung"), new DateTime(2026, 12, 24));
@@ -115,6 +115,23 @@ public sealed class StoreTests : IDisposable
         Assert.Equal(SignInKind.Microsoft, Store.GetAccounts()[0].SignIn);
         Store.SetSenderRule("x@boese.example", SenderRule.Blocked);
         Assert.Single(Store.GetSenders(SenderRule.Blocked));
+        Assert.All(Store.GetSudokuStatistics(), s => Assert.Equal(0, s.Solved));
+    }
+
+    [Fact]
+    public void Data_from_version_0_4_keep_their_blocked_senders()
+    {
+        Store.SetSenderRule("x@boese.example", SenderRule.Blocked);
+        using (var con = new SqliteConnection($"Data Source={Store.DatabasePath}"))
+        {
+            con.Open();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "DROP TABLE sudoku; PRAGMA user_version=3;";
+            cmd.ExecuteNonQuery();
+        }
+        _t.Store = new MailStore(Store.DatabasePath);
+        Assert.Single(Store.GetSenders(SenderRule.Blocked));
+        Assert.Equal(4, Store.GetSudokuStatistics().Count);
     }
 
     [Fact]

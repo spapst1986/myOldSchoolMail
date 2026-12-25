@@ -277,7 +277,7 @@ Dafür muss bei Apple die Zwei-Faktor-Anmeldung eingeschaltet sein.</value></dat
   <data name="About_LiabilityTitle" xml:space="preserve"><value>Haftungsausschluss</value></data>
   <data name="About_Liability" xml:space="preserve"><value>Das Programm wird kostenlos und ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung, zum Beispiel für verlorene E-Mails. Die Warnungen vor falschen Absendern helfen, erkennen aber nicht jeden Betrug. Bitte sichern Sie Ihre Daten regelmäßig.</value></data>
   <data name="About_PrivacyTitle" xml:space="preserve"><value>Datenschutz</value></data>
-  <data name="About_Privacy" xml:space="preserve"><value>Ihre E-Mails liegen auf diesem Computer und bei Ihrem E-Mail-Anbieter. Der Herausgeber bekommt keine Daten. Bei weniger bekannten Anbietern fragt das Programm beim Einrichten Mozilla nach den Servereinstellungen und nennt dabei nur den Teil Ihrer Adresse nach dem @.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Ihre E-Mails liegen auf diesem Computer und bei Ihrem E-Mail-Anbieter. Der Herausgeber bekommt keine Daten. Bei weniger bekannten Anbietern fragt das Programm beim Einrichten Mozilla nach den Servereinstellungen und nennt dabei nur den Teil Ihrer Adresse nach dem @. Beim Start schaut es bei GitHub nach, ob es eine neue Version gibt; dabei wird wie bei jeder Internetseite Ihre Internetadresse (IP) übertragen, sonst nichts über Sie.</value></data>
   <data name="Report_Title" xml:space="preserve"><value>Fehler melden</value></data>
   <data name="Report_What" xml:space="preserve"><value>Was ist passiert?</value></data>
   <data name="Report_Screenshot" xml:space="preserve"><value>Bildschirmfoto beilegen</value></data>
@@ -289,4 +289,70 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Report_NeedText" xml:space="preserve"><value>Bitte beschreiben Sie kurz, was passiert ist.</value></data>
   <data name="Report_NoClipboard" xml:space="preserve"><value>Das Bildschirmfoto konnte nicht kopiert werden. Versuchen Sie es noch einmal oder lassen Sie es weg.</value></data>
   <data name="Report_PasteHere" xml:space="preserve"><value>(Bildschirmfoto hier mit Strg+V einfügen und diese Zeile löschen)</value></data>
+  <data name="Nav_Sudoku" xml:space="preserve"><value>Sudoku</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Spiele</value></data>
+  <data name="Settings_GamesOn" xml:space="preserve"><value>Spiele anzeigen (Sudoku)</value></data>
+  <data name="Update_Found" xml:space="preserve"><value>Eine neue Version ist da ({0}). Ihre E-Mails bleiben erhalten.</value></data>
+  <data name="Update_Now" xml:space="preserve"><value>Jetzt aktualisieren</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Später</value></data>
+  <data name="Update_Loading" xml:space="preserve"><value>Die neue Version wird geladen: {0} %. Danach startet das Programm neu.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Das Aktualisieren hat nicht geklappt. Das Programm funktioniert weiter wie bisher. Bitte versuchen Sie es später noch einmal.
+
+{0}</value></data>
+  <data name="Sudoku_New" xml:space="preserve"><value>Neues Sudoku</value></data>
+  <data name="Sudoku_Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="Sudoku_Hint" xml:space="preserve"><value>Tipp</value></data>
+  <data name="Sudoku_Check" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="Sudoku_Statistics" xml:space="preserve"><value>Statistik</value></data>
+  <data name="Sudoku_Erase" xml:space="preserve"><value>Feld leeren</value></data>
+  <data name="Sudoku_Notes" xml:space="preserve"><value>Notizen (kleine Zahlen)</value></data>
+  <data name="Sudoku_Score" xml:space="preserve"><value>{0} · {1} Punkte · Fehler: {2}</value></data>
+  <data name="Sudoku_Help" xml:space="preserve"><value>Klicken Sie auf ein leeres Feld und dann auf eine Zahl. Das Spiel wird von selbst gespeichert, Sie können jederzeit aufhören und später weiterspielen.</value></data>
+  <data name="Sudoku_Given" xml:space="preserve"><value>Diese Zahl gehört zum Rätsel und lässt sich nicht ändern.</value></data>
+  <data name="Sudoku_Rules" xml:space="preserve"><value>In jeder Zeile, in jeder Spalte und in jedem Block kommt jede Zahl von 1 bis 9 genau einmal vor.</value></data>
+  <data name="Sudoku_ChooseLevel" xml:space="preserve"><value>Wie schwer soll es sein?</value></data>
+  <data name="Sudoku_ChooseCheck" xml:space="preserve"><value>Wann sollen Fehler angezeigt werden?</value></data>
+  <data name="Sudoku_CheckAtOnce" xml:space="preserve"><value>Sofort</value></data>
+  <data name="Sudoku_CheckAtEnd" xml:space="preserve"><value>Erst am Ende</value></data>
+  <data name="Sudoku_Points" xml:space="preserve"><value>Ein fehlerfreies Sudoku bringt 100 Punkte. Jeder angezeigte Fehler kostet einen Punkt, Tipps kosten nichts.</value></data>
+  <data name="Sudoku_Start" xml:space="preserve"><value>Los geht’s</value></data>
+  <data name="Sudoku_Continue" xml:space="preserve"><value>Weiterspielen</value></data>
+  <data name="Sudoku_Replace" xml:space="preserve"><value>Das angefangene Sudoku wird dabei verworfen.</value></data>
+  <data name="Sudoku_Level0" xml:space="preserve"><value>Leicht</value></data>
+  <data name="Sudoku_Level1" xml:space="preserve"><value>Mittel</value></data>
+  <data name="Sudoku_Level2" xml:space="preserve"><value>Schwer</value></data>
+  <data name="Sudoku_Level3" xml:space="preserve"><value>Sehr schwer</value></data>
+  <data name="Sudoku_NoMistakes" xml:space="preserve"><value>Bis jetzt ist alles richtig.</value></data>
+  <data name="Sudoku_Mistakes" xml:space="preserve"><value>Falsche Zahlen: {0}. Sie sind rot markiert.</value></data>
+  <data name="Sudoku_HintCell" xml:space="preserve"><value>Das umrahmte Feld können Sie jetzt lösen. Welche Zahl gehört dorthin?</value></data>
+  <data name="Sudoku_HintWhy" xml:space="preserve"><value>Erklärung zeigen</value></data>
+  <data name="Sudoku_HintDigit" xml:space="preserve"><value>Zahl eintragen</value></data>
+  <data name="Sudoku_HintDone" xml:space="preserve"><value>Es war die {0}.</value></data>
+  <data name="Sudoku_HintWrong" xml:space="preserve"><value>Die rot markierten Zahlen stimmen noch nicht. Bitte bessern Sie diese zuerst aus.</value></data>
+  <data name="Sudoku_HintPlain" xml:space="preserve"><value>Dieses Feld lässt sich nur durch Ausprobieren finden.</value></data>
+  <data name="Sudoku_WhyHiddenSingle" xml:space="preserve"><value>In {0} fehlt eine Zahl, die nur in das umrahmte Feld passt. Für die anderen leeren Felder von {0} steht sie schon in derselben Zeile, in derselben Spalte oder im selben Block.</value></data>
+  <data name="Sudoku_WhyHiddenSingleAfter" xml:space="preserve"><value>Damit bleibt in {0} für eine Zahl nur noch das umrahmte Feld übrig.</value></data>
+  <data name="Sudoku_WhyNakedSingle" xml:space="preserve"><value>In der Zeile, der Spalte und dem Block des umrahmten Feldes stehen zusammen schon acht verschiedene Zahlen. Es bleibt nur eine übrig.</value></data>
+  <data name="Sudoku_WhyNakedSingleAfter" xml:space="preserve"><value>Damit bleibt für das umrahmte Feld nur noch eine Zahl übrig.</value></data>
+  <data name="Sudoku_WhyPointing" xml:space="preserve"><value>Die {0} kann in {1} nur in Feldern stehen, die auch in {2} liegen. Im Rest von {2} kommt die {0} daher nicht vor.</value></data>
+  <data name="Sudoku_WhyNakedSet" xml:space="preserve"><value>In {1} kommen für diese Felder nur die Zahlen {0} in Frage: {2}. In den anderen Feldern von {1} scheiden diese Zahlen daher aus.</value></data>
+  <data name="Sudoku_WhyHiddenSet" xml:space="preserve"><value>In {1} passen die Zahlen {0} nur in diese Felder: {2}. Andere Zahlen scheiden dort daher aus.</value></data>
+  <data name="Sudoku_WhyXWing" xml:space="preserve"><value>In {1} und in {2} passt die {0} nur in je zwei Felder, und diese liegen alle in {3} und {4}. Im Rest von {3} und {4} kommt die {0} daher nicht vor.</value></data>
+  <data name="Sudoku_WhyXYWing" xml:space="preserve"><value>In drei Feldern sind nur je zwei Zahlen möglich: {1}; {2}; {3}. Welche davon auch stimmen, in einem der beiden letzten steht sicher die {0}. Felder, die mit beiden in einer Zeile, einer Spalte oder einem Block liegen, können daher keine {0} enthalten.</value></data>
+  <data name="Sudoku_Row" xml:space="preserve"><value>Zeile {0}</value></data>
+  <data name="Sudoku_Column" xml:space="preserve"><value>Spalte {0}</value></data>
+  <data name="Sudoku_Block" xml:space="preserve"><value>Block {0}</value></data>
+  <data name="Sudoku_Cell" xml:space="preserve"><value>Zeile {0}, Spalte {1}</value></data>
+  <data name="Sudoku_CellEmpty" xml:space="preserve"><value>leer</value></data>
+  <data name="Sudoku_CellWrong" xml:space="preserve"><value>falsch</value></data>
+  <data name="Sudoku_Solved" xml:space="preserve"><value>Bravo, gelöst!</value></data>
+  <data name="Sudoku_SolvedPerfect" xml:space="preserve"><value>Ohne einen einzigen Fehler! Dafür gibt es 100 Punkte.</value></data>
+  <data name="Sudoku_SolvedText" xml:space="preserve"><value>Punkte: {0} von 100. Fehler: {1}.</value></data>
+  <data name="Sudoku_ColLevel" xml:space="preserve"><value>Stufe</value></data>
+  <data name="Sudoku_ColSolved" xml:space="preserve"><value>Gelöst</value></data>
+  <data name="Sudoku_ColPerfect" xml:space="preserve"><value>Fehlerfrei</value></data>
+  <data name="Sudoku_ColPoints" xml:space="preserve"><value>Punkte</value></data>
+  <data name="Sudoku_ColAverage" xml:space="preserve"><value>Im Schnitt</value></data>
+  <data name="Sudoku_ColHints" xml:space="preserve"><value>Tipps</value></data>
+  <data name="Sudoku_Total" xml:space="preserve"><value>Gesamt</value></data>
 </root>

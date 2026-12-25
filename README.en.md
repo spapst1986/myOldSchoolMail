@@ -12,14 +12,17 @@ A simple email program for Windows, made for people over 60: large text, large s
 - Before a link opens, it shows where the link goes and advises against signing in to a bank through an email
 - A calendar that only appears once it is switched on, without reminders
 - Backup to a folder of your choice, for example a USB stick, and restore
+- Games that only appear once switched on: Sudoku in four levels with hints, points and statistics
+- Shows at startup when there is a new version, and updates at the click of a button
 - Three text sizes, German and English
 
 Published by [MyArea.at](https://www.myarea.at). The program is free and was created using artificial intelligence (Claude by Anthropic).
 
 ## Installation
 
-Copy `myOldschoolMail.exe` (Windows 10 or 11, 64-bit) to a folder and start it. The file is not signed yet, so Windows asks
-on the first start: choose "More info", then "Run anyway".
+Download the installer `MyArea.MyOldschoolMail-win-Setup.exe` (Windows 10 or 11, 64-bit) from the
+[releases](https://github.com/spapst1986/myoldschoolmail/releases) and start it. It needs no administrator rights. The file is
+not signed yet, so Windows asks: choose "More info", then "Run anyway". Uninstalling keeps your emails.
 
 Gmail, iCloud and Yahoo need an app password; the program explains the steps. Outlook, Hotmail and Live sign in through the
 browser, which still needs a one-time registration with Microsoft ([instructions in German](docs/microsoft-anmeldung.md)).
@@ -36,7 +39,7 @@ Reports are public: please do not include passwords or private emails.
 ```
 dotnet build MyOldschoolMail.slnx
 dotnet test MyOldschoolMail.slnx
-dotnet publish src/MyOldschoolMail.App -c Release -r win-x64 -o publish
+tools/release.sh publish
 ```
 
 ## Licence and liability
