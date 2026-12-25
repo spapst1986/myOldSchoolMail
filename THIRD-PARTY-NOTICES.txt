@@ -11,6 +11,8 @@ MIT License
   HtmlSanitizer               Copyright 2013-2026 Michael Ganss
   AngleSharp, AngleSharp.Css  Copyright 2013-2027, AngleSharp.
   BouncyCastle.Cryptography   Copyright (c) Legion of the Bouncy Castle Inc. 2000-2026
+  Velopack                    Copyright (c) 2021 Caelan Sayler, Copyright (c) 2024 Velopack Ltd.
+  Newtonsoft.Json             Copyright (c) 2007 James Newton-King
   Microsoft.Data.Sqlite, System.Security.Cryptography.Pkcs,
   System.Security.Cryptography.ProtectedData, .NET Runtime, Windows Desktop Runtime
                               (c) Microsoft Corporation, .NET Foundation and Contributors

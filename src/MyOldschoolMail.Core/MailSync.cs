@@ -80,10 +80,10 @@ public sealed class MailSync(MailStore store)
     {
         using var client = new ImapClient();
         await ConnectAsync(client, account, secret, ct);
-        var folders = await FindFoldersAsync(client, ct);
+        var (folders, states) = await FindFoldersAsync(account, client, ct);
         await SendPendingAsync(account, client, folders, ct);
         var fresh = 0;
-        foreach (var kind in new[] { MailFolderKind.Inbox, MailFolderKind.Sent, MailFolderKind.Junk, MailFolderKind.Trash })
+        foreach (var kind in new[] { MailFolderKind.Inbox, MailFolderKind.Sent, MailFolderKind.Drafts, MailFolderKind.Junk, MailFolderKind.Trash })
             if (folders.TryGetValue(kind, out var folder))
             {
                 var count = await SyncFolderAsync(account, kind, folder, kind == MailFolderKind.Inbox ? progress : null, ct);
@@ -94,6 +94,16 @@ public sealed class MailSync(MailStore store)
                     await SendPendingAsync(account, client, folders, ct);
                 }
             }
+        foreach (var own in store.GetOwnFolders().Where(f => folders.ContainsKey(f.Id) && (states[f.Id] == "" || states[f.Id] != f.State)))
+            try
+            {
+                await SyncFolderAsync(account, own.Id, folders[own.Id], progress, ct);
+                store.SetFolderState(own.Id, states[own.Id]);
+            }
+            catch (Exception ex) when (ex is ImapCommandException or FolderNotFoundException)
+            {
+                // Ein gesperrter Ordner soll die übrigen nicht aufhalten.
+            }
         await client.DisconnectAsync(true, ct);
         return fresh;
     }
@@ -101,29 +111,41 @@ public sealed class MailSync(MailStore store)
     private static readonly Dictionary<MailFolderKind, (SpecialFolder Special, string[] Names)> FolderNames = new()
     {
         [MailFolderKind.Sent] = (SpecialFolder.Sent, ["Sent", "Gesendet", "Gesendete Objekte", "Gesendete Elemente", "Sent Items", "Sent Messages", "Sent Mail"]),
+        [MailFolderKind.Drafts] = (SpecialFolder.Drafts, ["Drafts", "Entwürfe", "Entwurf", "Draft"]),
         [MailFolderKind.Junk] = (SpecialFolder.Junk, ["Junk", "Spam", "Spamverdacht", "Junk-E-Mail", "Junk E-mail", "Bulk Mail", "Unerwünscht"]),
         [MailFolderKind.Trash] = (SpecialFolder.Trash, ["Trash", "Papierkorb", "Gelöscht", "Gelöschte Objekte", "Gelöschte Elemente", "Deleted Items", "Deleted Messages"]),
     };
 
-    private static async Task<Dictionary<MailFolderKind, IMailFolder>> FindFoldersAsync(ImapClient client, CancellationToken ct)
+    /// <returns>Alle Ordner und zu den eigenen ihren Stand auf dem Server, leer = unbekannt.</returns>
+    private async Task<(Dictionary<MailFolderKind, IMailFolder> Folders, Dictionary<MailFolderKind, string> States)> FindFoldersAsync(
+        Account account, ImapClient client, CancellationToken ct)
     {
         var result = new Dictionary<MailFolderKind, IMailFolder> { [MailFolderKind.Inbox] = client.Inbox! };
-        var root = client.GetFolder(client.PersonalNamespaces[0]);
-        var all = (await root.GetSubfoldersAsync(false, ct)).ToList();
+        var personal = client.PersonalNamespaces[0];
+        var root = client.GetFolder(personal);
+        var wanted = StatusItems.UidValidity | StatusItems.UidNext | StatusItems.Count | StatusItems.Unread;
+        if (client.Capabilities.HasFlag(ImapCapabilities.CondStore))
+            wanted |= StatusItems.HighestModSeq;
+        IList<IMailFolder> all;
+        var hasStatus = true;
         try
         {
-            all.AddRange(await client.Inbox!.GetSubfoldersAsync(false, ct));
+            all = await client.GetFoldersAsync(personal, wanted, false, ct);
         }
         catch (ImapCommandException)
         {
-            // Manche Server erlauben keine Unterordner im Posteingang.
+            // Ein einzelner gesperrter Ordner genügt dafür. Dann eben ohne Stand.
+            all = await client.GetFoldersAsync(personal, StatusItems.None, false, ct);
+            hasStatus = false;
         }
+        // Die üblichen Namen zählen nur auf der obersten Ebene, „Familie/Gesendet“ ist ein eigener Ordner.
+        var top = all.Where(f => f.ParentFolder is not { } parent || parent.FullName == root.FullName || parent.FullName == client.Inbox!.FullName).ToList();
         foreach (var (kind, (special, names)) in FolderNames)
         {
             var folder = client.Capabilities.HasFlag(ImapCapabilities.SpecialUse) || client.Capabilities.HasFlag(ImapCapabilities.XList)
                 ? client.GetFolder(special)
                 : null;
-            folder ??= names.Select(n => all.FirstOrDefault(f => f.Name.Equals(n, StringComparison.OrdinalIgnoreCase)
+            folder ??= names.Select(n => top.FirstOrDefault(f => f.Name.Equals(n, StringComparison.OrdinalIgnoreCase)
                 && !f.Attributes.HasFlag(FolderAttributes.NoSelect))).FirstOrDefault(f => f != null);
             if (folder == null)
             {
@@ -139,7 +161,33 @@ public sealed class MailSync(MailStore store)
             if (folder != null)
                 result[kind] = folder;
         }
-        return result;
+
+        var known = result.Values.Select(f => f.FullName).ToHashSet();
+        var own = all.Where(f => !known.Contains(f.FullName) && !f.FullName.Equals("INBOX", StringComparison.OrdinalIgnoreCase)
+            && (f.Attributes & NotOwn) == 0
+            // Dovecot führt gelöschte Ordner mit Unterordnern weiter in der Liste, aber ohne Stand.
+            && !(hasStatus && f.UidValidity == 0)).DistinctBy(f => f.FullName).ToDictionary(f => f.FullName);
+        store.SetOwnFolders(account.Id, [.. own.Values.Select(f => (f.FullName, DisplayName(f)))]);
+        var states = new Dictionary<MailFolderKind, string>();
+        foreach (var f in store.GetOwnFolders().Where(f => f.AccountId == account.Id && own.ContainsKey(f.Path)))
+        {
+            var folder = own[f.Path];
+            result[f.Id] = folder;
+            states[f.Id] = hasStatus
+                ? string.Join('/', folder.UidValidity, folder.UidNext, folder.Count, folder.Unread, folder.HighestModSeq, account.SyncMonths)
+                : "";
+        }
+        return (result, states);
+    }
+
+    /// <summary>Reine Zwischenebenen und Sammelansichten wie „Alle Nachrichten“ bei Gmail, die jede E-Mail doppelt zeigen würden.</summary>
+    private const FolderAttributes NotOwn = FolderAttributes.NoSelect | FolderAttributes.NonExistent
+        | FolderAttributes.All | FolderAttributes.Flagged | FolderAttributes.Important;
+
+    private static string DisplayName(IMailFolder folder)
+    {
+        var parts = folder.FullName.Split(folder.DirectorySeparator);
+        return string.Join(" › ", parts.Length > 1 && parts[0].Equals("INBOX", StringComparison.OrdinalIgnoreCase) ? parts[1..] : parts);
     }
 
     private async Task SendPendingAsync(Account account, ImapClient client, Dictionary<MailFolderKind, IMailFolder> folders, CancellationToken ct)
@@ -158,7 +206,11 @@ public sealed class MailSync(MailStore store)
             {
                 // Vom Server abgelehnt. Später noch einmal, aber nicht ewig.
                 if (change.Attempts + 1 >= MaxAttempts)
+                {
                     store.FinishPending(change.Id);
+                    // Die E-Mail muss dort wieder auftauchen, obwohl sich auf dem Server nichts geändert hat.
+                    store.SetFolderState(change.Source, "");
+                }
                 else
                     store.FailPending(change.Id);
             }
@@ -171,10 +223,20 @@ public sealed class MailSync(MailStore store)
             return;
         if (change.Kind == PendingKind.Append)
         {
+            var draft = change.Source == MailFolderKind.Drafts;
             // Gmail und Outlook.com legen gesendete E-Mails selbst ab; der Abgleich ordnet sie danach zu.
-            if (account.SignIn == SignInKind.Microsoft || client.Capabilities.HasFlag(ImapCapabilities.GMailExt1) || store.GetMessage(change.MessageRowId) is not { } message)
+            if (!draft && (account.SignIn == SignInKind.Microsoft || client.Capabilities.HasFlag(ImapCapabilities.GMailExt1)))
                 return;
-            if (await source.AppendAsync(message, MessageFlags.Seen, ct) is { } appended)
+            if (store.GetMessage(change.MessageRowId) is not { } message)
+                return;
+            if (draft && change.MessageId != "")
+            {
+                // Nach einer Wiederherstellung oder einem Abbruch kann er schon dort liegen.
+                await source.OpenAsync(FolderAccess.ReadWrite, ct);
+                if ((await source.SearchAsync(SearchQuery.HeaderContains("Message-Id", change.MessageId), ct)).Count > 0)
+                    return;
+            }
+            if (await source.AppendAsync(message, draft ? MessageFlags.Seen | MessageFlags.Draft : MessageFlags.Seen, ct) is { } appended)
                 store.SetUid(change.MessageRowId, change.Source, appended.Id.ToString());
             return;
         }
@@ -204,6 +266,16 @@ public sealed class MailSync(MailStore store)
                 if (await source.MoveToAsync(uid, folders[change.Target], ct) is { } moved)
                     store.SetUid(change.MessageRowId, change.Target, moved.Id.ToString());
                 break;
+            case PendingKind.Delete when client.Capabilities.HasFlag(ImapCapabilities.GMailExt1)
+                && change.Source is not (MailFolderKind.Trash or MailFolderKind.Junk) && folders.TryGetValue(MailFolderKind.Trash, out var trash):
+                // Gmail archiviert, was man anderswo löscht. Endgültig weg ist es nur über den Papierkorb.
+                if (await source.MoveToAsync(uid, trash, ct) is { } inTrash)
+                {
+                    await trash.OpenAsync(FolderAccess.ReadWrite, ct);
+                    await trash.AddFlagsAsync(inTrash, MessageFlags.Deleted, true, ct);
+                    await trash.ExpungeAsync([inTrash], ct);
+                }
+                break;
             case PendingKind.Delete:
                 await source.AddFlagsAsync(uid, MessageFlags.Deleted, true, ct);
                 await source.ExpungeAsync([uid], ct);
@@ -213,6 +285,9 @@ public sealed class MailSync(MailStore store)
 
     private async Task<int> SyncFolderAsync(Account account, MailFolderKind kind, IMailFolder folder, IProgress<(int, int)>? progress, CancellationToken ct)
     {
+        // Entwürfe von anderen Geräten sind nicht „neu“, auch wenn der Server sie als ungelesen führt.
+        bool IsRead(MessageFlags flags) => kind == MailFolderKind.Drafts || flags.HasFlag(MessageFlags.Seen);
+
         await folder.OpenAsync(FolderAccess.ReadWrite, ct);
         store.EnsureValidity(account.Id, kind, folder.UidValidity);
         var onServer = (await folder.SearchAsync(SearchQuery.All, ct)).ToHashSet();
@@ -231,8 +306,8 @@ public sealed class MailSync(MailStore store)
                     continue;
                 if (row.KeepLocal)
                     store.ConfirmOnServer(row.RowId);
-                if (flags.HasFlag(MessageFlags.Seen) != row.IsRead)
-                    store.SetReadFromServer(row.RowId, flags.HasFlag(MessageFlags.Seen));
+                if (IsRead(flags) != row.IsRead)
+                    store.SetReadFromServer(row.RowId, IsRead(flags));
             }
 
         IEnumerable<UniqueId> wanted = onServer;
@@ -258,7 +333,7 @@ public sealed class MailSync(MailStore store)
                 var messageId = s.Envelope?.MessageId;
                 if (flags.HasFlag(MessageFlags.Deleted) || (messageId != null && leavingIds.Contains(messageId)))
                     continue;
-                var read = flags.HasFlag(MessageFlags.Seen);
+                var read = IsRead(flags);
                 if (store.Adopt(account.Id, kind, uid, messageId, read))
                     continue;
                 if (kind == MailFolderKind.Sent && account.SignIn == SignInKind.Microsoft

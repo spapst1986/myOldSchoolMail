@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 3;
+    public const int SchemaVersion = 6;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -47,7 +47,8 @@ public sealed class MailStore
         if (version > 0)
         {
             Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
-                + SendersTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
+                + (version < 3 ? SendersTable : "") + (version < 4 ? SudokuTable : "") + (version < 5 ? SchnapsenTable : "")
+                + FoldersTable + QueueLocalDrafts + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -89,6 +90,9 @@ public sealed class MailStore
                 day TEXT NOT NULL, time TEXT);
             CREATE INDEX ix_events_day ON events(day);
             {SendersTable}
+            {SudokuTable}
+            {SchnapsenTable}
+            {FoldersTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             PRAGMA user_version={SchemaVersion};
             COMMIT;
@@ -96,6 +100,24 @@ public sealed class MailStore
     }
 
     private const string SendersTable = "CREATE TABLE senders(address TEXT PRIMARY KEY COLLATE NOCASE, rule INTEGER NOT NULL);";
+    private const string SudokuTable = "CREATE TABLE sudoku(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, points INTEGER NOT NULL, mistakes INTEGER NOT NULL, hints INTEGER NOT NULL);";
+    private const string SchnapsenTable = "CREATE TABLE schnapsen(id INTEGER PRIMARY KEY, players INTEGER NOT NULL, won INTEGER NOT NULL, bummerl INTEGER NOT NULL);";
+
+    // Ein gelöschter Ordner gibt seine Nummer nie weiter, sonst zeigte ein offenes Fenster plötzlich fremde E-Mails.
+    private static readonly string FoldersTable = $"""
+        CREATE TABLE folders(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+            path TEXT NOT NULL, name TEXT NOT NULL, state TEXT NOT NULL DEFAULT '', UNIQUE(account_id, path));
+        INSERT INTO sqlite_sequence VALUES('folders', {OwnFolder.FirstId - 1});
+        """;
+
+    /// <summary>Entwürfe, die nur auf dem Computer liegen, kommen beim nächsten Abgleich auf den IMAP-Server.</summary>
+    private const string QueueLocalDrafts = """
+        INSERT INTO pending(account_id,message_row,kind,source,target,uid,message_id)
+        SELECT m.account_id,m.id,4,2,2,NULL,m.message_id FROM messages m JOIN accounts a ON a.id=m.account_id
+        WHERE m.folder=2 AND m.uid IS NULL AND a.kind=0;
+        """;
 
     // ---- Konten ----
 
@@ -271,7 +293,7 @@ public sealed class MailStore
             }
             else if (open.Id != 0)
                 Exec(con, "UPDATE pending SET target=$t WHERE id=$p", ("$t", (int)target), ("$p", open.Id));
-            else if (row.IsImap && (row.Uid != null || !row.KeepLocal) && row.Folder != MailFolderKind.Drafts)
+            else if (row.IsImap && (row.Uid != null || !row.KeepLocal))
                 AddPending(con, row, PendingKind.Move, target);
             else if (!row.IsImap)
                 uid = row.Uid;
@@ -307,12 +329,12 @@ public sealed class MailStore
         Exec(con, "DELETE FROM pending WHERE message_row=$id", ("$id", id));
         if (move.Found)
             row = row with { Folder = move.Source, Uid = move.Uid };
-        if (row.Folder != MailFolderKind.Drafts && (row.Uid != null || (row.IsImap && !row.KeepLocal && row.MessageId != "")))
+        if (row.Uid != null || (row.IsImap && !row.KeepLocal && row.MessageId != ""))
             AddPending(con, row, PendingKind.Delete, row.Folder);
         Exec(con, "DELETE FROM messages WHERE id=$id", ("$id", id));
     }
 
-    /// <summary>Merkt vor, dass eine gesendete E-Mail in den Server-Ordner „Gesendet“ kopiert wird.</summary>
+    /// <summary>Merkt vor, dass eine hier entstandene E-Mail (gesendet oder Entwurf) auf den Server kopiert wird.</summary>
     public void QueueAppend(long id)
     {
         using var con = Open();
@@ -331,6 +353,43 @@ public sealed class MailStore
         "INSERT INTO pending(account_id,message_row,kind,source,target,uid,message_id) VALUES($a,$r,$k,$s,$t,$u,$m)",
         ("$a", row.AccountId), ("$r", row.Id), ("$k", (int)kind), ("$s", (int)row.Folder), ("$t", (int)target),
         ("$u", row.Uid), ("$m", row.MessageId));
+
+    // ---- Eigene Ordner ----
+
+    public IReadOnlyList<OwnFolder> GetOwnFolders() =>
+        [.. Query("""
+                SELECT f.id,f.account_id,f.path,f.name,f.state,(SELECT COUNT(*) FROM messages m WHERE m.folder=f.id AND m.is_read=0) FROM folders f
+                """, r => new OwnFolder((MailFolderKind)r.GetInt32(0), r.GetInt64(1), r.GetString(2), r.GetString(3), r.GetInt32(5), r.GetString(4)))
+            .OrderBy(f => f.AccountId).ThenBy(f => f.Name, StringComparer.Create(CultureInfo.GetCultureInfo("de-DE"), true))];
+
+    /// <summary>
+    /// Übernimmt die Ordnerliste des Servers. Dort gelöschte Ordner verschwinden samt ihren E-Mails, nur
+    /// wiederhergestellte E-Mails halten ihren Ordner fest.
+    /// </summary>
+    public void SetOwnFolders(long accountId, IReadOnlyCollection<(string Path, string Name)> onServer)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        foreach (var (path, name) in onServer)
+            Exec(con, "INSERT INTO folders(account_id,path,name) VALUES($a,$p,$n) ON CONFLICT(account_id,path) DO UPDATE SET name=$n",
+                ("$a", accountId), ("$p", path), ("$n", name));
+        var paths = onServer.Select(f => f.Path).ToHashSet();
+        foreach (var (id, _) in Query(con, "SELECT id,path FROM folders WHERE account_id=$a", r => (Id: r.GetInt64(0), Path: r.GetString(1)), ("$a", accountId))
+            .Where(f => !paths.Contains(f.Path)))
+            // Was erst hierher verschoben werden sollte, liegt auf dem Server noch am alten Platz und kommt von dort wieder.
+            Exec(con, """
+                DELETE FROM messages WHERE folder=$f AND keep_local=0;
+                UPDATE messages SET uid=NULL WHERE folder=$f;
+                DELETE FROM pending WHERE source=$f OR target=$f;
+                DELETE FROM folder_state WHERE folder=$f;
+                DELETE FROM folders WHERE id=$f AND NOT EXISTS(SELECT 1 FROM messages WHERE folder=$f);
+                """, ("$f", id));
+        tx.Commit();
+    }
+
+    /// <summary>Merkt sich den Stand des Servers, damit unveränderte Ordner beim nächsten Mal übersprungen werden.</summary>
+    public void SetFolderState(MailFolderKind folder, string state) => Exec(
+        "UPDATE folders SET state=$s WHERE id=$f", ("$s", state), ("$f", (int)folder));
 
     // ---- Abgleich mit dem Server ----
 
@@ -504,6 +563,57 @@ public sealed class MailStore
 
     private static string Iso(DateOnly d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
+    // ---- Sudoku ----
+
+    /// <summary>Das angefangene Spiel.</summary>
+    public SudokuGame? LoadSudoku() => SudokuGame.Load(GetSetting("sudokugame"));
+
+    public void SaveSudoku(SudokuGame game) => SetSetting("sudokugame", game.Save());
+
+    /// <summary>Trägt ein gelöstes Spiel ein und beendet es, damit es nicht doppelt zählt.</summary>
+    public void FinishSudoku(SudokuGame game)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        Exec(con, "INSERT INTO sudoku(level,points,mistakes,hints) VALUES($l,$p,$m,$h)",
+            ("$l", (int)game.Puzzle.Level), ("$p", game.Points), ("$m", game.Mistakes), ("$h", game.Hints));
+        Exec(con, "DELETE FROM settings WHERE key='sudokugame'");
+        tx.Commit();
+    }
+
+    /// <summary>Immer alle vier Stufen, auch noch nie gespielte.</summary>
+    public IReadOnlyList<SudokuStatistics> GetSudokuStatistics()
+    {
+        var played = Query("SELECT level,COUNT(*),SUM(mistakes=0),SUM(points),SUM(hints) FROM sudoku GROUP BY level",
+            r => new SudokuStatistics((SudokuLevel)r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3), r.GetInt32(4)));
+        return [.. Enum.GetValues<SudokuLevel>().Select(l => played.FirstOrDefault(p => p.Level == l) ?? new(l, 0, 0, 0, 0))];
+    }
+
+    // ---- Schnapsen ----
+
+    /// <summary>Die angefangene Partie.</summary>
+    public SchnapsenGame? LoadSchnapsen() => SchnapsenGame.Load(GetSetting("schnapsengame"));
+
+    public void SaveSchnapsen(SchnapsenGame game) => SetSetting("schnapsengame", game.Save());
+
+    /// <summary>Trägt eine fertige Partie ein und beendet sie, damit sie nicht doppelt zählt.</summary>
+    public void FinishSchnapsen(SchnapsenGame game)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        Exec(con, "INSERT INTO schnapsen(players,won,bummerl) VALUES($p,$w,$b)", ("$p", game.Players), ("$w", game.HumanWon ? 1 : 0), ("$b", game.BummerlOf(0)));
+        Exec(con, "DELETE FROM settings WHERE key='schnapsengame'");
+        tx.Commit();
+    }
+
+    /// <summary>Immer zu zweit, zu dritt und zu viert, auch noch nie gespielt.</summary>
+    public IReadOnlyList<SchnapsenStatistics> GetSchnapsenStatistics()
+    {
+        var played = Query("SELECT players,COUNT(*),SUM(won),SUM(bummerl) FROM schnapsen GROUP BY players",
+            r => new SchnapsenStatistics(r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3)));
+        return [.. Enumerable.Range(2, 3).Select(n => played.FirstOrDefault(p => p.Players == n) ?? new(n, 0, 0, 0))];
+    }
+
     // ---- Einstellungen ----
 
     public string? GetSetting(string key)
@@ -531,7 +641,7 @@ public sealed class MailStore
     /// Nach dem Wiederherstellen: E-Mails, die es auf dem Server nicht mehr gibt, bleiben erhalten,
     /// und alte, noch nicht übertragene Löschungen werden nicht nachgeholt.
     /// </summary>
-    public void MarkAsRestored() => Exec("DELETE FROM pending; UPDATE messages SET keep_local=1;");
+    public void MarkAsRestored() => Exec("DELETE FROM pending; UPDATE messages SET keep_local=1; UPDATE folders SET state='';" + QueueLocalDrafts);
 
     /// <summary>Gibt die Datei frei, damit sie ersetzt werden kann.</summary>
     public void ReleaseFile()

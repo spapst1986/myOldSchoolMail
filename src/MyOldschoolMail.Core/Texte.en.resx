@@ -277,7 +277,7 @@ Two-factor authentication must be switched on at Apple for this.</value></data>
   <data name="About_LiabilityTitle" xml:space="preserve"><value>Disclaimer</value></data>
   <data name="About_Liability" xml:space="preserve"><value>The program is offered free of charge and without warranty. As far as the law allows, the publisher is not liable for damage caused by its use, for example lost emails. The warnings about false senders help, but they do not detect every fraud. Please back up your data regularly.</value></data>
   <data name="About_PrivacyTitle" xml:space="preserve"><value>Privacy</value></data>
-  <data name="About_Privacy" xml:space="preserve"><value>Your emails are kept on this computer and at your email provider. The publisher receives no data. For less common providers, the program asks Mozilla for the server settings during setup and only passes on the part of your address after the @.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Your emails are kept on this computer and at your email provider. The publisher receives no data. For less common providers, the program asks Mozilla for the server settings during setup and only passes on the part of your address after the @. When it starts, it asks GitHub whether there is a new version; as with any website, your internet address (IP) is transmitted, but nothing else about you.</value></data>
   <data name="Report_Title" xml:space="preserve"><value>Report problem</value></data>
   <data name="Report_What" xml:space="preserve"><value>What happened?</value></data>
   <data name="Report_Screenshot" xml:space="preserve"><value>Include a screenshot</value></data>
@@ -289,4 +289,196 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Report_NeedText" xml:space="preserve"><value>Please describe briefly what happened.</value></data>
   <data name="Report_NoClipboard" xml:space="preserve"><value>The screenshot could not be copied. Try again or leave it out.</value></data>
   <data name="Report_PasteHere" xml:space="preserve"><value>(Paste the screenshot here with Ctrl+V and delete this line)</value></data>
+  <data name="Nav_Sudoku" xml:space="preserve"><value>Sudoku</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="Update_Found" xml:space="preserve"><value>A new version is available ({0}). Your emails will be kept.</value></data>
+  <data name="Update_Now" xml:space="preserve"><value>Update now</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Update_Loading" xml:space="preserve"><value>Loading the new version: {0} %. The program will then restart.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>The update did not work. The program will continue to work as before. Please try again later.
+
+{0}</value></data>
+  <data name="Sudoku_New" xml:space="preserve"><value>New Sudoku</value></data>
+  <data name="Sudoku_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Sudoku_Hint" xml:space="preserve"><value>Hint</value></data>
+  <data name="Sudoku_Check" xml:space="preserve"><value>Check now</value></data>
+  <data name="Sudoku_Statistics" xml:space="preserve"><value>Statistics</value></data>
+  <data name="Sudoku_Erase" xml:space="preserve"><value>Clear cell</value></data>
+  <data name="Sudoku_Notes" xml:space="preserve"><value>Notes (small numbers)</value></data>
+  <data name="Sudoku_Score" xml:space="preserve"><value>{0} · {1} points · Mistakes: {2}</value></data>
+  <data name="Sudoku_Help" xml:space="preserve"><value>Click an empty cell, then a number. The game is saved automatically, so you can stop at any time and continue later.</value></data>
+  <data name="Sudoku_Given" xml:space="preserve"><value>This number is part of the puzzle and cannot be changed.</value></data>
+  <data name="Sudoku_Rules" xml:space="preserve"><value>Every row, every column and every box contains each number from 1 to 9 exactly once.</value></data>
+  <data name="Sudoku_ChooseLevel" xml:space="preserve"><value>How difficult should it be?</value></data>
+  <data name="Sudoku_ChooseCheck" xml:space="preserve"><value>When should mistakes be shown?</value></data>
+  <data name="Sudoku_CheckAtOnce" xml:space="preserve"><value>Immediately</value></data>
+  <data name="Sudoku_CheckAtEnd" xml:space="preserve"><value>Only at the end</value></data>
+  <data name="Sudoku_Points" xml:space="preserve"><value>A Sudoku without mistakes earns 100 points. Each mistake shown costs one point, hints are free.</value></data>
+  <data name="Sudoku_Start" xml:space="preserve"><value>Let’s go</value></data>
+  <data name="Sudoku_Continue" xml:space="preserve"><value>Continue playing</value></data>
+  <data name="Sudoku_Replace" xml:space="preserve"><value>The Sudoku you have started will be discarded.</value></data>
+  <data name="Sudoku_Level0" xml:space="preserve"><value>Easy</value></data>
+  <data name="Sudoku_Level1" xml:space="preserve"><value>Medium</value></data>
+  <data name="Sudoku_Level2" xml:space="preserve"><value>Hard</value></data>
+  <data name="Sudoku_Level3" xml:space="preserve"><value>Very hard</value></data>
+  <data name="Sudoku_NoMistakes" xml:space="preserve"><value>Everything is correct so far.</value></data>
+  <data name="Sudoku_Mistakes" xml:space="preserve"><value>Wrong numbers: {0}. They are marked in red.</value></data>
+  <data name="Sudoku_HintCell" xml:space="preserve"><value>You can solve the outlined cell now. Which number belongs there?</value></data>
+  <data name="Sudoku_HintWhy" xml:space="preserve"><value>Show explanation</value></data>
+  <data name="Sudoku_HintDigit" xml:space="preserve"><value>Fill in the number</value></data>
+  <data name="Sudoku_HintDone" xml:space="preserve"><value>It was {0}.</value></data>
+  <data name="Sudoku_HintWrong" xml:space="preserve"><value>The numbers marked in red are not right yet. Please correct them first.</value></data>
+  <data name="Sudoku_HintPlain" xml:space="preserve"><value>This cell can only be found by trial and error.</value></data>
+  <data name="Sudoku_WhyHiddenSingle" xml:space="preserve"><value>In {0}, one missing number only fits in the outlined cell. For the other empty cells of {0}, it is already in the same row, column or box.</value></data>
+  <data name="Sudoku_WhyHiddenSingleAfter" xml:space="preserve"><value>So in {0}, there is one number for which only the outlined cell is left.</value></data>
+  <data name="Sudoku_WhyNakedSingle" xml:space="preserve"><value>The row, column and box of the outlined cell together already contain eight different numbers. Only one is left.</value></data>
+  <data name="Sudoku_WhyNakedSingleAfter" xml:space="preserve"><value>So only one number is left for the outlined cell.</value></data>
+  <data name="Sudoku_WhyPointing" xml:space="preserve"><value>In {1}, the {0} can only be in cells that are also in {2}. So the {0} cannot be anywhere else in {2}.</value></data>
+  <data name="Sudoku_WhyNakedSet" xml:space="preserve"><value>In {1}, only the numbers {0} are possible for these cells: {2}. So these numbers cannot be in the other cells of {1}.</value></data>
+  <data name="Sudoku_WhyHiddenSet" xml:space="preserve"><value>In {1}, the numbers {0} only fit in these cells: {2}. So no other number can be there.</value></data>
+  <data name="Sudoku_WhyXWing" xml:space="preserve"><value>In {1} and in {2}, the {0} only fits in two cells each, and these are all in {3} and {4}. So the {0} cannot be anywhere else in {3} and {4}.</value></data>
+  <data name="Sudoku_WhyXYWing" xml:space="preserve"><value>Only two numbers each are possible in three cells: {1}; {2}; {3}. Whichever are right, one of the last two certainly contains the {0}. So cells that share a row, column or box with both cannot contain the {0}.</value></data>
+  <data name="Sudoku_Row" xml:space="preserve"><value>row {0}</value></data>
+  <data name="Sudoku_Column" xml:space="preserve"><value>column {0}</value></data>
+  <data name="Sudoku_Block" xml:space="preserve"><value>box {0}</value></data>
+  <data name="Sudoku_Cell" xml:space="preserve"><value>row {0}, column {1}</value></data>
+  <data name="Sudoku_CellEmpty" xml:space="preserve"><value>empty</value></data>
+  <data name="Sudoku_CellWrong" xml:space="preserve"><value>wrong</value></data>
+  <data name="Sudoku_Solved" xml:space="preserve"><value>Well done, solved!</value></data>
+  <data name="Sudoku_SolvedPerfect" xml:space="preserve"><value>Without a single mistake! That earns 100 points.</value></data>
+  <data name="Sudoku_SolvedText" xml:space="preserve"><value>Points: {0} out of 100. Mistakes: {1}.</value></data>
+  <data name="Sudoku_ColLevel" xml:space="preserve"><value>Level</value></data>
+  <data name="Sudoku_ColSolved" xml:space="preserve"><value>Solved</value></data>
+  <data name="Sudoku_ColPerfect" xml:space="preserve"><value>No mistakes</value></data>
+  <data name="Sudoku_ColPoints" xml:space="preserve"><value>Points</value></data>
+  <data name="Sudoku_ColAverage" xml:space="preserve"><value>Average</value></data>
+  <data name="Sudoku_ColHints" xml:space="preserve"><value>Hints</value></data>
+  <data name="Sudoku_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Settings_GamesOn" xml:space="preserve"><value>Show games (Sudoku and Schnapsen)</value></data>
+  <data name="Nav_Schnapsen" xml:space="preserve"><value>Schnapsen</value></data>
+  <data name="Games_SudokuText" xml:space="preserve"><value>Number puzzles in four levels, from easy to very hard.</value></data>
+  <data name="Games_SchnapsenText" xml:space="preserve"><value>Card game against the computer, for two, three or four players.</value></data>
+  <data name="Games_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Schnapsen_New" xml:space="preserve"><value>New game</value></data>
+  <data name="Schnapsen_Close" xml:space="preserve"><value>Close the stock</value></data>
+  <data name="Schnapsen_Exchange" xml:space="preserve"><value>Swap trump</value></data>
+  <data name="Schnapsen_Rules" xml:space="preserve"><value>Set up</value></data>
+  <data name="Schnapsen_Players" xml:space="preserve"><value>How many players?</value></data>
+  <data name="Schnapsen_Players2" xml:space="preserve"><value>Two: Schnapsen</value></data>
+  <data name="Schnapsen_Players3" xml:space="preserve"><value>Three: Dreierschnapsen</value></data>
+  <data name="Schnapsen_Players4" xml:space="preserve"><value>Four: Bauernschnapsen</value></data>
+  <data name="Schnapsen_Cards" xml:space="preserve"><value>Which cards?</value></data>
+  <data name="Schnapsen_CardsGerman" xml:space="preserve"><value>Double German</value></data>
+  <data name="Schnapsen_CardsFrench" xml:space="preserve"><value>French</value></data>
+  <data name="Schnapsen_Strength" xml:space="preserve"><value>How good should the computer players be?</value></data>
+  <data name="Schnapsen_Easy" xml:space="preserve"><value>Easy</value></data>
+  <data name="Schnapsen_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Schnapsen_Hard" xml:space="preserve"><value>Hard</value></data>
+  <data name="Schnapsen_Wait" xml:space="preserve"><value>After each trick, wait until I click to continue</value></data>
+  <data name="Schnapsen_HouseRules" xml:space="preserve"><value>House rules</value></data>
+  <data name="Schnapsen_HouseRulesText" xml:space="preserve"><value>This way you can play by the rules you are used to. Changes apply from the next game.</value></data>
+  <data name="Schnapsen_RuleBettler" xml:space="preserve"><value>Allow Bettler</value></data>
+  <data name="Schnapsen_RuleBettlerText" xml:space="preserve"><value>Take not a single trick, without trumps.</value></data>
+  <data name="Schnapsen_RuleBettlerPoints" xml:space="preserve"><value>Points for Bettler</value></data>
+  <data name="Schnapsen_RulePartner" xml:space="preserve"><value>The partner sits out in Bettler</value></data>
+  <data name="Schnapsen_RuleTalon" xml:space="preserve"><value>Take the two stock cards in Bettler too</value></data>
+  <data name="Schnapsen_RuleZehner" xml:space="preserve"><value>Allow Zehnergang</value></data>
+  <data name="Schnapsen_RuleZehnerText" xml:space="preserve"><value>Take all tricks without trumps; the ten is the highest card and the ace the lowest. 10 points.</value></data>
+  <data name="Schnapsen_RuleRings" xml:space="preserve"><value>Allow Farbenring and Herrenschnapser</value></data>
+  <data name="Schnapsen_RuleRingsText" xml:space="preserve"><value>Five cards of one suit win without playing: 18 points, all five trumps 24 points.</value></data>
+  <data name="Schnapsen_RuleKontra" xml:space="preserve"><value>Allow Kontra</value></data>
+  <data name="Schnapsen_RuleKontraText" xml:space="preserve"><value>The opponents can double the points, and the declarer can double them again with Rekontra.</value></data>
+  <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider counts double</value></data>
+  <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Whoever loses without a single point gets two Bummerl.</value></data>
+  <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>In short</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Whoever gets 66 card points first wins the hand and scores 1 to 3 points. The first to reach 7 points wins the game, and the other gets a Bummerl. King and Ober or queen of one suit count 20 card points when led, or 40 in trumps. The program announces this for you.</value></data>
+  <data name="Schnapsen_Help3" xml:space="preserve"><value>Whoever makes the highest bid plays alone against the other two and may swap two cards. The first to reach 24 points wins. Whoever then has the fewest gets a Bummerl.</value></data>
+  <data name="Schnapsen_Help4" xml:space="preserve"><value>You and the partner opposite play against the other two. The player to the left of the dealer chooses trumps after three cards. Then everyone can announce a higher game. The first side to reach 24 points wins.</value></data>
+  <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): 66 card points with the first three tricks, or four with three players. Gang (9): all tricks without trumps. Bauernschnapser (12): all tricks with trumps. Kontraschnapser (12) and Kontrabauernschnapser (24) are announced by the opponents of the player who chose trumps. The declarer must take these tricks alone.</value></data>
+  <data name="Schnapsen_Replace" xml:space="preserve"><value>“New game” discards the game you have started.</value></data>
+  <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
+  <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
+  <data name="Schnapsen_Name3" xml:space="preserve"><value>Hilde</value></data>
+  <data name="Schnapsen_You" xml:space="preserve"><value>you</value></data>
+  <data name="Schnapsen_And" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="Schnapsen_Partner" xml:space="preserve"><value>{0} (your partner)</value></data>
+  <data name="Schnapsen_Suit0" xml:space="preserve"><value>Acorns</value></data>
+  <data name="Schnapsen_Suit1" xml:space="preserve"><value>Leaves</value></data>
+  <data name="Schnapsen_Suit2" xml:space="preserve"><value>Hearts</value></data>
+  <data name="Schnapsen_Suit3" xml:space="preserve"><value>Bells</value></data>
+  <data name="Schnapsen_SuitF0" xml:space="preserve"><value>Clubs</value></data>
+  <data name="Schnapsen_SuitF1" xml:space="preserve"><value>Spades</value></data>
+  <data name="Schnapsen_SuitF2" xml:space="preserve"><value>Hearts</value></data>
+  <data name="Schnapsen_SuitF3" xml:space="preserve"><value>Diamonds</value></data>
+  <data name="Schnapsen_RankUnter" xml:space="preserve"><value>Unter</value></data>
+  <data name="Schnapsen_RankOber" xml:space="preserve"><value>Ober</value></data>
+  <data name="Schnapsen_RankJack" xml:space="preserve"><value>Jack</value></data>
+  <data name="Schnapsen_RankQueen" xml:space="preserve"><value>Queen</value></data>
+  <data name="Schnapsen_RankKing" xml:space="preserve"><value>King</value></data>
+  <data name="Schnapsen_RankTen" xml:space="preserve"><value>Ten</value></data>
+  <data name="Schnapsen_RankAce" xml:space="preserve"><value>Ace</value></data>
+  <data name="Schnapsen_LetterJack" xml:space="preserve"><value>J</value></data>
+  <data name="Schnapsen_LetterQueen" xml:space="preserve"><value>Q</value></data>
+  <data name="Schnapsen_Contract0" xml:space="preserve"><value>Normal game</value></data>
+  <data name="Schnapsen_Contract1" xml:space="preserve"><value>Bettler</value></data>
+  <data name="Schnapsen_Contract2" xml:space="preserve"><value>Schnapser</value></data>
+  <data name="Schnapsen_Contract3" xml:space="preserve"><value>Gang</value></data>
+  <data name="Schnapsen_Contract4" xml:space="preserve"><value>Zehnergang</value></data>
+  <data name="Schnapsen_Contract5" xml:space="preserve"><value>Kontraschnapser</value></data>
+  <data name="Schnapsen_Contract6" xml:space="preserve"><value>Bauernschnapser</value></data>
+  <data name="Schnapsen_Contract7" xml:space="preserve"><value>Farbenring</value></data>
+  <data name="Schnapsen_Contract8" xml:space="preserve"><value>Kontrabauernschnapser</value></data>
+  <data name="Schnapsen_Contract9" xml:space="preserve"><value>Herrenschnapser</value></data>
+  <data name="Schnapsen_WithPoints" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Schnapsen_Of" xml:space="preserve"><value>{0}, announced by: {1}</value></data>
+  <data name="Schnapsen_Trump" xml:space="preserve"><value>Trumps:</value></data>
+  <data name="Schnapsen_NoTrump" xml:space="preserve"><value>no trumps</value></data>
+  <data name="Schnapsen_Eyes" xml:space="preserve"><value>Your card points: {0}</value></data>
+  <data name="Schnapsen_Score" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Schnapsen_ScoreYou" xml:space="preserve"><value>You</value></data>
+  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>You and Franz</value></data>
+  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>Rosi and Hilde</value></data>
+  <data name="Schnapsen_YourTurn" xml:space="preserve"><value>It is your turn.</value></data>
+  <data name="Schnapsen_YourLead" xml:space="preserve"><value>You lead.</value></data>
+  <data name="Schnapsen_Thinking" xml:space="preserve"><value>{0} is thinking …</value></data>
+  <data name="Schnapsen_NotAllowed" xml:space="preserve"><value>You cannot play this card now: you must follow suit, higher if possible, or otherwise play a trump.</value></data>
+  <data name="Schnapsen_AskTrump" xml:space="preserve"><value>You choose trumps. Which suit?</value></data>
+  <data name="Schnapsen_TurnUp" xml:space="preserve"><value>Turn up a card</value></data>
+  <data name="Schnapsen_AskBid" xml:space="preserve"><value>Would you like to announce something?</value></data>
+  <data name="Schnapsen_Pass" xml:space="preserve"><value>Pass</value></data>
+  <data name="Schnapsen_AskDiscard" xml:space="preserve"><value>You get the two stock cards. Which two do you put away?</value></data>
+  <data name="Schnapsen_DiscardNow" xml:space="preserve"><value>Put away</value></data>
+  <data name="Schnapsen_AskKontra" xml:space="preserve"><value>Would you like to double the points?</value></data>
+  <data name="Schnapsen_Kontra" xml:space="preserve"><value>Kontra</value></data>
+  <data name="Schnapsen_Rekontra" xml:space="preserve"><value>Rekontra</value></data>
+  <data name="Schnapsen_SayTrump" xml:space="preserve"><value>Trumps: {0}</value></data>
+  <data name="Schnapsen_SayTurned" xml:space="preserve"><value>Turned up: {0}</value></data>
+  <data name="Schnapsen_SayMeld" xml:space="preserve"><value>announces {0}</value></data>
+  <data name="Schnapsen_SayClosed" xml:space="preserve"><value>Stock closed</value></data>
+  <data name="Schnapsen_SayExchanged" xml:space="preserve"><value>Trump swapped</value></data>
+  <data name="Schnapsen_SayDiscarded" xml:space="preserve"><value>Two cards swapped</value></data>
+  <data name="Schnapsen_ToTrick" xml:space="preserve"><value>Trick for {0}</value></data>
+  <data name="Schnapsen_Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="Schnapsen_HandWon" xml:space="preserve"><value>You won!</value></data>
+  <data name="Schnapsen_HandLost" xml:space="preserve"><value>You lost</value></data>
+  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} points for {1}.</value></data>
+  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 point for {0}.</value></data>
+  <data name="Schnapsen_NextHand" xml:space="preserve"><value>Next hand</value></data>
+  <data name="Schnapsen_GameWon" xml:space="preserve"><value>Well done, you won the game!</value></data>
+  <data name="Schnapsen_GameLost" xml:space="preserve"><value>You lost the game</value></data>
+  <data name="Schnapsen_GameBummerl" xml:space="preserve"><value>Bummerl for {0}: {1}</value></data>
+  <data name="Schnapsen_ColGame" xml:space="preserve"><value>Game</value></data>
+  <data name="Schnapsen_ColPlayed" xml:space="preserve"><value>Played</value></data>
+  <data name="Schnapsen_ColWon" xml:space="preserve"><value>Won</value></data>
+  <data name="Schnapsen_ColBummerl" xml:space="preserve"><value>Bummerl</value></data>
+  <data name="Schnapsen_StatisticsText" xml:space="preserve"><value>Finished games are counted. Bummerl are the ones you received yourself.</value></data>
+  <data name="Schnapsen_SitsOut" xml:space="preserve"><value>sits out</value></data>
+  <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Card points: {0} to {1}</value></data>
+  <data name="Nav_Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="Folders_Title" xml:space="preserve"><value>My folders</value></data>
+  <data name="Folders_Text" xml:space="preserve"><value>These folders are kept by your email provider and are the same on all your devices.</value></data>
+  <data name="Folders_All" xml:space="preserve"><value>All folders</value></data>
+  <data name="Bar_Move" xml:space="preserve"><value>Move</value></data>
+  <data name="Move_Pick" xml:space="preserve"><value>Which folder?</value></data>
+  <data name="Move_Done" xml:space="preserve"><value>Moved to “{0}”.</value></data>
 </root>

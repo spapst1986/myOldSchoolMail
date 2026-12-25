@@ -19,18 +19,32 @@
                 </StackPanel>
             </DockPanel>
         </Border>
-        <Border x:Name="Navigation" DockPanel.Dock="Left" Width="232" Background="{StaticResource Tint}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
-            <DockPanel Margin="0,10" LastChildFill="False">
+        <Border x:Name="UpdateBar" DockPanel.Dock="Top" Background="{StaticResource GreenTint}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="16,8" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel x:Name="UpdateButtons" DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Style="{StaticResource Filled}" Content="{l:T Update_Now}" l:Ui.Icon="download" Margin="12,0,0,0" Click="OnUpdate"/>
+                    <Button Content="{l:T Update_Later}" l:Ui.Icon="x" Margin="12,0,0,0" Click="OnUpdateLater"/>
+                </StackPanel>
+                <TextBlock x:Name="UpdateText" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Border>
+        <Border x:Name="Navigation" DockPanel.Dock="Left" Background="{StaticResource Tint}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+            <!-- Mit Kalender, Sudoku und größter Schrift passt nicht mehr alles auf einen kleinen Bildschirm. -->
+            <ScrollViewer x:Name="NavScroll" Margin="0,10" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <DockPanel Width="231" MinHeight="{Binding ViewportHeight, ElementName=NavScroll}" LastChildFill="False">
                 <RadioButton x:Name="NavInbox" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="inbox" Content="{l:T Folder_Inbox}" Click="OnNav"/>
                 <RadioButton x:Name="NavSent" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="send" Content="{l:T Folder_Sent}" Click="OnNav"/>
                 <RadioButton x:Name="NavDrafts" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="file-pen" Content="{l:T Folder_Drafts}" Click="OnNav"/>
                 <RadioButton x:Name="NavJunk" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="shield-alert" Content="{l:T Folder_Junk}" Click="OnNav"/>
                 <RadioButton x:Name="NavTrash" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="trash-2" Content="{l:T Folder_Trash}" Click="OnNav"/>
+                <RadioButton x:Name="NavFolders" DockPanel.Dock="Top" Style="{StaticResource Nav}" l:Ui.Icon="folders" Content="{l:T Nav_Folders}" Click="OnNav"/>
                 <RadioButton x:Name="NavReport" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="bug" Content="{l:T Report_Title}" Click="OnReport"/>
                 <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="settings" Content="{l:T Nav_Settings}" Click="OnNav"/>
                 <RadioButton x:Name="NavCalendar" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="calendar-days" Content="{l:T Nav_Calendar}" Click="OnNav"/>
                 <RadioButton x:Name="NavContacts" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="notebook-tabs" Content="{l:T Nav_Contacts}" Click="OnNav"/>
+                <RadioButton x:Name="NavGames" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="puzzle" Content="{l:T Nav_Games}" Click="OnNav"/>
             </DockPanel>
+            </ScrollViewer>
         </Border>
         <ContentControl x:Name="Page" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
     </DockPanel>

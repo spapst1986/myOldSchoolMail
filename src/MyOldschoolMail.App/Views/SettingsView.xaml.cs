@@ -26,6 +26,7 @@ public partial class SettingsView : UserControl
         Accounts.ItemsSource = State.Store.GetAccounts();
         ShowBlocked();
         CalendarBox.IsChecked = State.CalendarEnabled;
+        GamesBox.IsChecked = State.GamesEnabled;
         AutoBox.IsChecked = State.AutoBackup;
         VersionText.Text = Texts.Get("AppName") + " · " + Texts.Get("Settings_Version", AboutWindow.Version);
         ShowBackup();
@@ -60,6 +61,8 @@ public partial class SettingsView : UserControl
     private void OnAbout(object sender, RoutedEventArgs e) => new AboutWindow(_shell).ShowDialog();
 
     private void OnCalendar(object sender, RoutedEventArgs e) => State.CalendarEnabled = CalendarBox.IsChecked == true;
+
+    private void OnGames(object sender, RoutedEventArgs e) => State.GamesEnabled = GamesBox.IsChecked == true;
 
     // ---- Konten ----
 

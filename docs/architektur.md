@@ -18,6 +18,12 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
   überträgt sie. „Rückgängig“ vor dem Abgleich streicht den Eintrag einfach wieder.
 - IMAP: E-Mails ohne Server-Kennung (gesendet, verschoben) werden über die Message-ID zugeordnet, damit nichts doppelt erscheint.
   Was am Server fehlt, wird auch lokal entfernt.
+- Eigene Ordner stehen in der Tabelle `folders`. Ihre Nummern beginnen bei 100 und gelten überall als `MailFolderKind`, deshalb
+  brauchen Verschieben, Löschen und Abgleich keine Sonderfälle. `folders.state` hält den letzten Stand des Servers (Anzahl,
+  nächste Kennung, ungelesen); stimmt er noch, wird der Ordner übersprungen. Wer lokal etwas ändert, das der Server nie
+  erfährt, muss `state` leeren. Verschwindet ein Ordner auf dem Server, verschwindet er auch hier.
+- Entwürfe liegen bei IMAP auch auf dem Server. Jedes Speichern ist dort eine neue E-Mail, die alte wird gelöscht.
+- Gmail archiviert, was man außerhalb des Papierkorbs löscht. Endgültiges Löschen geht dort deshalb über den Papierkorb.
 - POP: `pop_seen` merkt sich Abgeholtes. Der Papierkorb ist nur lokal; endgültiges Löschen wirkt auch auf dem Server.
 - Nach einer Wiederherstellung steht `keep_local` auf 1. Sonst würde der nächste Abgleich gerade die E-Mails wieder
   entfernen, die man zurückholen wollte.
@@ -60,6 +66,31 @@ Gmail, iCloud und Yahoo nutzen bewusst App-Passwörter: Eine Browser-Anmeldung b
 `Texts` liest Deutsch aus `Texte.resx` und Englisch aus `Texte.en.resx`. Ohne eigene Wahl gilt die Sprache von Windows. Ein
 Wechsel in den Einstellungen startet das Programm neu, weil `{l:T …}` nur einmal beim Aufbau einer Seite gelesen wird.
 Datumsangaben immer über `Texts.Date`.
+
+## Updates
+
+`Updater` sucht beim Start mit Velopack bei den GitHub-Releases nach einer neuen Version. Geladen und eingespielt wird erst nach
+„Jetzt aktualisieren“; ohne Internet oder ohne Installation geschieht nichts. Die Velopack-Kennung `MyArea.MyOldschoolMail`
+muss anders heißen als der Datenordner `myOldschoolMail`, weil das Deinstallieren `%LOCALAPPDATA%\<Kennung>` löscht.
+Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
+
+## Sudoku
+
+- `SudokuGenerator` leert ein volles Feld, solange es genau eine Lösung gibt. `SudokuLogic` löst danach ohne Raten; der schwerste
+  nötige Schritt bestimmt die Stufe. Dieselben Schritte liefern die Erklärungen der Tipps.
+- Punkte: 100 minus angezeigte Fehler. Dieselbe falsche Zahl im selben Feld zählt einmal, Tipps kosten nichts.
+- Das laufende Spiel liegt nach jedem Zug in den Einstellungen (`sudokugame`), gelöste Spiele in der Tabelle `sudoku`.
+
+## Schnapsen
+
+- `SchnapsenHand` kennt nur das Ausspielen, `SchnapsenGame` Geben, Ansagen, Hausregeln und Punkte bis zum Bummerl. Gespeichert werden
+  Startzahl und Züge; beim Laden wird nachgespielt. **Änderungen an Regeln oder Geben machen angefangene Partien ungültig**, sie
+  werden dann verworfen.
+- `SchnapsenAi` bekommt zwar das ganze Blatt, verteilt aber vor dem Rechnen alles neu, was der Spieler nicht wissen kann. Ein Test
+  prüft, dass andere verdeckte Karten den Zug nicht ändern. Die Stufen unterscheiden sich in der Zahl gedachter Verteilungen und
+  darin, wie oft er unaufmerksam spielt.
+- Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
+- Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
 
 ## Fehler melden
 

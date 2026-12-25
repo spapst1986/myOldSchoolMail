@@ -12,6 +12,8 @@ NAMES = """
 mail mail-open square-pen refresh-cw reply reply-all forward printer trash-2 inbox send file-pen shield-alert
 notebook-tabs calendar-days settings search x arrow-left paperclip image archive-restore pencil plus user-plus check
 chevron-left chevron-right triangle-alert info save folder-open hard-drive external-link circle-check undo-2 ban bug
+grid-3x3 lightbulb eraser trophy download puzzle spade lock arrow-left-right
+folder folders folder-input
 """.split()
 
 F = lambda e, k, d="0": float(e.get(k, d))

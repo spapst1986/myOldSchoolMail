@@ -1,6 +1,21 @@
 namespace MyOldschoolMail.Core;
 
+/// <summary>
+/// Die festen Ordner. Werte ab <see cref="OwnFolder.FirstId"/> sind eigene Ordner aus der Tabelle folders; dadurch
+/// gelten Verschieben, Löschen und Abgleich für sie ohne Sonderfälle.
+/// </summary>
 public enum MailFolderKind { Inbox = 0, Sent = 1, Drafts = 2, Junk = 3, Trash = 4 }
+
+/// <summary>Ein Ordner, den der Benutzer selbst auf dem IMAP-Server angelegt hat.</summary>
+public sealed record OwnFolder(MailFolderKind Id, long AccountId, string Path, string Name, int Unread, string State)
+{
+    public const int FirstId = 100;
+}
+
+public static class MailFolders
+{
+    public static bool IsOwn(this MailFolderKind folder) => (int)folder >= OwnFolder.FirstId;
+}
 
 public enum IncomingKind { Imap = 0, Pop = 1 }
 

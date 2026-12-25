@@ -13,6 +13,8 @@ public partial class MainWindow : Window
 {
     private readonly Dictionary<RadioButton, MailFolderKind> _folders;
     private readonly DispatcherTimer _noticeTimer = new() { Interval = TimeSpan.FromSeconds(12) };
+    private readonly Updater _updater = new();
+    private bool _updateFound;
     private Action? _noticeAction;
     private MailView? _mail;
     private RadioButton? _nav;
@@ -37,7 +39,7 @@ public partial class MainWindow : Window
         // Der Bildschirm ist bei manchen Laptops kleiner als die übliche Fenstergröße.
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
-        state.MailChanged += () => { UpdateCounts(); _mail?.Refresh(); };
+        state.MailChanged += OnMailChanged;
         state.StatusChanged += UpdateStatus;
         state.SettingsChanged += ApplySettings;
         _noticeTimer.Tick += (_, _) => HideNotice();
@@ -47,18 +49,43 @@ public partial class MainWindow : Window
             ShowAccount(null);
         else
             ShowFolder(MailFolderKind.Inbox);
-        Loaded += (_, _) => state.Start();
+        Loaded += (_, _) =>
+        {
+            state.Start();
+            _ = FindUpdateAsync();
+        };
     }
 
     private void ApplySettings()
     {
         Root.LayoutTransform = new ScaleTransform(State.Scale, State.Scale);
         NavCalendar.Show(State.CalendarEnabled);
+        NavGames.Show(State.GamesEnabled);
         _mail?.UpdateLayoutMode();
+    }
+
+    private void OnMailChanged()
+    {
+        UpdateCounts();
+        if (Page.Content is FoldersView folders)
+            folders.Refresh();
+        // Der offene Ordner kann auf einem anderen Gerät gelöscht worden sein.
+        if (_mail?.Folder is { } open && open.IsOwn() && State.Store.GetOwnFolders().All(f => f.Id != open))
+        {
+            if (Page.Content == _mail)
+                ShowFolder(MailFolderKind.Inbox);
+            else
+                _mail.Open(MailFolderKind.Inbox);
+        }
+        else
+            _mail?.Refresh();
     }
 
     private void UpdateCounts()
     {
+        var own = State.Store.GetOwnFolders();
+        NavFolders.Show(own.Count > 0);
+        SetCount(NavFolders, own.Sum(f => f.Unread));
         SetCount(NavInbox, State.Store.CountUnread(MailFolderKind.Inbox));
         SetCount(NavDrafts, State.Store.Count(MailFolderKind.Drafts));
 
@@ -103,17 +130,18 @@ public partial class MainWindow : Window
             compose.Leave();
         // Ohne Konto und beim Schreiben lenkt die Navigation nur ab.
         Navigation.Show(page is not ComposeView && State.Store.GetAccounts().Count > 0);
-        foreach (var other in _folders.Keys.Concat([NavContacts, NavCalendar, NavSettings]))
+        foreach (var other in _folders.Keys.Concat([NavFolders, NavContacts, NavCalendar, NavGames, NavSettings]))
             other.IsChecked = other == nav;
         _nav = nav;
         Page.Content = page;
+        ShowUpdateBar();
     }
 
     public void ShowFolder(MailFolderKind folder)
     {
         _mail ??= new MailView(this);
         _mail.Open(folder);
-        SetPage(_mail, _folders.First(f => f.Value == folder).Key);
+        SetPage(_mail, folder.IsOwn() ? NavFolders : _folders.First(f => f.Value == folder).Key);
         UpdateCounts();
     }
 
@@ -126,6 +154,14 @@ public partial class MainWindow : Window
         SetPage(new ComposeView(this, draft ?? new Draft { AccountId = first.Id }), null);
     }
 
+    public void ShowFolders() => SetPage(new FoldersView(this), NavFolders);
+
+    public void ShowGames() => SetPage(new GamesView(this), NavGames);
+
+    public void ShowSudoku() => SetPage(new SudokuView(this), NavGames);
+
+    public void ShowSchnapsen() => SetPage(new SchnapsenView(this), NavGames);
+
     public void ShowSettings() => SetPage(new SettingsView(this), NavSettings);
 
     public void ShowAccount(Account? account) => SetPage(new AccountView(this, account), account == null ? null : NavSettings);
@@ -135,10 +171,14 @@ public partial class MainWindow : Window
         var nav = (RadioButton)sender;
         if (_folders.TryGetValue(nav, out var folder))
             ShowFolder(folder);
+        else if (nav == NavFolders)
+            ShowFolders();
         else if (nav == NavContacts)
             SetPage(new ContactsView(this), nav);
         else if (nav == NavCalendar)
             SetPage(new CalendarView(this), nav);
+        else if (nav == NavGames)
+            ShowGames();
         else
             ShowSettings();
     }
@@ -154,6 +194,49 @@ public partial class MainWindow : Window
     }
 
     public void Report() => new ReportWindow(this).ShowDialog();
+
+    // ---- Neue Version ----
+
+    private async Task FindUpdateAsync()
+    {
+        if (await _updater.FindAsync() is not { } version)
+            return;
+        UpdateText.Text = Texts.Get("Update_Found", version);
+        _updateFound = true;
+        ShowUpdateBar();
+    }
+
+    // Beim Schreiben einer E-Mail stört die Zeile, danach kommt sie wieder.
+    private void ShowUpdateBar() => UpdateBar.Show(_updateFound && Page.Content is not ComposeView);
+
+    private void OnUpdateLater(object sender, RoutedEventArgs e)
+    {
+        _updateFound = false;
+        ShowUpdateBar();
+    }
+
+    private async void OnUpdate(object sender, RoutedEventArgs e)
+    {
+        var found = UpdateText.Text;
+        UpdateButtons.Show(false);
+        UpdateText.Text = Texts.Get("Update_Loading", 0);
+        try
+        {
+            await _updater.DownloadAsync(p => Dispatcher.BeginInvoke(() => UpdateText.Text = Texts.Get("Update_Loading", p)));
+            // Wer inzwischen zu schreiben begonnen hat, entscheidet danach selbst; geladen ist dann schon alles.
+            if (Page.Content is not ComposeView)
+            {
+                ((App)Application.Current).ApplyUpdate(_updater);
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageWindow.Show(Texts.Get("Problem_Title"), Texts.Get("Update_Failed", ex.Message), "triangle-alert");
+        }
+        await Dispatcher.InvokeAsync(() => UpdateText.Text = found);
+        UpdateButtons.Show(true);
+    }
 
     // ---- Hinweiszeile unten ----
 

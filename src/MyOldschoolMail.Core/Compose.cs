@@ -5,7 +5,7 @@ namespace MyOldschoolMail.Core;
 
 public sealed record Attachment(string Name, string ContentType, byte[] Data);
 
-/// <summary>Eine E-Mail beim Schreiben. Als Entwurf liegt sie als normale E-Mail nur auf diesem Rechner.</summary>
+/// <summary>Eine E-Mail beim Schreiben. Als Entwurf liegt sie als normale E-Mail im Ordner Entwürfe, bei IMAP auch auf dem Server.</summary>
 public sealed record Draft
 {
     public long AccountId { get; init; }
@@ -35,7 +35,8 @@ public sealed class MailComposer(MailStore store)
         var (info, m) = Load(rowId);
         var own = store.GetAccounts().Select(a => a.Address).ToHashSet(StringComparer.OrdinalIgnoreCase);
         List<MailboxAddress> to;
-        if (info.Folder == MailFolderKind.Sent)
+        // Auch eine gesendete E-Mail, die in einen eigenen Ordner verschoben wurde, geht wieder an den Empfänger.
+        if (info.Folder == MailFolderKind.Sent || (info.Folder.IsOwn() && own.Contains(info.FromAddress)))
             to = [.. m.To.Mailboxes];
         else
         {
@@ -82,8 +83,9 @@ public sealed class MailComposer(MailStore store)
             To = m.Headers["X-MOSM-To"] ?? Format(m.To.Mailboxes),
             Cc = m.Headers["X-MOSM-Cc"] ?? Format(m.Cc.Mailboxes),
             Subject = m.Subject ?? "",
-            Body = m.TextBody?.Replace("\r\n", "\n") ?? "",
-            Attachments = [.. Read(m, includeInline: false)],
+            // Entwürfe anderer Programme gibt es manchmal nur als HTML.
+            Body = m.TextBody?.Replace("\r\n", "\n") ?? MessageText.PlainText(m),
+            Attachments = [.. Read(m, includeInline: m.HtmlBody != null)],
             InReplyTo = m.InReplyTo,
             References = [.. m.References],
             DraftRowId = rowId,
@@ -201,6 +203,7 @@ public sealed class MailComposer(MailStore store)
     {
         var account = store.GetAccounts().First(a => a.Id == d.AccountId);
         var id = store.AddMessage(account.Id, MailFolderKind.Drafts, null, Bytes(Build(d, account, isDraft: true)), isRead: true);
+        store.QueueAppend(id);
         if (d.DraftRowId != 0)
             store.DeleteForever(d.DraftRowId);
         return id;

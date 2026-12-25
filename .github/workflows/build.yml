@@ -24,7 +24,8 @@ permissions:
 jobs:
   build:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    # 24.04 hat Dovecot 2.3. Die Einstellungen in tools/testserver.sh passen nicht zu 2.4 aus neueren Versionen.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       DOTNET_NOLOGO: true
@@ -46,9 +47,9 @@ jobs:
           MOSM_TEST_SERVER: '1'
         run: dotnet test MyOldschoolMail.slnx --no-build --configuration Release
       - name: Programm erstellen
-        run: dotnet publish src/MyOldschoolMail.App --configuration Release --runtime win-x64 --output publish
+        run: tools/release.sh publish
       - uses: actions/upload-artifact@v4
         with:
           name: myOldschoolMail
-          path: publish/myOldschoolMail.exe
+          path: publish/*-Setup.exe
           retention-days: 14

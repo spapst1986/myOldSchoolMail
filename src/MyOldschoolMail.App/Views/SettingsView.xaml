@@ -68,6 +68,12 @@
             </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="{l:T Nav_Games}" Style="{StaticResource H2}"/>
+                    <CheckBox x:Name="GamesBox" Content="{l:T Settings_GamesOn}" Click="OnGames"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="{l:T Settings_Backup}" Style="{StaticResource H2}"/>
                     <TextBlock Text="{l:T Settings_BackupText}" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
                     <TextBlock x:Name="FolderText" FontSize="18" TextWrapping="Wrap"/>

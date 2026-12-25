@@ -10,4 +10,5 @@ E-Mail-Programm für Windows, Zielgruppe ab 60. WPF, .NET 10. Zuerst lesen: [doc
 - Symbole nur von Lucide, Farben nur aus `Theme.xaml` (übernommen aus MyMoney2).
 - Verbindungen nur verschlüsselt. Zertifikatsfehler werden nie übergangen, Passwörter nie protokolliert.
 - Commit-Texte auf Deutsch. PRs als Draft öffnen und erst am Ende auf „Ready for review“ setzen, Draft-PRs bauen nicht.
+- Die Velopack-Kennung in `tools/release.sh` nie auf den Namen des Datenordners ändern, sonst löscht das Deinstallieren die E-Mails.
 - Änderungen am Abgleich gegen den Testserver prüfen: `tools/testserver.sh start`, dann `MOSM_TEST_SERVER=1 dotnet test`.

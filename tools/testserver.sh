@@ -1,7 +1,7 @@
 #!/bin/bash
 # Startet einen lokalen Dovecot nur für die Tests: IMAP 10143 und POP 10110 unverschlüsselt,
 # dazu IMAP 10993 mit einem selbst erstellten Zertifikat, das das Programm ablehnen muss.
-# Voraussetzung: apt-get install dovecot-imapd dovecot-pop3d. Aufruf als root: tools/testserver.sh [start|stop]
+# Voraussetzung: Dovecot 2.3 (nicht 2.4), z. B. unter Ubuntu 24.04: apt-get install dovecot-imapd dovecot-pop3d. Aufruf als root: tools/testserver.sh [start|stop]
 set -e
 dir=${MOSM_TEST_DIR:-/tmp/mosm-dovecot}
 if [ "$1" = stop ]; then
@@ -52,6 +52,10 @@ namespace inbox {
   inbox = yes
   mailbox Gesendet {
     special_use = \\Sent
+    auto = create
+  }
+  mailbox Entwürfe {
+    special_use = \\Drafts
     auto = create
   }
   mailbox Papierkorb {

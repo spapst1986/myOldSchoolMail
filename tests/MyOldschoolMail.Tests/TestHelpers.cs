@@ -71,10 +71,11 @@ public static class Mails
 public sealed class OtherDevice : IAsyncDisposable
 {
     private readonly ImapClient _client = new();
+    private string _user = "";
 
     public static async Task<OtherDevice> ConnectAsync(string user)
     {
-        var d = new OtherDevice();
+        var d = new OtherDevice { _user = user };
         await d._client.ConnectAsync("127.0.0.1", 10143, MailKit.Security.SecureSocketOptions.None);
         await d._client.AuthenticateAsync(user, "geheim");
         return d;
@@ -87,6 +88,31 @@ public sealed class OtherDevice : IAsyncDisposable
             await folder.CloseAsync(false);
         await folder.OpenAsync(FolderAccess.ReadWrite);
         return folder;
+    }
+
+    /// <summary>Von Hand, weil MailKit übergeordnete Ordner immer mit anlegt.</summary>
+    /// <param name="path">Nur ASCII, Ebenen mit Punkt getrennt.</param>
+    public async Task CreateAsync(string path)
+    {
+        using var client = new TcpClient();
+        await client.ConnectAsync(IPAddress.Loopback, 10143);
+        using var stream = client.GetStream();
+        using var reader = new StreamReader(stream);
+        await stream.WriteAsync(Encoding.ASCII.GetBytes($"a LOGIN {_user} geheim\r\nb CREATE {path}\r\n"));
+        while (await reader.ReadLineAsync() is { } line)
+            if (line.StartsWith("b "))
+            {
+                Xunit.Assert.StartsWith("b OK", line);
+                return;
+            }
+    }
+
+    public async Task DeleteAsync(string path)
+    {
+        var folder = await _client.GetFolderAsync(path);
+        if (folder.IsOpen)
+            await folder.CloseAsync(false);
+        await folder.DeleteAsync();
     }
 
     public async Task DeliverAsync(byte[] raw, string folder = "INBOX") =>

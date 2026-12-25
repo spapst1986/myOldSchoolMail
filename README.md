@@ -8,11 +8,14 @@ Ein einfaches E-Mail-Programm für Windows, gemacht für Menschen ab 60: große 
 wenige Funktionen, klare Texte.
 
 - IMAP- und POP-Konten, Verbindung nur verschlüsselt (SSL/TLS oder STARTTLS)
-- Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, Adressbuch, Suche, Anhänge, Drucken
+- Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, eigene Ordner (IMAP), Adressbuch, Suche, Anhänge, Drucken
 - Spam markieren, Absender sperren und Warnung bei falschen Absendern, z. B. einer angeblichen Bank
 - Kalender, der nur erscheint, wenn man ihn in den Einstellungen einschaltet; ohne Erinnerungen
 - Hinweis vor jedem Link, wohin er führt, und dass man sich bei Banken nie über einen Link anmelden soll
 - Datensicherung in einen Ordner nach Wahl, z. B. auf einen USB-Stick, und Wiederherstellung
+- Spiele, die nur erscheinen, wenn man sie einschaltet: Sudoku in vier Stufen mit Tipps, Punkten und
+  Statistik, Schnapsen zu zweit, zu dritt und zu viert mit einstellbaren Hausregeln und zwei Kartenbildern
+- zeigt beim Start an, wenn es eine neue Version gibt, und aktualisiert sich auf Knopfdruck
 - drei Schriftgrößen, Deutsch und Englisch
 
 Herausgeber ist [MyArea.at](https://www.myarea.at). Das Programm ist kostenlos und wurde mit künstlicher Intelligenz
@@ -27,13 +30,16 @@ Herausgeber ist [MyArea.at](https://www.myarea.at). Das Programm ist kostenlos u
 
 ## Installation
 
-`myOldschoolMail.exe` (Windows 10 oder 11, 64 Bit) in einen Ordner kopieren und starten. Eine Installation ist nicht nötig.
-Die Datei ist noch nicht signiert, deshalb fragt Windows beim ersten Start nach:
-„Weitere Informationen“, dann „Trotzdem ausführen“.
+Das Installationsprogramm `MyArea.MyOldschoolMail-win-Setup.exe` (Windows 10 oder 11, 64 Bit) von den
+[Releases](https://github.com/spapst1986/myoldschoolmail/releases) laden und starten. Es braucht keine Administratorrechte.
+Die Datei ist noch nicht signiert, deshalb fragt Windows nach: „Weitere Informationen“, dann „Trotzdem ausführen“.
+Beim Deinstallieren bleiben die E-Mails erhalten, sie liegen in einem eigenen Ordner.
 
 ## Noch nicht möglich
 
-- Eigene Ordner auf dem IMAP-Server werden nicht angezeigt. Entwürfe liegen nur auf dem Computer.
+- Eigene Ordner lassen sich nicht im Programm anlegen, umbenennen oder löschen.
+- Blindkopie-Empfänger (Bcc) in Entwürfen, die ein anderes Programm begonnen hat, werden nicht übernommen.
+- Bei POP-Konten liegt außer dem Posteingang alles nur auf dem Computer, weil POP keine Ordner kennt.
 
 ## Entwickeln
 
@@ -42,11 +48,11 @@ Die Datei ist noch nicht signiert, deshalb fragt Windows beim ersten Start nach:
 ```
 dotnet build MyOldschoolMail.slnx
 dotnet test MyOldschoolMail.slnx
-dotnet publish src/MyOldschoolMail.App -c Release -r win-x64 -o publish
+tools/release.sh publish
 ```
 
 Mit `myOldschoolMail.exe --daten C:\Test` läuft das Programm mit einem eigenen Datenordner.
-Aufbau und Regeln: [docs/architektur.md](docs/architektur.md).
+Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
 
 ## Fehler melden
 
