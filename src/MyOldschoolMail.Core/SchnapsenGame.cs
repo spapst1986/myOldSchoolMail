@@ -51,6 +51,9 @@ public sealed record SchnapsenOptions
     /// <summary>Nach jedem Stich auf einen Klick warten.</summary>
     public bool WaitAfterTrick { get; init; }
 
+    /// <summary>Den ersten Stich der Gegenseite darf man ansehen, die eigenen immer.</summary>
+    public bool SeeFirstTrick { get; init; }
+
     public string Save() => JsonSerializer.Serialize(this);
 
     public static SchnapsenOptions Load(string? json)

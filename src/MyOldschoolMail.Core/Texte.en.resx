@@ -481,4 +481,24 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Bar_Move" xml:space="preserve"><value>Move</value></data>
   <data name="Move_Pick" xml:space="preserve"><value>Which folder?</value></data>
   <data name="Move_Done" xml:space="preserve"><value>Moved to “{0}”.</value></data>
+  <data name="Schnapsen_SeeFirstTrick" xml:space="preserve"><value>I may look at the opponents’ first trick</value></data>
+  <data name="Schnapsen_Tricks" xml:space="preserve"><value>Tricks: {0}</value></data>
+  <data name="Schnapsen_Look" xml:space="preserve"><value>Look</value></data>
+  <data name="Schnapsen_MyTricks" xml:space="preserve"><value>Your tricks</value></data>
+  <data name="Schnapsen_FirstTrick" xml:space="preserve"><value>The opponents’ first trick</value></data>
+  <data name="Schnapsen_BackToGame" xml:space="preserve"><value>Back to the game</value></data>
+  <data name="Settings_Signature" xml:space="preserve"><value>Your signature</value></data>
+  <data name="Settings_SignatureText" xml:space="preserve"><value>This text is added automatically below every email you write, for example your name and phone number. If you leave it empty, nothing is added.</value></data>
+  <data name="Print_Title" xml:space="preserve"><value>Print preview</value></data>
+  <data name="Print_Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="Print_Copies" xml:space="preserve"><value>How many copies?</value></data>
+  <data name="Print_Less" xml:space="preserve"><value>Fewer</value></data>
+  <data name="Print_More" xml:space="preserve"><value>More</value></data>
+  <data name="Print_Pages" xml:space="preserve"><value>{0} of {1} pages are shown here. All of them will be printed.</value></data>
+  <data name="Print_PageCount" xml:space="preserve"><value>Pages: {0}</value></data>
+  <data name="Print_Preparing" xml:space="preserve"><value>Preparing the preview …</value></data>
+  <data name="Print_NoPreview" xml:space="preserve"><value>The preview cannot be shown right now. You can still print.</value></data>
+  <data name="Print_NoPrinter" xml:space="preserve"><value>No printer is set up on this computer.</value></data>
+  <data name="Print_Sent" xml:space="preserve"><value>Printing.</value></data>
+  <data name="Print_Failed" xml:space="preserve"><value>The printer did not accept the job. Please check that the printer is switched on and has paper.</value></data>
 </root>

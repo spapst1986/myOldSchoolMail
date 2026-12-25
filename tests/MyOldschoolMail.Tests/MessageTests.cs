@@ -120,6 +120,22 @@ public sealed class MessageTests
     }
 
     [Fact]
+    public void Signature_is_added_once_above_the_quote()
+    {
+        using var t = new TempStore();
+        var account = t.Store.SaveAccount(Mails.Account("hans"));
+        var id = t.Store.AddMessage(account.Id, MailFolderKind.Inbox, "1", Mails.Bytes(Mails.Parse(Mails.Raw("Ausflug", "Wann?"))), true);
+        var composer = new MailComposer(t.Store);
+        Assert.True(composer.New(account.Id).IsEmpty);
+        composer.Signature = "Hans\r\nTel. 1\r\n\r\n";
+        Assert.Equal("\n\n\nHans\nTel. 1", composer.New(account.Id).Body);
+        Assert.StartsWith("\n\n\nHans\nTel. 1\n\n\n", composer.Reply(id, false).Body);
+        Assert.StartsWith("\n\n\nHans\nTel. 1\n\n\n", composer.Forward(id).Body);
+        var draft = composer.New(account.Id) with { Subject = "x" };
+        Assert.Equal(draft.Body, composer.OpenDraft(composer.SaveDraft(draft)).Body.TrimEnd());
+    }
+
+    [Fact]
     public void Draft_comes_back_as_it_was_left()
     {
         using var t = new TempStore();

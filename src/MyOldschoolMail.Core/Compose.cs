@@ -28,7 +28,19 @@ public sealed class MailComposer(MailStore store)
     /// <summary>Die meisten Anbieter nehmen höchstens 20 bis 25 MB an; durch die Kodierung wächst ein Anhang um ein Drittel.</summary>
     public const long MaxAttachmentBytes = 15 * 1024 * 1024;
 
+    /// <summary>Steht automatisch unter jeder neuen E-Mail, Antwort und Weiterleitung; leer = keine.</summary>
+    public string Signature
+    {
+        get => store.GetSetting("signature") ?? "";
+        set => store.SetSetting("signature", value.Replace("\r\n", "\n").Trim('\n', ' '));
+    }
+
+    /// <summary>Platz zum Schreiben, darunter die Unterschrift.</summary>
+    private string Start => Signature == "" ? "" : "\n\n\n" + Signature;
+
     // ---- Vorlagen ----
+
+    public Draft New(long accountId, string to = "") => new() { AccountId = accountId, To = to, Body = Start };
 
     public Draft Reply(long rowId, bool toAll)
     {
@@ -54,7 +66,7 @@ public sealed class MailComposer(MailStore store)
             To = Format(to),
             Cc = Format(cc),
             Subject = Prefix("Re: ", ["re:", "aw:", "antw:"], m.Subject),
-            Body = "\n\n\n" + Texts.Get("QuoteHeader", Texts.Date(info.Date, "d. MMMM yyyy"), Texts.Date(info.Date, "HH:mm"),
+            Body = Start + "\n\n\n" + Texts.Get("QuoteHeader", Texts.Date(info.Date, "d. MMMM yyyy"), Texts.Date(info.Date, "HH:mm"),
                 info.FromName == "" ? info.FromAddress : info.FromName) + "\n" + quote,
             InReplyTo = m.MessageId,
             References = [.. m.References, .. m.MessageId is { } id ? new[] { id } : []],
@@ -68,7 +80,7 @@ public sealed class MailComposer(MailStore store)
         {
             AccountId = info.AccountId,
             Subject = Prefix("Fwd: ", ["fwd:", "fw:", "wg:"], m.Subject),
-            Body = "\n\n\n" + Texts.Get("ForwardHeader", m.From.ToString(), Texts.Date(info.Date, "f"), MessageText.OneLine(m.Subject), m.To.ToString())
+            Body = Start + "\n\n\n" + Texts.Get("ForwardHeader", m.From.ToString(), Texts.Date(info.Date, "f"), MessageText.OneLine(m.Subject), m.To.ToString())
                 + "\n\n" + MessageText.PlainText(m),
             Attachments = [.. Read(m, includeInline: true)],
         };
