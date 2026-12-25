@@ -54,3 +54,19 @@ Outlook.com legt Gesendetes selbst ab und kann die Message-ID dabei ändern. Des
 und ordnet notfalls über Betreff und Zeit zu.
 
 Gmail, iCloud und Yahoo nutzen bewusst App-Passwörter: Eine Browser-Anmeldung bei Google verlangt eine Prüfung der App durch Google.
+
+## Sprache
+
+`Texts` liest Deutsch aus `Texte.resx` und Englisch aus `Texte.en.resx`. Ohne eigene Wahl gilt die Sprache von Windows. Ein
+Wechsel in den Einstellungen startet das Programm neu, weil `{l:T …}` nur einmal beim Aufbau einer Seite gelesen wird.
+Datumsangaben immer über `Texts.Date`.
+
+## Fehler melden
+
+`BugReport` öffnet ein vorausgefülltes GitHub-Formular im Browser. Ein direkter Versand bräuchte einen Zugangsschlüssel in der
+EXE, den jeder auslesen könnte. Aus demselben Grund kommt das Bildschirmfoto über die Zwischenablage. E-Mail-Adressen und der
+Windows-Benutzername werden aus den technischen Angaben entfernt, und der Benutzer sieht alles vorher.
+
+## Logo
+
+`assets/logo.svg`, für kleine Größen `assets/logo-klein.svg`. `tools/make-logo.py` erzeugt daraus PNG und `app.ico`.

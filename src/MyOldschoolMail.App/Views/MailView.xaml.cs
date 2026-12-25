@@ -29,10 +29,10 @@ public sealed record MailRow(MessageInfo Info)
         get
         {
             var d = Info.Date.LocalDateTime;
-            return d.Date == DateTime.Today ? d.ToString("HH:mm", Texts.German)
+            return d.Date == DateTime.Today ? Texts.Date(d, "HH:mm")
                 : d.Date == DateTime.Today.AddDays(-1) ? Texts.Get("List_Yesterday")
-                : d.Year == DateTime.Today.Year ? d.ToString("d. MMM", Texts.German)
-                : d.ToString("dd.MM.yyyy", Texts.German);
+                : d.Year == DateTime.Today.Year ? Texts.Date(d, "d. MMM")
+                : Texts.Date(d, "dd.MM.yyyy");
         }
     }
 
@@ -186,7 +186,7 @@ public partial class MailView : UserControl
             FromText.Text = info.FromName != "" ? info.FromName : info.FromAddress;
             FromAddress.Text = info.FromName != "" ? $"<{info.FromAddress}>" : "";
             ToText.Text = Texts.Get("To") + " " + info.To;
-            DateText.Text = info.Date.ToString("ddd, d. MMMM yyyy, HH:mm", Texts.German);
+            DateText.Text = Texts.Date(info.Date, "ddd, d. MMMM yyyy, HH:mm");
             var attachments = MessageText.Attachments(message).Select(p => new AttachmentRow(MessageText.AttachmentName(p), p)).ToList();
             AttachmentList.ItemsSource = attachments;
             AttachmentScroll.Show(attachments.Count > 0);
@@ -242,7 +242,7 @@ public partial class MailView : UserControl
         var url = link.Target.AbsoluteUri;
         var target = link.Target.Host + "\n\n" + (url.Length > 200 ? url[..200] + " …" : url);
         var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk || SenderBar.Visibility == Visibility.Visible;
-        if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target),
+        if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target) + "\n\n" + Texts.Get("Link_Tip"),
                 Texts.Get(suspicious ? "Link_OpenAnyway" : "Link_Open"), suspicious))
             AppState.OpenPage(url);
     }

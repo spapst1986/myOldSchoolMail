@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>myOldschoolMail</value></data>
+  <data name="Attachment" xml:space="preserve"><value>Attachment</value></data>
+  <data name="From" xml:space="preserve"><value>From:</value></data>
+  <data name="To" xml:space="preserve"><value>To:</value></data>
+  <data name="QuoteHeader" xml:space="preserve"><value>On {0} at {1}, {2} wrote:</value></data>
+  <data name="ForwardHeader" xml:space="preserve"><value>---------- Forwarded email ----------
+From: {0}
+Date: {1}
+Subject: {2}
+To: {3}</value></data>
+  <data name="Err_NewerData" xml:space="preserve"><value>This data comes from a newer version of the program. Please install the new version first.</value></data>
+  <data name="Err_BadBackup" xml:space="preserve"><value>This file is not a usable backup. Your current emails have not been changed.</value></data>
+  <data name="Err_Password" xml:space="preserve"><value>The password for {0} was not accepted. Please check upper and lower case.</value></data>
+  <data name="Err_Certificate" xml:space="preserve"><value>The connection to your email provider is not secure and was therefore stopped. Please check that the date and time on this computer are correct.</value></data>
+  <data name="Err_Recipient" xml:space="preserve"><value>The address {0} was not accepted. Please check the spelling.</value></data>
+  <data name="Err_TooLarge" xml:space="preserve"><value>The email is too large. Please send fewer or smaller attachments.</value></data>
+  <data name="Err_NoConnection" xml:space="preserve"><value>No connection to your email provider. Please check that the internet is working and try again later.</value></data>
+  <data name="Err_Server" xml:space="preserve"><value>Your email provider reports an error:
+{0}</value></data>
+  <data name="Err_NoUidl" xml:space="preserve"><value>This provider only partly supports collecting email with POP. Please set up the account with IMAP.</value></data>
+  <data name="Err_PasswordUnreadable" xml:space="preserve"><value>The saved password for {0} cannot be read on this computer. Please enter it again.</value></data>
+  <data name="Err_Unexpected" xml:space="preserve"><value>An unexpected error has occurred. Your emails are saved. If this happens often, please restart the program.
+
+{0}</value></data>
+  <data name="Folder_Inbox" xml:space="preserve"><value>Inbox</value></data>
+  <data name="Folder_Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="Folder_Drafts" xml:space="preserve"><value>Drafts</value></data>
+  <data name="Folder_Junk" xml:space="preserve"><value>Spam</value></data>
+  <data name="Folder_Trash" xml:space="preserve"><value>Trash</value></data>
+  <data name="Nav_Contacts" xml:space="preserve"><value>Address book</value></data>
+  <data name="Nav_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Bar_New" xml:space="preserve"><value>New email</value></data>
+  <data name="Bar_Fetch" xml:space="preserve"><value>Get mail</value></data>
+  <data name="Bar_Reply" xml:space="preserve"><value>Reply</value></data>
+  <data name="Bar_ReplyAll" xml:space="preserve"><value>Reply to all</value></data>
+  <data name="Bar_Forward" xml:space="preserve"><value>Forward</value></data>
+  <data name="Bar_Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Bar_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Bar_Restore" xml:space="preserve"><value>Put back</value></data>
+  <data name="Bar_NotJunk" xml:space="preserve"><value>Not spam</value></data>
+  <data name="Bar_Edit" xml:space="preserve"><value>Continue writing</value></data>
+  <data name="Bar_Empty" xml:space="preserve"><value>Empty all</value></data>
+  <data name="Bar_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Search_Clear" xml:space="preserve"><value>Clear search</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>There are no emails here.</value></data>
+  <data name="List_NothingFound" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="List_More" xml:space="preserve"><value>Show older</value></data>
+  <data name="List_NoSubject" xml:space="preserve"><value>(no subject)</value></data>
+  <data name="List_NoSender" xml:space="preserve"><value>(unknown)</value></data>
+  <data name="List_NoRecipient" xml:space="preserve"><value>(no recipient yet)</value></data>
+  <data name="List_Unread" xml:space="preserve"><value>Unread</value></data>
+  <data name="List_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="Reader_Pick" xml:space="preserve"><value>Choose an email on the left.</value></data>
+  <data name="Reader_ImagesBlocked" xml:space="preserve"><value>Pictures from the internet are hidden.</value></data>
+  <data name="Reader_ShowImages" xml:space="preserve"><value>Show pictures</value></data>
+  <data name="Reader_JunkWarning" xml:space="preserve"><value>Careful: this email is probably advertising or fraud. Do not click on anything.</value></data>
+  <data name="Reader_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Reader_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Reader_Dangerous" xml:space="preserve"><value>For your safety, “{0}” will not be opened. Harmful programs are often sent as this type of file.</value></data>
+  <data name="Reader_NoText" xml:space="preserve"><value>(This email contains no text.)</value></data>
+  <data name="Reader_Saved" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="Link_Title" xml:space="preserve"><value>Open web page?</value></data>
+  <data name="Link_Text" xml:space="preserve"><value>A web page will now open in your browser:
+
+{0}</value></data>
+  <data name="Link_Misleading" xml:space="preserve"><value>Careful, possible fraud! The text of the link shows a different address from where it really goes:
+
+{0}</value></data>
+  <data name="Link_Open" xml:space="preserve"><value>Open page</value></data>
+  <data name="Link_OpenAnyway" xml:space="preserve"><value>Open anyway</value></data>
+  <data name="Trash_Moved" xml:space="preserve"><value>The email is now in the trash.</value></data>
+  <data name="Trash_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Trash_ForeverTitle" xml:space="preserve"><value>Delete permanently?</value></data>
+  <data name="Trash_ForeverText" xml:space="preserve"><value>This email will be deleted here and at your provider. This cannot be undone.</value></data>
+  <data name="Trash_EmptyText" xml:space="preserve"><value>All {0} emails in this folder will be deleted here and at your provider. This cannot be undone.</value></data>
+  <data name="Trash_ForeverYes" xml:space="preserve"><value>Delete permanently</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Compose_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Compose_Attach" xml:space="preserve"><value>Attach</value></data>
+  <data name="Compose_Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="Compose_From" xml:space="preserve"><value>From</value></data>
+  <data name="Compose_To" xml:space="preserve"><value>To</value></data>
+  <data name="Compose_Cc" xml:space="preserve"><value>Copy to</value></data>
+  <data name="Compose_AddCc" xml:space="preserve"><value>Copy to …</value></data>
+  <data name="Compose_Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="Compose_Contacts" xml:space="preserve"><value>Address book</value></data>
+  <data name="Compose_Body" xml:space="preserve"><value>Your message</value></data>
+  <data name="Compose_Sending" xml:space="preserve"><value>Sending email …</value></data>
+  <data name="Compose_Sent" xml:space="preserve"><value>The email has been sent.</value></data>
+  <data name="Compose_DraftSaved" xml:space="preserve"><value>Saved in the Drafts folder.</value></data>
+  <data name="Compose_NoRecipient" xml:space="preserve"><value>Please enter an email address next to “To”.</value></data>
+  <data name="Compose_BadAddress" xml:space="preserve"><value>“{0}” is not a complete email address. It should look like this, for example: mary@example.com</value></data>
+  <data name="Compose_NoSubjectTitle" xml:space="preserve"><value>Send without a subject?</value></data>
+  <data name="Compose_NoSubjectText" xml:space="preserve"><value>You have not entered a subject.</value></data>
+  <data name="Compose_TooLarge" xml:space="preserve"><value>Together, the attachments are too large ({0}). The limit is {1} per email. You could, for example, spread photos over several emails.</value></data>
+  <data name="Compose_DiscardTitle" xml:space="preserve"><value>Discard email?</value></data>
+  <data name="Compose_DiscardText" xml:space="preserve"><value>The text you have written will be lost.</value></data>
+  <data name="Compose_NotSentTitle" xml:space="preserve"><value>The email was not sent</value></data>
+  <data name="Compose_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Status_Fetching" xml:space="preserve"><value>Getting mail …</value></data>
+  <data name="Status_FetchingCount" xml:space="preserve"><value>Loading emails: {0} of {1}</value></data>
+  <data name="Status_Fetched" xml:space="preserve"><value>Last checked at {0}</value></data>
+  <data name="Status_Failed" xml:space="preserve"><value>Getting mail did not work.</value></data>
+  <data name="Status_Details" xml:space="preserve"><value>What is wrong?</value></data>
+  <data name="Problem_Title" xml:space="preserve"><value>That did not work</value></data>
+  <data name="Problem_EnterPassword" xml:space="preserve"><value>Enter password</value></data>
+  <data name="Contacts_Title" xml:space="preserve"><value>Address book</value></data>
+  <data name="Contacts_Empty" xml:space="preserve"><value>No addresses yet. Recipients are remembered automatically when you send an email.</value></data>
+  <data name="Contacts_New" xml:space="preserve"><value>New address</value></data>
+  <data name="Contacts_Write" xml:space="preserve"><value>Write email</value></data>
+  <data name="Contacts_Edit" xml:space="preserve"><value>Change</value></data>
+  <data name="Contacts_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Contacts_Address" xml:space="preserve"><value>Email address</value></data>
+  <data name="Contacts_DeleteTitle" xml:space="preserve"><value>Delete address?</value></data>
+  <data name="Contacts_DeleteText" xml:space="preserve"><value>{0} will be deleted from the address book.</value></data>
+  <data name="Contacts_Pick" xml:space="preserve"><value>Who would you like to write to?</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Calendar_New" xml:space="preserve"><value>New entry</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>Previous month</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>Next month</value></data>
+  <data name="Calendar_NoEntries" xml:space="preserve"><value>No entries on this day.</value></data>
+  <data name="Calendar_AllDay" xml:space="preserve"><value>All day</value></data>
+  <data name="Calendar_Title" xml:space="preserve"><value>What?</value></data>
+  <data name="Calendar_Place" xml:space="preserve"><value>Where?</value></data>
+  <data name="Calendar_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Calendar_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Calendar_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Calendar_NeedTitle" xml:space="preserve"><value>Please write something next to “What?”.</value></data>
+  <data name="Calendar_BadDay" xml:space="preserve"><value>Please enter the day like this: 24/12/2026</value></data>
+  <data name="Calendar_BadTime" xml:space="preserve"><value>Please enter the time like this: 14:30</value></data>
+  <data name="Calendar_DeleteTitle" xml:space="preserve"><value>Delete entry?</value></data>
+  <data name="Settings_TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Settings_Size0" xml:space="preserve"><value>Large</value></data>
+  <data name="Settings_Size1" xml:space="preserve"><value>Larger</value></data>
+  <data name="Settings_Size2" xml:space="preserve"><value>Very large</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>Email accounts</value></data>
+  <data name="Settings_AddAccount" xml:space="preserve"><value>Add account</value></data>
+  <data name="Settings_Edit" xml:space="preserve"><value>Change</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_RemoveTitle" xml:space="preserve"><value>Remove account?</value></data>
+  <data name="Settings_RemoveText" xml:space="preserve"><value>{0} and its emails will be removed from this computer. Nothing will be deleted at your provider. Emails collected with POP may then exist only in your backups.</value></data>
+  <data name="Settings_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Settings_CalendarOn" xml:space="preserve"><value>Show calendar</value></data>
+  <data name="Settings_Backup" xml:space="preserve"><value>Backup</value></data>
+  <data name="Settings_BackupText" xml:space="preserve"><value>The backup contains all emails, the address book and the calendar, but no passwords. It is not encrypted. The safest place is a USB stick that you unplug afterwards.</value></data>
+  <data name="Settings_BackupFolder" xml:space="preserve"><value>Folder: {0}</value></data>
+  <data name="Settings_BackupLast" xml:space="preserve"><value>Last backup: {0}</value></data>
+  <data name="Settings_BackupNever" xml:space="preserve"><value>There is no backup in this folder yet.</value></data>
+  <data name="Settings_BackupAuto" xml:space="preserve"><value>Back up automatically every day (the last 5 are kept)</value></data>
+  <data name="Settings_BackupNow" xml:space="preserve"><value>Back up now</value></data>
+  <data name="Settings_BackupChoose" xml:space="preserve"><value>Other folder</value></data>
+  <data name="Settings_BackupRestore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Settings_BackupRunning" xml:space="preserve"><value>Backing up …</value></data>
+  <data name="Settings_BackupDone" xml:space="preserve"><value>The backup is finished.</value></data>
+  <data name="Settings_BackupFailed" xml:space="preserve"><value>The backup did not work. Is the USB stick plugged in, and does it have enough space?
+
+{0}</value></data>
+  <data name="Settings_BackupAutoFailed" xml:space="preserve"><value>The automatic backup did not work.</value></data>
+  <data name="Settings_RestoreTitle" xml:space="preserve"><value>Restore backup?</value></data>
+  <data name="Settings_RestoreText" xml:space="preserve"><value>All emails, addresses and calendar entries will be replaced by those in the backup. The current state is kept as a separate file.</value></data>
+  <data name="Settings_RestoreDone" xml:space="preserve"><value>The backup has been restored.</value></data>
+  <data name="Settings_BackupFilter" xml:space="preserve"><value>Backup (*.zip)|*.zip</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Account_Welcome" xml:space="preserve"><value>Welcome!</value></data>
+  <data name="Account_WelcomeText" xml:space="preserve"><value>Enter your email address and its password. The program usually finds everything else by itself.</value></data>
+  <data name="Account_New" xml:space="preserve"><value>New email account</value></data>
+  <data name="Account_Edit" xml:space="preserve"><value>Change email account</value></data>
+  <data name="Account_Name" xml:space="preserve"><value>Your name</value></data>
+  <data name="Account_NameHint" xml:space="preserve"><value>This is how recipients will see it.</value></data>
+  <data name="Account_Address" xml:space="preserve"><value>Email address</value></data>
+  <data name="Account_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Account_PasswordKeep" xml:space="preserve"><value>Password (leave empty to keep it the same)</value></data>
+  <data name="Account_ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="Account_Kind" xml:space="preserve"><value>Where should your emails be kept?</value></data>
+  <data name="Account_Imap" xml:space="preserve"><value>At the provider and here (IMAP)</value></data>
+  <data name="Account_ImapText" xml:space="preserve"><value>Recommended. Your phone and computer show the same emails.</value></data>
+  <data name="Account_Pop" xml:space="preserve"><value>Collect them here only (POP)</value></data>
+  <data name="Account_PopText" xml:space="preserve"><value>For a single device. Backups are especially important here.</value></data>
+  <data name="Account_Leave" xml:space="preserve"><value>Also leave emails at the provider after collecting them</value></data>
+  <data name="Account_Period" xml:space="preserve"><value>Load emails from</value></data>
+  <data name="Account_Period12" xml:space="preserve"><value>The last year</value></data>
+  <data name="Account_Period36" xml:space="preserve"><value>The last 3 years</value></data>
+  <data name="Account_Period0" xml:space="preserve"><value>All</value></data>
+  <data name="Account_More" xml:space="preserve"><value>More settings (IMAP or POP, server)</value></data>
+  <data name="Account_Manual" xml:space="preserve"><value>Enter the servers myself</value></data>
+  <data name="Account_Incoming" xml:space="preserve"><value>Incoming mail server</value></data>
+  <data name="Account_Outgoing" xml:space="preserve"><value>Outgoing mail server</value></data>
+  <data name="Account_Port" xml:space="preserve"><value>Port</value></data>
+  <data name="Account_Encryption" xml:space="preserve"><value>Security</value></data>
+  <data name="Account_User" xml:space="preserve"><value>User name</value></data>
+  <data name="Account_Go" xml:space="preserve"><value>Continue</value></data>
+  <data name="Account_Checking" xml:space="preserve"><value>Checking …</value></data>
+  <data name="Account_NeedAll" xml:space="preserve"><value>Please fill in your name, email address and password.</value></data>
+  <data name="Account_NeedName" xml:space="preserve"><value>Please enter your name.</value></data>
+  <data name="Account_NeedServer" xml:space="preserve"><value>Please fill in the servers, the ports and the user name.</value></data>
+  <data name="Account_Exists" xml:space="preserve"><value>This account already exists.</value></data>
+  <data name="Account_KindChanged" xml:space="preserve"><value>This provider only offers the other type of access. The account has been set up accordingly.</value></data>
+  <data name="Account_Restore" xml:space="preserve"><value>I have a backup</value></data>
+  <data name="Err_MicrosoftNotReady" xml:space="preserve"><value>Outlook, Hotmail and Live addresses need an approval from Microsoft that is still missing in this version.</value></data>
+  <data name="Err_MicrosoftAgain" xml:space="preserve"><value>Microsoft asks you to sign in again for {0}.</value></data>
+  <data name="Err_MicrosoftDenied" xml:space="preserve"><value>Signing in with Microsoft was cancelled or refused.</value></data>
+  <data name="Err_MicrosoftAccessOff" xml:space="preserve"><value>Signing in with Microsoft worked, but access for email programs is still switched off in your mailbox.
+
+To switch it on:
+1. Click “Open page” and sign in.
+2. Click the gear at the top right, then “Mail” and “Forwarding and IMAP”.
+3. Switch on access with IMAP (or POP) and save.
+
+Then try again.</value></data>
+  <data name="Err_MicrosoftOther" xml:space="preserve"><value>You signed in with Microsoft as {0}, but entered {1} here. Should the account {0} be used for this address?</value></data>
+  <data name="Browser_Done" xml:space="preserve"><value>Done. You can close this window and return to myOldschoolMail.</value></data>
+  <data name="Browser_Failed" xml:space="preserve"><value>Signing in did not work. Please return to myOldschoolMail.</value></data>
+  <data name="Guide_Gmail" xml:space="preserve"><value>Google requires a separate app password for email programs:
+1. Click “Open page” and sign in to Google.
+2. Enter a name, for example “Mail”, and create the password.
+3. Enter the 16 characters shown as the password here.
+If the page is missing, first switch on 2-Step Verification at Google.</value></data>
+  <data name="Guide_Apple" xml:space="preserve"><value>Apple requires a separate password for email programs:
+1. Click “Open page” and sign in to Apple.
+2. Under “Sign-In and Security”, choose “App-Specific Passwords” and create one.
+3. Enter the password shown here.
+Two-factor authentication must be switched on at Apple for this.</value></data>
+  <data name="Guide_Yahoo" xml:space="preserve"><value>Yahoo requires a separate app password for email programs:
+1. Click “Open page” and sign in to Yahoo.
+2. Under external connections, create an app password, for example with the name “Mail”.
+3. Enter the password shown here.</value></data>
+  <data name="Guide_Gmx" xml:space="preserve"><value>GMX and WEB.DE must first allow access: sign in on their website, then switch on “POP3/IMAP Abruf” in the email settings.</value></data>
+  <data name="Guide_TOnline" xml:space="preserve"><value>T-Online uses a separate “password for email programs” here, not your normal password.</value></data>
+  <data name="OpenPage" xml:space="preserve"><value>Open page</value></data>
+  <data name="Account_AppPassword" xml:space="preserve"><value>App password</value></data>
+  <data name="Account_MicrosoftHint" xml:space="preserve"><value>You will enter your password on Microsoft’s page in your browser. This program never sees it.</value></data>
+  <data name="Account_WaitBrowser" xml:space="preserve"><value>Please sign in using your browser now.</value></data>
+  <data name="Account_WaitBrowserText" xml:space="preserve"><value>Microsoft’s page has been opened. When you have finished there, this program continues by itself.</value></data>
+  <data name="Problem_SignIn" xml:space="preserve"><value>Sign in again</value></data>
+  <data name="Bar_Junk" xml:space="preserve"><value>Spam</value></data>
+  <data name="Bar_Block" xml:space="preserve"><value>Block sender</value></data>
+  <data name="Bar_BlockShort" xml:space="preserve"><value>Block</value></data>
+  <data name="Bar_BlockTip" xml:space="preserve"><value>Block sender: new emails from this address go straight to the Spam folder.</value></data>
+  <data name="Junk_Moved" xml:space="preserve"><value>Moved to the Spam folder.</value></data>
+  <data name="Sender_Blocked" xml:space="preserve"><value>{0} is blocked. Emails from there will go to the Spam folder.</value></data>
+  <data name="Sender_Unblocked" xml:space="preserve"><value>{0} is no longer blocked.</value></data>
+  <data name="Sender_Title" xml:space="preserve"><value>Careful, this may be a false sender!</value></data>
+  <data name="Sender_Brand" xml:space="preserve"><value>The sender uses the name “{0}” but writes from {1}. This is not known as a genuine address of “{0}”. Do not click on anything and do not enter any details. If in doubt, phone them, but not on a number from this email.</value></data>
+  <data name="Sender_Lookalike" xml:space="preserve"><value>The address {0} sounds like “{1}” but is not known as a genuine address. Do not click on anything and do not enter any details.</value></data>
+  <data name="Sender_OtherAddress" xml:space="preserve"><value>The sender is given as {0}. In reality, the email comes from {1}.</value></data>
+  <data name="Sender_FreeMail" xml:space="preserve"><value>“{0}” writes from {1}. Anyone can create an address like this for free. Banks and public authorities do not use them.</value></data>
+  <data name="Sender_Contact" xml:space="preserve"><value>You know {0} at the address {1}. But this email comes from {2}. If in doubt, ask by phone, especially if it is about money.</value></data>
+  <data name="Sender_NotConfirmed" xml:space="preserve"><value>Your email provider could not confirm that this email really comes from {0}. If you were not expecting it, do not click on anything and do not enter any details.</value></data>
+  <data name="Sender_Trust" xml:space="preserve"><value>I know this address</value></data>
+  <data name="Settings_Blocked" xml:space="preserve"><value>Blocked senders</value></data>
+  <data name="Settings_BlockedNone" xml:space="preserve"><value>You have not blocked anyone.</value></data>
+  <data name="Settings_Unblock" xml:space="preserve"><value>Unblock</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Link_Tip" xml:space="preserve"><value>Is this about your bank, a payment or a public authority? Then never sign in through a link in an email. It is safer to type the address you know yourself or to use your saved bookmark.</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Sprache / Language</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Publisher, licence, liability</value></data>
+  <data name="About_Title" xml:space="preserve"><value>About this program</value></data>
+  <data name="About_Publisher" xml:space="preserve"><value>Publisher: MyArea.at</value></data>
+  <data name="About_Website" xml:space="preserve"><value>MyArea.at</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Source code</value></data>
+  <data name="About_Licenses" xml:space="preserve"><value>Licences</value></data>
+  <data name="About_Text" xml:space="preserve"><value>A simple email program with large text. It is free and its source code is open (MIT License).</value></data>
+  <data name="About_AiTitle" xml:space="preserve"><value>Made with AI</value></data>
+  <data name="About_Ai" xml:space="preserve"><value>This program was created using artificial intelligence (Claude by Anthropic). It has been tested but may contain errors.</value></data>
+  <data name="About_LiabilityTitle" xml:space="preserve"><value>Disclaimer</value></data>
+  <data name="About_Liability" xml:space="preserve"><value>The program is offered free of charge and without warranty. As far as the law allows, the publisher is not liable for damage caused by its use, for example lost emails. The warnings about false senders help, but they do not detect every fraud. Please back up your data regularly.</value></data>
+  <data name="About_PrivacyTitle" xml:space="preserve"><value>Privacy</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Your emails are kept on this computer and at your email provider. The publisher receives no data. For less common providers, the program asks Mozilla for the server settings during setup and only passes on the part of your address after the @.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Report problem</value></data>
+  <data name="Report_What" xml:space="preserve"><value>What happened?</value></data>
+  <data name="Report_Screenshot" xml:space="preserve"><value>Include a screenshot</value></data>
+  <data name="Report_ScreenshotWarning" xml:space="preserve"><value>Careful: the picture will be public. Check whether it shows private emails or names.</value></data>
+  <data name="Report_Details" xml:space="preserve"><value>These details are added (you can change them)</value></data>
+  <data name="Report_Hint" xml:space="preserve"><value>GitHub opens in your browser with your report. You need a free account there. Click “Create” to send it. Anyone can read the report, so do not include passwords or private information.
+To add the screenshot, press Ctrl and V in the text box there.</value></data>
+  <data name="Report_Go" xml:space="preserve"><value>Continue to GitHub</value></data>
+  <data name="Report_NeedText" xml:space="preserve"><value>Please describe briefly what happened.</value></data>
+  <data name="Report_NoClipboard" xml:space="preserve"><value>The screenshot could not be copied. Try again or leave it out.</value></data>
+  <data name="Report_PasteHere" xml:space="preserve"><value>(Paste the screenshot here with Ctrl+V and delete this line)</value></data>
+</root>

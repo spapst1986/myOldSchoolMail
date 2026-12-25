@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Markup;
@@ -9,14 +11,15 @@ public partial class App : Application
 {
     private Mutex? _single;
     private EventWaitHandle? _showSignal;
+    private string[] _args = [];
+
+    public const string LogName = "fehler.log";
 
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        Thread.CurrentThread.CurrentCulture = Thread.CurrentThread.CurrentUICulture = Texts.German;
-        System.Globalization.CultureInfo.DefaultThreadCurrentCulture = Texts.German;
-        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
-            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(Texts.German.IetfLanguageTag)));
+        _args = e.Args;
+        Texts.SetLanguage(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 
         // --daten <Ordner>: andere Daten verwenden, z. B. zum Ausprobieren.
         var folder = e.Args is ["--daten", var custom, ..]
@@ -39,7 +42,11 @@ public partial class App : Application
         {
             args.Handled = true;
             Log(folder, args.Exception);
-            MessageWindow.Show(Texts.Get("Problem_Title"), Texts.Get("Err_Unexpected", args.Exception.Message), "triangle-alert");
+            var text = Texts.Get("Err_Unexpected", args.Exception.Message);
+            if (MainWindow is not MainWindow { IsLoaded: true } main)
+                MessageWindow.Show(Texts.Get("Problem_Title"), text, "triangle-alert");
+            else if (MessageWindow.Ask(Texts.Get("Problem_Title"), text, Texts.Get("Report_Title")))
+                main.Report();
         };
 
         AppState state;
@@ -55,6 +62,13 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        if (state.Language is { } language)
+            Texts.SetLanguage(language);
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Texts.Culture;
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = Texts.Culture;
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(Texts.Culture.IetfLanguageTag)));
+
         var window = new MainWindow(state);
         MainWindow = window;
         window.Show();
@@ -66,12 +80,21 @@ public partial class App : Application
         }), null, -1, false);
     }
 
+    /// <summary>Startet das Programm neu, z. B. in einer anderen Sprache.</summary>
+    public void Restart()
+    {
+        // Sonst hielte sich der neue Prozess für einen zweiten Doppelklick.
+        _single!.Dispose();
+        Process.Start(new ProcessStartInfo(Environment.ProcessPath!, _args));
+        Shutdown();
+    }
+
     private static void Log(string folder, Exception ex)
     {
         try
         {
             Directory.CreateDirectory(folder);
-            var path = Path.Combine(folder, "fehler.log");
+            var path = Path.Combine(folder, LogName);
             if (File.Exists(path) && new FileInfo(path).Length > 1_000_000)
                 File.Delete(path);
             File.AppendAllText(path, $"{DateTime.Now:s} {ex}\n\n");

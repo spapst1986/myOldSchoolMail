@@ -9,6 +9,7 @@
                 <Button x:Name="GoButton" IsDefault="True" Style="{StaticResource Filled}" Content="{l:T Account_Go}" l:Ui.Icon="check" MinWidth="170" MinHeight="56" FontSize="20" Margin="0,0,12,0" Click="OnGo"/>
                 <Button x:Name="CancelButton" Content="{l:T Cancel}" MinHeight="56" MinWidth="140" Margin="0,0,12,0" Click="OnCancel"/>
                 <Button x:Name="RestoreButton" Content="{l:T Account_Restore}" l:Ui.Icon="archive-restore" MinHeight="56" Click="OnRestore"/>
+                <Button x:Name="ReportButton" Content="{l:T Report_Title}" l:Ui.Icon="bug" MinHeight="56" Margin="12,0,0,0" Click="OnReport"/>
                 <TextBlock x:Name="Checking" Text="{l:T Account_Checking}" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0" Visibility="Collapsed"/>
             </WrapPanel>
         </Border>

@@ -1,0 +1,38 @@
+<Window x:Class="MyOldschoolMail.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:MyOldschoolMail.App"
+        Title="{l:T About_Title}" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource Surface}" FontFamily="Segoe UI" FontSize="18" Foreground="{StaticResource Ink}">
+    <DockPanel x:Name="Root" Margin="28,24" Width="760">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <Image Source="logo.png" Width="84" Height="84" Margin="0,0,20,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{l:T AppName}" Style="{StaticResource H1}"/>
+                <TextBlock x:Name="VersionText" Style="{StaticResource Hint}"/>
+                <TextBlock Text="{l:T About_Publisher}" FontSize="19" FontWeight="SemiBold" Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+            <Button Content="{l:T About_Website}" l:Ui.Icon="external-link" Margin="0,0,12,0" Click="OnWebsite"/>
+            <Button Content="{l:T About_Source}" l:Ui.Icon="external-link" Margin="0,0,12,0" Click="OnSource"/>
+            <Button x:Name="LicensesButton" Content="{l:T About_Licenses}" l:Ui.Icon="info" Margin="0,0,12,0" Click="OnLicenses"/>
+            <Button Style="{StaticResource Filled}" Content="{l:T Close}" l:Ui.Icon="check" IsDefault="True" IsCancel="True"/>
+        </WrapPanel>
+        <Grid>
+            <ScrollViewer x:Name="Info" VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
+                <StackPanel>
+                    <TextBlock Text="{l:T About_Text}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                    <TextBlock Text="{l:T About_AiTitle}" Style="{StaticResource H2}" Margin="0,14,0,4"/>
+                    <TextBlock Text="{l:T About_Ai}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                    <TextBlock Text="{l:T About_LiabilityTitle}" Style="{StaticResource H2}" Margin="0,14,0,4"/>
+                    <TextBlock Text="{l:T About_Liability}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                    <TextBlock Text="{l:T About_PrivacyTitle}" Style="{StaticResource H2}" Margin="0,14,0,4"/>
+                    <TextBlock Text="{l:T About_Privacy}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+            <TextBox x:Name="LicenseText" Visibility="Collapsed" IsReadOnly="True" FontSize="16" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" AutomationProperties.Name="{l:T About_Licenses}"/>
+        </Grid>
+    </DockPanel>
+</Window>

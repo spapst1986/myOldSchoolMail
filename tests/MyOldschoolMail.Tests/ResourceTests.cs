@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using MyOldschoolMail.Core;
@@ -31,6 +32,20 @@ public sealed class ResourceTests
         Assert.DoesNotContain(defined, k => !used.Contains(k) && !code.Contains($"\"{k}\""));
         foreach (var key in defined)
             Assert.NotEmpty(Texts.Get(key));
+    }
+
+    [Fact]
+    public void English_is_complete_and_uses_the_same_placeholders()
+    {
+        Dictionary<string, string> Load(string file) => XDocument.Load(Path.Combine(Source, "MyOldschoolMail.Core", file)).Descendants("data")
+            .ToDictionary(d => (string)d.Attribute("name")!, d => d.Element("value")!.Value);
+        static string Slots(string s) => string.Join(' ', Regex.Matches(s, @"\{\d\}").Select(m => m.Value).Distinct().Order());
+        var (german, english) = (Load("Texte.resx"), Load("Texte.en.resx"));
+        Assert.Equal(german.Keys.Order(), english.Keys.Order());
+        Assert.All(german, g => Assert.Equal(Slots(g.Value), Slots(english[g.Key])));
+        // Auch wirklich eingebunden, nicht nur als Datei vorhanden.
+        Assert.Equal("Inbox", Texts.Get("Folder_Inbox", CultureInfo.GetCultureInfo("en-GB")));
+        Assert.Equal("Posteingang", Texts.Get("Folder_Inbox", CultureInfo.GetCultureInfo("de-AT")));
     }
 
     [Fact]

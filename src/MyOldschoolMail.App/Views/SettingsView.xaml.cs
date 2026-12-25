@@ -22,11 +22,12 @@ public partial class SettingsView : UserControl
     private void Refresh()
     {
         new[] { Size0, Size1, Size2 }[State.TextSize].IsChecked = true;
+        (Texts.Language == "de" ? GermanBox : EnglishBox).IsChecked = true;
         Accounts.ItemsSource = State.Store.GetAccounts();
         ShowBlocked();
         CalendarBox.IsChecked = State.CalendarEnabled;
         AutoBox.IsChecked = State.AutoBackup;
-        VersionText.Text = Texts.Get("AppName") + " · " + Texts.Get("Settings_Version", typeof(App).Assembly.GetName().Version!.ToString(3));
+        VersionText.Text = Texts.Get("AppName") + " · " + Texts.Get("Settings_Version", AboutWindow.Version);
         ShowBackup();
     }
 
@@ -36,7 +37,7 @@ public partial class SettingsView : UserControl
         try
         {
             LastText.Text = BackupService.List(State.BackupFolder) is [var last, ..]
-                ? Texts.Get("Settings_BackupLast", last.Created.ToString("f", Texts.German) + ", " + Ui.Size(last.Size))
+                ? Texts.Get("Settings_BackupLast", Texts.Date(last.Created, "f") + ", " + Ui.Size(last.Size))
                 : Texts.Get("Settings_BackupNever");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -46,6 +47,17 @@ public partial class SettingsView : UserControl
     }
 
     private void OnSize(object sender, RoutedEventArgs e) => State.TextSize = sender == Size0 ? 0 : sender == Size1 ? 1 : 2;
+
+    private void OnLanguage(object sender, RoutedEventArgs e)
+    {
+        var language = sender == GermanBox ? "de" : "en";
+        if (language == Texts.Language)
+            return;
+        State.Language = language;
+        ((App)Application.Current).Restart();
+    }
+
+    private void OnAbout(object sender, RoutedEventArgs e) => new AboutWindow(_shell).ShowDialog();
 
     private void OnCalendar(object sender, RoutedEventArgs e) => State.CalendarEnabled = CalendarBox.IsChecked == true;
 

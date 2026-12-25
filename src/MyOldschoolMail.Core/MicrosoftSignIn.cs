@@ -131,7 +131,7 @@ public sealed class MicrosoftSignIn(HttpClient http, string clientId, string aut
     private static async Task AnswerAsync(HttpListenerResponse response, string text)
     {
         var page = Encoding.UTF8.GetBytes($"""
-            <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>{Texts.Get("AppName")}</title></head>
+            <!DOCTYPE html><html lang="{Texts.Language}"><head><meta charset="utf-8"><title>{Texts.Get("AppName")}</title></head>
             <body style="font:28px/1.5 'Segoe UI',Arial,sans-serif;color:#14171A;max-width:700px;margin:80px auto;padding:0 24px">{WebUtility.HtmlEncode(text)}</body></html>
             """);
         response.ContentType = "text/html; charset=utf-8";

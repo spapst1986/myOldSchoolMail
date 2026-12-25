@@ -1,0 +1,31 @@
+<Window x:Class="MyOldschoolMail.App.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:MyOldschoolMail.App"
+        Title="{l:T Report_Title}" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource Surface}" FontFamily="Segoe UI" FontSize="18" Foreground="{StaticResource Ink}">
+    <DockPanel x:Name="Root" Margin="28,20" Width="760">
+        <TextBlock DockPanel.Dock="Top" Text="{l:T Report_Title}" Style="{StaticResource H1}" FontSize="24"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{l:T Cancel}" IsCancel="True" MinWidth="140" Margin="0,0,12,0"/>
+            <Button Style="{StaticResource Filled}" Content="{l:T Report_Go}" l:Ui.Icon="external-link" Click="OnGo"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
+            <StackPanel Margin="0,0,6,0">
+                <TextBlock Text="{l:T Report_What}" Style="{StaticResource Label}"/>
+                <TextBox x:Name="WhatBox" Height="110" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                         SpellCheck.IsEnabled="True" AutomationProperties.Name="{l:T Report_What}"/>
+                <CheckBox x:Name="ShotBox" Content="{l:T Report_Screenshot}" Margin="0,14,0,0" Click="OnShot"/>
+                <StackPanel x:Name="ShotPanel" Visibility="Collapsed">
+                    <TextBlock Text="{l:T Report_ScreenshotWarning}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Red}" TextWrapping="Wrap" Margin="0,8"/>
+                    <Border BorderBrush="{StaticResource Border}" BorderThickness="1" HorizontalAlignment="Left">
+                        <Image x:Name="Shot" MaxHeight="300" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                </StackPanel>
+                <TextBlock Text="{l:T Report_Details}" Style="{StaticResource Label}"/>
+                <TextBox x:Name="DetailsBox" MaxHeight="150" AcceptsReturn="True" TextWrapping="Wrap" FontSize="16" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{l:T Report_Details}"/>
+                <TextBlock Text="{l:T Report_Hint}" FontSize="18" LineHeight="26" TextWrapping="Wrap" Margin="0,14,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

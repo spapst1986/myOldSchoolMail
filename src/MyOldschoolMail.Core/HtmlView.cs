@@ -87,7 +87,7 @@ public sealed partial class HtmlView
         var remote = allowRemoteImages ? " https: http:" : "";
         var html = $$"""
             <!DOCTYPE html>
-            <html lang="de"><head><meta charset="utf-8">
+            <html lang="{{Texts.Language}}"><head><meta charset="utf-8">
             <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src {{Origin}}{{remote}}">
             <style>
               html { background: #fff; color: #14171A; }
@@ -108,7 +108,7 @@ public sealed partial class HtmlView
     {
         static string E(string s) => WebUtility.HtmlEncode(s);
         return $"<b>{E(MessageText.OneLine(m.Subject))}</b><br>{E(Texts.Get("From"))} {E(m.From.ToString())}<br>" +
-               $"{E(Texts.Get("To"))} {E(m.To.ToString())}<br>{E(m.Date.ToLocalTime().ToString("f", Texts.German))}";
+               $"{E(Texts.Get("To"))} {E(m.To.ToString())}<br>{E(Texts.Date(m.Date.ToLocalTime(), "f"))}";
     }
 
     /// <summary>Behält Stilangaben aus dem Kopf, lässt aber Titel und Meta-Angaben weg.</summary>

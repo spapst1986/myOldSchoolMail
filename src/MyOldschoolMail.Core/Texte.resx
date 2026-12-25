@@ -68,7 +68,7 @@ An: {3}</value></data>
   <data name="Reader_NoText" xml:space="preserve"><value>(Diese E-Mail enthält keinen Text.)</value></data>
   <data name="Reader_Saved" xml:space="preserve"><value>Gespeichert: {0}</value></data>
   <data name="Link_Title" xml:space="preserve"><value>Internetseite öffnen?</value></data>
-  <data name="Link_Text" xml:space="preserve"><value>Dieser Link führt zu:
+  <data name="Link_Text" xml:space="preserve"><value>In Ihrem Browser öffnet sich jetzt eine Internetseite:
 
 {0}</value></data>
   <data name="Link_Misleading" xml:space="preserve"><value>Achtung, möglicher Betrug! Der Text des Links zeigt eine andere Adresse als sein wirkliches Ziel:
@@ -262,4 +262,31 @@ Dafür muss bei Apple die Zwei-Faktor-Anmeldung eingeschaltet sein.</value></dat
   <data name="Settings_Blocked" xml:space="preserve"><value>Gesperrte Absender</value></data>
   <data name="Settings_BlockedNone" xml:space="preserve"><value>Sie haben niemanden gesperrt.</value></data>
   <data name="Settings_Unblock" xml:space="preserve"><value>Freigeben</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Link_Tip" xml:space="preserve"><value>Geht es um Ihre Bank, eine Bezahlung oder ein Amt? Dann melden Sie sich nie über einen Link aus einer E-Mail an. Sicherer ist es, die bekannte Adresse selbst einzutippen oder Ihr gespeichertes Lesezeichen zu verwenden.</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Sprache / Language</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Herausgeber, Lizenz, Haftung</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Über dieses Programm</value></data>
+  <data name="About_Publisher" xml:space="preserve"><value>Herausgeber: MyArea.at</value></data>
+  <data name="About_Website" xml:space="preserve"><value>MyArea.at</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Quellcode</value></data>
+  <data name="About_Licenses" xml:space="preserve"><value>Lizenzen</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Ein einfaches E-Mail-Programm mit großer Schrift. Es ist kostenlos, der Quellcode ist offen (MIT-Lizenz).</value></data>
+  <data name="About_AiTitle" xml:space="preserve"><value>Mit KI erstellt</value></data>
+  <data name="About_Ai" xml:space="preserve"><value>Dieses Programm wurde mit künstlicher Intelligenz (Claude von Anthropic) erstellt. Es wurde getestet, kann aber Fehler enthalten.</value></data>
+  <data name="About_LiabilityTitle" xml:space="preserve"><value>Haftungsausschluss</value></data>
+  <data name="About_Liability" xml:space="preserve"><value>Das Programm wird kostenlos und ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung, zum Beispiel für verlorene E-Mails. Die Warnungen vor falschen Absendern helfen, erkennen aber nicht jeden Betrug. Bitte sichern Sie Ihre Daten regelmäßig.</value></data>
+  <data name="About_PrivacyTitle" xml:space="preserve"><value>Datenschutz</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Ihre E-Mails liegen auf diesem Computer und bei Ihrem E-Mail-Anbieter. Der Herausgeber bekommt keine Daten. Bei weniger bekannten Anbietern fragt das Programm beim Einrichten Mozilla nach den Servereinstellungen und nennt dabei nur den Teil Ihrer Adresse nach dem @.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Fehler melden</value></data>
+  <data name="Report_What" xml:space="preserve"><value>Was ist passiert?</value></data>
+  <data name="Report_Screenshot" xml:space="preserve"><value>Bildschirmfoto beilegen</value></data>
+  <data name="Report_ScreenshotWarning" xml:space="preserve"><value>Achtung: Das Bild wird öffentlich sichtbar. Prüfen Sie, ob private E-Mails oder Namen darauf zu sehen sind.</value></data>
+  <data name="Report_Details" xml:space="preserve"><value>Diese Angaben kommen dazu (Sie können sie ändern)</value></data>
+  <data name="Report_Hint" xml:space="preserve"><value>Im Browser öffnet sich GitHub mit Ihrer Meldung. Dort brauchen Sie ein kostenloses Konto. Klicken Sie zum Absenden auf „Create“. Die Meldung kann jeder lesen, schreiben Sie also keine Passwörter oder privaten Daten hinein.
+Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein.</value></data>
+  <data name="Report_Go" xml:space="preserve"><value>Weiter zu GitHub</value></data>
+  <data name="Report_NeedText" xml:space="preserve"><value>Bitte beschreiben Sie kurz, was passiert ist.</value></data>
+  <data name="Report_NoClipboard" xml:space="preserve"><value>Das Bildschirmfoto konnte nicht kopiert werden. Versuchen Sie es noch einmal oder lassen Sie es weg.</value></data>
+  <data name="Report_PasteHere" xml:space="preserve"><value>(Bildschirmfoto hier mit Strg+V einfügen und diese Zeile löschen)</value></data>
 </root>

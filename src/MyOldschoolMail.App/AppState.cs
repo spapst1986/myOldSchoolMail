@@ -86,6 +86,13 @@ public sealed class AppState
 
     public double Scale => TextSize switch { 1 => 1.15, 2 => 1.3, _ => 1 };
 
+    /// <summary>„de“ oder „en“; ohne eigene Wahl gilt die Sprache von Windows. Wirkt nach einem Neustart.</summary>
+    public string? Language
+    {
+        get => Store.GetSetting("language");
+        set => Store.SetSetting("language", value!);
+    }
+
     public bool CalendarEnabled
     {
         get => Store.GetSetting("calendar") == "1";
@@ -243,6 +250,7 @@ public sealed class AppState
             _microsoftLogins.Clear();
             Composer = new MailComposer(Store);
             BackupFolder = backupFolder;
+            Language = Texts.Language;
         }
         finally
         {

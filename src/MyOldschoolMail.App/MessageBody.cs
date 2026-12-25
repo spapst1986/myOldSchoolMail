@@ -227,7 +227,7 @@ public sealed partial class MessageBody : Grid
                  {
                      Texts.Get("From") + " " + message.From,
                      Texts.Get("To") + " " + message.To,
-                     message.Date.ToLocalTime().ToString("f", Texts.German),
+                     Texts.Date(message.Date.ToLocalTime(), "f"),
                  })
         {
             header.Inlines.Add(new LineBreak());

@@ -56,6 +56,6 @@ public static class Ui
     public static void Show(this UIElement e, bool visible) => e.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
     public static string Size(long bytes) => bytes >= 1024 * 1024
-        ? (bytes / 1024.0 / 1024).ToString("0.#", Texts.German) + " MB"
+        ? (bytes / 1024.0 / 1024).ToString("0.#", Texts.Culture) + " MB"
         : Math.Max(1, bytes / 1024) + " KB";
 }

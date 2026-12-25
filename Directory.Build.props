@@ -4,9 +4,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
+    <Company>MyArea.at</Company>
+    <Copyright>© 2026 MyArea.at, MIT-Lizenz</Copyright>
+    <Product>myOldschoolMail</Product>
     <NeutralLanguage>de</NeutralLanguage>
-    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 </Project>

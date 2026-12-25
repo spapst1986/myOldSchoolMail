@@ -21,6 +21,8 @@ public partial class AccountView : UserControl
         Intro.Show(existing == null);
         CancelButton.Show(!first);
         RestoreButton.Show(first);
+        // Ohne Konto fehlt die Navigation und damit dieser Punkt.
+        ReportButton.Show(first);
         if (existing != null)
         {
             NameBox.Text = existing.DisplayName;
@@ -128,6 +130,8 @@ public partial class AccountView : UserControl
     }
 
     private void OnCancel(object sender, RoutedEventArgs e) => _shell.ShowSettings();
+
+    private void OnReport(object sender, RoutedEventArgs e) => _shell.Report();
 
     private async void OnRestore(object sender, RoutedEventArgs e)
     {

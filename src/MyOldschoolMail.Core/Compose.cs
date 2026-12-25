@@ -53,7 +53,7 @@ public sealed class MailComposer(MailStore store)
             To = Format(to),
             Cc = Format(cc),
             Subject = Prefix("Re: ", ["re:", "aw:", "antw:"], m.Subject),
-            Body = "\n\n\n" + Texts.Get("QuoteHeader", info.Date.ToString("d. MMMM yyyy", Texts.German), info.Date.ToString("HH:mm", Texts.German),
+            Body = "\n\n\n" + Texts.Get("QuoteHeader", Texts.Date(info.Date, "d. MMMM yyyy"), Texts.Date(info.Date, "HH:mm"),
                 info.FromName == "" ? info.FromAddress : info.FromName) + "\n" + quote,
             InReplyTo = m.MessageId,
             References = [.. m.References, .. m.MessageId is { } id ? new[] { id } : []],
@@ -67,7 +67,7 @@ public sealed class MailComposer(MailStore store)
         {
             AccountId = info.AccountId,
             Subject = Prefix("Fwd: ", ["fwd:", "fw:", "wg:"], m.Subject),
-            Body = "\n\n\n" + Texts.Get("ForwardHeader", m.From.ToString(), info.Date.ToString("f", Texts.German), MessageText.OneLine(m.Subject), m.To.ToString())
+            Body = "\n\n\n" + Texts.Get("ForwardHeader", m.From.ToString(), Texts.Date(info.Date, "f"), MessageText.OneLine(m.Subject), m.To.ToString())
                 + "\n\n" + MessageText.PlainText(m),
             Attachments = [.. Read(m, includeInline: true)],
         };

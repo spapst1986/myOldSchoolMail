@@ -17,6 +17,16 @@
             </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="{l:T Settings_Language}" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <!-- Jede Sprache heißt in jeder Sprache gleich. -->
+                        <RadioButton x:Name="GermanBox" Content="Deutsch" Click="OnLanguage"/>
+                        <RadioButton x:Name="EnglishBox" Content="English" Click="OnLanguage"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="{l:T Settings_Accounts}" Style="{StaticResource H2}"/>
                     <ItemsControl x:Name="Accounts">
                         <ItemsControl.ItemTemplate>
@@ -70,7 +80,13 @@
                     </WrapPanel>
                 </StackPanel>
             </Border>
-            <TextBlock x:Name="VersionText" Style="{StaticResource Hint}" MaxWidth="900" HorizontalAlignment="Stretch"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T About_Title}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+                    <Button Content="{l:T Settings_About}" l:Ui.Icon="info" HorizontalAlignment="Left" Click="OnAbout"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

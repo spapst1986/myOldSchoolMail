@@ -3,7 +3,9 @@
 E-Mail-Programm für Windows, Zielgruppe ab 60. WPF, .NET 10. Zuerst lesen: [docs/architektur.md](docs/architektur.md).
 
 - **Einfach geht vor.** Neue Funktionen nur auf Wunsch. Keine Erinnerungen, keine Benachrichtigungen.
-- Texte für Benutzer: Deutsch, per „Sie“, ohne Fachwörter, in `Texte.resx`. Keine festen Texte im Code.
+- Texte für Benutzer ohne Fachwörter: Deutsch per „Sie“ in `Texte.resx`, Englisch in `Texte.en.resx`, immer beide. Keine festen Texte im Code.
+- Das Repo wird öffentlich: keine persönlichen Angaben, keine Zugangsdaten, auch nicht in Tests und Commits.
+- Neues NuGet-Paket: Lizenz prüfen und in `THIRD-PARTY-NOTICES.txt` ergänzen.
 - Schrift ab 16, normal 18 bis 20. Schaltflächen haben Symbol **und** Text und sind mindestens 40 hoch.
 - Symbole nur von Lucide, Farben nur aus `Theme.xaml` (übernommen aus MyMoney2).
 - Verbindungen nur verschlüsselt. Zertifikatsfehler werden nie übergangen, Passwörter nie protokolliert.

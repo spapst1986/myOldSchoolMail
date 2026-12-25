@@ -9,7 +9,7 @@ namespace MyOldschoolMail.App.Views;
 
 public sealed record EntryRow(CalendarEntry Entry)
 {
-    public string When => Entry.Time?.ToString("HH:mm", Texts.German) ?? Texts.Get("Calendar_AllDay");
+    public string When => Entry.Time?.ToString("HH:mm", Texts.Culture) ?? Texts.Get("Calendar_AllDay");
     public string Details => string.Join("\n", new[] { Entry.Place, Entry.Note }.Where(s => s != ""));
     public Visibility DetailsVisibility => Details == "" ? Visibility.Collapsed : Visibility.Visible;
 }
@@ -25,7 +25,8 @@ public partial class CalendarView : UserControl
     {
         _shell = shell;
         InitializeComponent();
-        foreach (var name in new[] { "Mo", "Di", "Mi", "Do", "Fr", "Sa", "So" })
+        var names = Texts.Culture.DateTimeFormat.AbbreviatedDayNames;
+        foreach (var name in names.Skip(1).Append(names[0]))
             WeekDays.Children.Add(new TextBlock { Text = name, FontSize = 18, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
         TimeBox.Items.Add(Texts.Get("Calendar_AllDay"));
         for (var t = 6 * 60; t < 24 * 60; t += 30)
@@ -39,13 +40,13 @@ public partial class CalendarView : UserControl
         var start = first.AddDays(-(((int)first.DayOfWeek + 6) % 7));
         var weeks = (first.AddMonths(1).DayNumber - start.DayNumber + 6) / 7;
         var entries = _shell.State.Store.GetEntries(start, start.AddDays(weeks * 7 - 1)).ToLookup(e => e.Day);
-        MonthText.Text = _day.ToString("MMMM yyyy", Texts.German);
+        MonthText.Text = Texts.Date(_day, "MMMM yyyy");
         Days.Rows = weeks;
         Days.Children.Clear();
         for (var i = 0; i < weeks * 7; i++)
             Days.Children.Add(DayButton(start.AddDays(i), [.. entries[start.AddDays(i)]]));
 
-        DayText.Text = _day.ToString("dddd, d. MMMM", Texts.German);
+        DayText.Text = Texts.Date(_day, "dddd, d. MMMM");
         Entries.ItemsSource = entries[_day].Select(e => new EntryRow(e)).ToList();
         NoEntries.Show(!entries[_day].Any());
         DayPanel.Show(true);
@@ -74,7 +75,7 @@ public partial class CalendarView : UserControl
             Background = (Brush)FindResource(day == _day ? "BlueTint" : "Surface"),
             BorderBrush = (Brush)FindResource(day == _day ? "Blue" : "Border"),
         };
-        AutomationProperties.SetName(button, string.Join(", ", entries.Select(e => e.Title).Prepend(day.ToString("d. MMMM", Texts.German))));
+        AutomationProperties.SetName(button, string.Join(", ", entries.Select(e => e.Title).Prepend(Texts.Date(day, "d. MMMM"))));
         button.Click += (_, _) => { _day = day; Refresh(); };
         return button;
 
@@ -99,8 +100,8 @@ public partial class CalendarView : UserControl
     {
         _editing = entry;
         TitleBox.Text = entry.Title;
-        DayBox.Text = entry.Day.ToString("dd.MM.yyyy", Texts.German);
-        TimeBox.Text = entry.Time?.ToString("HH:mm", Texts.German) ?? Texts.Get("Calendar_AllDay");
+        DayBox.Text = Texts.Date(entry.Day, "dd.MM.yyyy");
+        TimeBox.Text = entry.Time?.ToString("HH:mm", Texts.Culture) ?? Texts.Get("Calendar_AllDay");
         PlaceBox.Text = entry.Place;
         NoteBox.Text = entry.Note;
         DeleteButton.Show(entry.Id != 0);
@@ -118,7 +119,7 @@ public partial class CalendarView : UserControl
             Complain("Calendar_NeedTitle", TitleBox);
             return;
         }
-        if (!DateOnly.TryParseExact(DayBox.Text.Trim(), ["d.M.yyyy", "d.M.yy"], Texts.German, DateTimeStyles.None, out var day))
+        if (!DateOnly.TryParseExact(DayBox.Text.Trim(), ["d.M.yyyy", "d.M.yy", "d/M/yyyy", "d/M/yy"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
         {
             Complain("Calendar_BadDay", DayBox);
             return;

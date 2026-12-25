@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _noticeTimer = new() { Interval = TimeSpan.FromSeconds(12) };
     private Action? _noticeAction;
     private MailView? _mail;
+    private RadioButton? _nav;
 
     public AppState State { get; }
 
@@ -104,6 +105,7 @@ public partial class MainWindow : Window
         Navigation.Show(page is not ComposeView && State.Store.GetAccounts().Count > 0);
         foreach (var other in _folders.Keys.Concat([NavContacts, NavCalendar, NavSettings]))
             other.IsChecked = other == nav;
+        _nav = nav;
         Page.Content = page;
     }
 
@@ -140,6 +142,18 @@ public partial class MainWindow : Window
         else
             ShowSettings();
     }
+
+    private void OnReport(object sender, RoutedEventArgs e)
+    {
+        // Die Seite bleibt offen, damit das Bildschirmfoto den Fehler zeigt.
+        NavReport.IsChecked = false;
+        if (_nav != null)
+            _nav.IsChecked = true;
+        UpdateLayout();
+        Report();
+    }
+
+    public void Report() => new ReportWindow(this).ShowDialog();
 
     // ---- Hinweiszeile unten ----
 
