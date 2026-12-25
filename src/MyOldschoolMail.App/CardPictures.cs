@@ -7,18 +7,35 @@ using MyOldschoolMail.Core;
 namespace MyOldschoolMail.App;
 
 /// <summary>
-/// Eigene Kartenbilder des Benutzers. Sie liegen verkleinert in der Datenbank und sind damit auch in der Sicherung.
+/// Eigene Kartenbilder und Farbnamen des Benutzers. Sie liegen verkleinert in der Datenbank und sind damit auch in der Sicherung.
 /// Mitgeliefert wird keines davon.
 /// </summary>
 public static class CardPictures
 {
     /// <summary>Genug für die größte Karte bei größter Schrift und hoher Bildschirmauflösung.</summary>
     private const int Width = 360;
+    private const int SuitWidth = 160;
+
+    /// <summary>20 Karten, danach die vier Farbzeichen.</summary>
+    private const int Count = CardFileName.Suits + Cards.Suits;
     private static readonly Dictionary<(bool German, int Card), ImageSource> Pictures = [];
+
+    private static readonly Dictionary<(bool German, int Suit), string> Names = [];
+
+    private static string NameKey(bool german, int suit) => $"suitname-{(german ? "g" : "f")}{suit}";
+
+    /// <returns>Leer, wenn der übliche Name gilt.</returns>
+    public static string SuitName(bool german, int suit) => Names.GetValueOrDefault((german, suit), "");
+
+    public static void SetSuitName(MailStore store, bool german, int suit, string name)
+    {
+        Names[(german, suit)] = name.Trim();
+        store.SetSetting(NameKey(german, suit), name.Trim());
+    }
 
     private static string Key(bool german, int card) => $"cardpicture-{(german ? "g" : "f")}{card}";
 
-    private static IEnumerable<(bool German, int Card)> All => from german in new[] { true, false } from card in Enumerable.Range(0, 20) select (german, card);
+    private static IEnumerable<(bool German, int Card)> All => from german in new[] { true, false } from card in Enumerable.Range(0, Count) select (german, card);
 
     public static ImageSource? Get(bool german, int card) => Pictures.GetValueOrDefault((german, card));
 
@@ -27,6 +44,9 @@ public static class CardPictures
     public static void Load(MailStore store)
     {
         Pictures.Clear();
+        foreach (var german in new[] { true, false })
+            for (var suit = 0; suit < Cards.Suits; suit++)
+                Names[(german, suit)] = store.GetSetting(NameKey(german, suit)) ?? "";
         foreach (var (german, card) in All)
             if (store.GetSetting(Key(german, card)) is { Length: > 0 } data)
                 try
@@ -42,9 +62,11 @@ public static class CardPictures
     /// <exception cref="Exception">Siehe <see cref="IsBadPicture"/>.</exception>
     public static void Set(MailStore store, bool german, int card, string file)
     {
-        var small = Decode(File.ReadAllBytes(file), Width);
-        var encoder = new JpegBitmapEncoder { QualityLevel = 88 };
-        encoder.Frames.Add(BitmapFrame.Create(OnWhite(small)));
+        // Farbzeichen stehen auf verschiedenen Hintergründen und behalten deshalb durchsichtige Stellen.
+        var isSuit = card >= CardFileName.Suits;
+        var small = Decode(File.ReadAllBytes(file), isSuit ? SuitWidth : Width);
+        BitmapEncoder encoder = isSuit ? new PngBitmapEncoder() : new JpegBitmapEncoder { QualityLevel = 88 };
+        encoder.Frames.Add(BitmapFrame.Create(isSuit ? small : OnWhite(small)));
         using var data = new MemoryStream();
         encoder.Save(data);
         store.SetSetting(Key(german, card), Convert.ToBase64String(data.ToArray()));
@@ -53,7 +75,7 @@ public static class CardPictures
 
     public static void Clear(MailStore store, bool german)
     {
-        for (var card = 0; card < 20; card++)
+        for (var card = 0; card < Count; card++)
             if (Pictures.Remove((german, card)))
                 store.SetSetting(Key(german, card), "");
     }

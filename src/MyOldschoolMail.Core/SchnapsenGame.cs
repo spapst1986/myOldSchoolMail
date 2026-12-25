@@ -74,13 +74,16 @@ public sealed record SchnapsenOptions
     /// <summary>Den ersten Stich der Gegenseite darf man ansehen, die eigenen immer.</summary>
     public bool SeeFirstTrick { get; init; }
 
+    /// <summary>Eigene Namen der drei Mitspieler, leer = der übliche.</summary>
+    public string[] Names { get; init; } = ["", "", ""];
+
     public string Save() => JsonSerializer.Serialize(this);
 
     public static SchnapsenOptions Load(string? json)
     {
         try
         {
-            return string.IsNullOrEmpty(json) ? new() : JsonSerializer.Deserialize<SchnapsenOptions>(json) is { Rules.Players: >= 2 and <= 4 } o ? o : new();
+            return string.IsNullOrEmpty(json) ? new() : JsonSerializer.Deserialize<SchnapsenOptions>(json) is { Rules.Players: >= 2 and <= 4, Names: [not null, not null, not null] } o ? o : new();
         }
         catch (JsonException)
         {

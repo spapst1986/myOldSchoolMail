@@ -381,7 +381,7 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_Allowed" xml:space="preserve"><value>Welche Spielarten sind erlaubt?</value></data>
   <data name="Schnapsen_AllowedText" xml:space="preserve"><value>Was hier kein Häkchen hat, kann niemand ansagen, auch der Computer nicht. Gilt ab der nächsten Partie.</value></data>
   <data name="Schnapsen_RuleSchnapser" xml:space="preserve"><value>Schnapser</value></data>
-  <data name="Schnapsen_RuleSchnapserText" xml:space="preserve"><value>66 Augen mit den ersten drei Stichen, zu dritt mit vier. 6 Punkte.</value></data>
+  <data name="Schnapsen_RuleSchnapserText" xml:space="preserve"><value>66 Punkte mit den ersten drei Stichen, zu dritt mit vier. Zählt 6 Punkte für die Partie.</value></data>
   <data name="Schnapsen_RuleGang" xml:space="preserve"><value>Gang</value></data>
   <data name="Schnapsen_RuleGangText" xml:space="preserve"><value>Ohne Trumpf alle Stiche machen. 9 Punkte.</value></data>
   <data name="Schnapsen_RuleBauern" xml:space="preserve"><value>Bauernschnapser</value></data>
@@ -405,11 +405,13 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider zählt doppelt</value></data>
   <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Wer ohne einen einzigen Punkt verliert, bekommt zwei Bummerl.</value></data>
   <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>Kurz erklärt</value></data>
-  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer zuerst 66 Augen hat, gewinnt das Spiel und bekommt 1 bis 3 Punkte. Wer zuerst 7 Punkte hat, gewinnt die Partie, der andere bekommt ein Bummerl. König und {0} einer Farbe zählen beim Ausspielen 20 Augen, in Trumpf 40. Das sagt das Programm von selbst an. Als Merker liegt dafür in Ihren Stichen eine Karte offen.</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer in einem Spiel zuerst 66 Punkte hat, gewinnt es und bekommt 1 bis 3 Punkte für die Partie. Wer in der Partie zuerst 7 Punkte hat, gewinnt sie, der andere bekommt ein Bummerl. König und {0} einer Farbe zählen beim Ausspielen 20 Punkte, in Trumpf 40. Das sagt das Programm von selbst an. Als Merker liegt dafür in Ihren Stichen eine Karte offen.</value></data>
   <data name="Schnapsen_Help3" xml:space="preserve"><value>Wer die höchste Ansage macht, spielt allein gegen die beiden anderen und darf zwei Karten tauschen. Gewonnen hat, wer zuerst 24 Punkte erreicht. Wer dann am wenigsten hat, bekommt ein Bummerl.</value></data>
   <data name="Schnapsen_Help4" xml:space="preserve"><value>Sie spielen mit dem Partner gegenüber gegen die beiden anderen. Links vom Geber wird nach drei Karten der Trumpf bestimmt. Dann kann jeder ein höheres Spiel ansagen. Gewonnen hat, wer zuerst 24 Punkte erreicht.</value></data>
-  <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): mit den ersten drei Stichen, zu dritt vier, 66 Augen. Gang (9): alle Stiche ohne Trumpf. Bauernschnapser (12): alle Stiche mit Trumpf. Kontraschnapser (12) und Kontrabauernschnapser (24) sagen die Gegner des Trumpfansagers an. Diese Stiche muss der Ansager selbst machen.</value></data>
+  <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): mit den ersten drei Stichen, zu dritt vier, 66 Punkte. Gang (9): alle Stiche ohne Trumpf. Bauernschnapser (12): alle Stiche mit Trumpf. Kontraschnapser (12) und Kontrabauernschnapser (24) sagen die Gegner des Trumpfansagers an. Diese Stiche muss der Ansager selbst machen.</value></data>
   <data name="Schnapsen_Replace" xml:space="preserve"><value>Bei „Neue Partie“ wird die angefangene Partie verworfen.</value></data>
+  <data name="Schnapsen_Names" xml:space="preserve"><value>Wie heißen die Mitspieler?</value></data>
+  <data name="Schnapsen_NamesText" xml:space="preserve"><value>Zu viert ist der zweite Ihr Partner. Ein leeres Feld bekommt wieder den üblichen Namen.</value></data>
   <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
   <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
   <data name="Schnapsen_Name3" xml:space="preserve"><value>Hilde</value></data>
@@ -447,11 +449,11 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_Of" xml:space="preserve"><value>{0}, angesagt von: {1}</value></data>
   <data name="Schnapsen_Trump" xml:space="preserve"><value>Trumpf:</value></data>
   <data name="Schnapsen_NoTrump" xml:space="preserve"><value>ohne Trumpf</value></data>
-  <data name="Schnapsen_Eyes" xml:space="preserve"><value>Ihre Augen: {0}</value></data>
+  <data name="Schnapsen_Eyes" xml:space="preserve"><value>Ihre Punkte: {0}</value></data>
   <data name="Schnapsen_Score" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Schnapsen_ScoreYou" xml:space="preserve"><value>Sie</value></data>
-  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>Sie und Franz</value></data>
-  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>Rosi und Hilde</value></data>
+  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>Sie und {0}</value></data>
+  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>{0} und {1}</value></data>
   <data name="Schnapsen_YourTurn" xml:space="preserve"><value>Sie sind an der Reihe.</value></data>
   <data name="Schnapsen_YourLead" xml:space="preserve"><value>Sie spielen aus.</value></data>
   <data name="Schnapsen_Thinking" xml:space="preserve"><value>{0} überlegt …</value></data>
@@ -475,8 +477,8 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_Continue" xml:space="preserve"><value>Weiter</value></data>
   <data name="Schnapsen_HandWon" xml:space="preserve"><value>Gewonnen!</value></data>
   <data name="Schnapsen_HandLost" xml:space="preserve"><value>Verloren</value></data>
-  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} Punkte für {1}.</value></data>
-  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 Punkt für {0}.</value></data>
+  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} Punkte in der Partie für {1}.</value></data>
+  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 Punkt in der Partie für {0}.</value></data>
   <data name="Schnapsen_NextHand" xml:space="preserve"><value>Nächstes Spiel</value></data>
   <data name="Schnapsen_GameWon" xml:space="preserve"><value>Bravo, Partie gewonnen!</value></data>
   <data name="Schnapsen_GameLost" xml:space="preserve"><value>Partie verloren</value></data>
@@ -487,7 +489,7 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_ColBummerl" xml:space="preserve"><value>Bummerl</value></data>
   <data name="Schnapsen_StatisticsText" xml:space="preserve"><value>Gezählt werden fertige Partien. Bummerl sind die, die Sie selbst bekommen haben.</value></data>
   <data name="Schnapsen_SitsOut" xml:space="preserve"><value>setzt aus</value></data>
-  <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Augen: {0} zu {1}</value></data>
+  <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Punkte in diesem Spiel: {0} zu {1}</value></data>
   <data name="Nav_Folders" xml:space="preserve"><value>Ordner</value></data>
   <data name="Folders_Title" xml:space="preserve"><value>Eigene Ordner</value></data>
   <data name="Folders_Text" xml:space="preserve"><value>Diese Ordner liegen bei Ihrem E-Mail-Anbieter und sind auf allen Ihren Geräten gleich.</value></data>
@@ -542,9 +544,18 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Card_schellen_0" xml:space="preserve"><value>Itel Reding</value></data>
   <data name="Card_schellen_1" xml:space="preserve"><value>W. Stauffacher</value></data>
   <data name="Card_schellen_4" xml:space="preserve"><value>Sommer</value></data>
-  <data name="CardPictures_Open" xml:space="preserve"><value>Eigene Kartenbilder …</value></data>
-  <data name="CardPictures_Title" xml:space="preserve"><value>Eigene Kartenbilder</value></data>
-  <data name="CardPictures_Text" xml:space="preserve"><value>Klicken Sie auf eine Karte und wählen Sie ein Bild dafür aus. Bei einem ganzen Ordner erkennt das Programm die Karten am Dateinamen, zum Beispiel „Herz König.jpg“. Die Bilder bleiben auf diesem Computer.</value></data>
+  <data name="Schnapsen_Match" xml:space="preserve"><value>Partie:</value></data>
+  <data name="CardPictures_Suits" xml:space="preserve"><value>Farbzeichen</value></data>
+  <data name="CardPictures_Cards" xml:space="preserve"><value>Karten</value></data>
+  <data name="CardPictures_FoundSuits" xml:space="preserve"><value>{0} von 4 Farbzeichen haben ein Bild bekommen.</value></data>
+  <data name="Schnapsen_SuitC0" xml:space="preserve"><value>Kreuz</value></data>
+  <data name="CardPictures_SuitsText" xml:space="preserve"><value>Klicken Sie auf ein Zeichen, um ein eigenes Bild zu wählen. Daneben können Sie eintragen, wie Sie die Farbe nennen.</value></data>
+  <data name="CardPictures_SuitPicture" xml:space="preserve"><value>Bild für {0}</value></data>
+  <data name="CardPictures_SuitName" xml:space="preserve"><value>Name für {0}</value></data>
+  <data name="CardPictures_UsualNames" xml:space="preserve"><value>Übliche Namen</value></data>
+  <data name="CardPictures_Open" xml:space="preserve"><value>Eigene Bilder und Namen …</value></data>
+  <data name="CardPictures_Title" xml:space="preserve"><value>Eigene Bilder und Namen</value></data>
+  <data name="CardPictures_Text" xml:space="preserve"><value>Klicken Sie auf eine Karte und wählen Sie ein Bild dafür aus. Bei einem ganzen Ordner erkennt das Programm die Karten am Dateinamen, zum Beispiel „Herz König.jpg“, und die Farbzeichen an Namen wie „Herz.png“. Die Bilder bleiben auf diesem Computer.</value></data>
   <data name="CardPictures_Folder" xml:space="preserve"><value>Bilder aus einem Ordner</value></data>
   <data name="CardPictures_Clear" xml:space="preserve"><value>Eigene Bilder entfernen</value></data>
   <data name="CardPictures_ClearText" xml:space="preserve"><value>Danach sehen Sie wieder die mitgelieferten Karten. Ihre Bilddateien auf dem Computer bleiben erhalten.</value></data>

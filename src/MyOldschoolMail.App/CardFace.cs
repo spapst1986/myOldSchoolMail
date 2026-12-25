@@ -21,9 +21,13 @@ public sealed class CardFace : FrameworkElement
 
     public CardFace(double width) => (Width, Height) = (width, width * 1.56);
 
-    public static string SuitKey(int suit, bool german) => "card-suit-" + (german ? GermanSuits : FrenchSuits)[suit];
+    /// <summary>Das Farbzeichen, wenn vorhanden das eigene Bild des Benutzers.</summary>
+    public static ImageSource SuitImage(int suit, bool german) => CardPictures.Get(german, CardFileName.Suits + suit)
+        ?? new DrawingImage((Drawing)Application.Current.FindResource("card-suit-" + (german ? GermanSuits : FrenchSuits)[suit]));
 
-    public static string SuitName(int suit, bool german) => (suit, german) switch
+    public static string SuitName(int suit, bool german) => CardPictures.SuitName(german, suit) is { Length: > 0 } own ? own : UsualSuitName(suit, german);
+
+    public static string UsualSuitName(int suit, bool german) => (suit, german) switch
     {
         (0, true) => Texts.Get("Schnapsen_Suit0"),
         (1, true) => Texts.Get("Schnapsen_Suit1"),
