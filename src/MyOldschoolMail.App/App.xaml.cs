@@ -20,7 +20,11 @@ public partial class App : Application
     private static void Main()
     {
         // Muss vor allem anderen stehen: Beim Installieren und Aktualisieren ruft Velopack das Programm kurz ohne Fenster auf.
-        VelopackApp.Build().SetAutoApplyOnStartup(false).Run();
+        VelopackApp.Build().SetAutoApplyOnStartup(false)
+            .OnAfterInstallFastCallback(_ => DefaultMailApp.OnInstalled())
+            .OnAfterUpdateFastCallback(_ => DefaultMailApp.OnInstalled())
+            .OnBeforeUninstallFastCallback(_ => DefaultMailApp.OnUninstall())
+            .Run();
         var app = new App();
         app.InitializeComponent();
         app.Run();
@@ -29,11 +33,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        _args = e.Args;
         Texts.SetLanguage(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 
-        // --daten <Ordner>: andere Daten verwenden, z. B. zum Ausprobieren.
-        var folder = e.Args is ["--daten", var custom, ..]
+        // --daten <Ordner>: andere Daten verwenden, z. B. zum Ausprobieren. Nur das gilt auch nach einem Neustart.
+        _args = e.Args is ["--daten", _, ..] ? e.Args[..2] : [];
+        var link = e.Args.Skip(_args.Length).FirstOrDefault(a => MailtoLink.Parse(a) != null);
+        var folder = _args is [_, var custom]
             ? Path.GetFullPath(custom)
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "myOldschoolMail");
 
@@ -44,6 +49,9 @@ public partial class App : Application
         _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, name + "-zeigen");
         if (!first)
         {
+            if (link != null)
+                HandOver(folder, link);
+            DefaultMailApp.LetOthersComeToFront();
             _showSignal.Set();
             Shutdown();
             return;
@@ -83,12 +91,54 @@ public partial class App : Application
         var window = new MainWindow(state);
         MainWindow = window;
         window.Show();
+        // Reste eines Klicks, der das Programm gerade beim Schließen erwischt hat.
+        TakeLinks(folder);
+        if (MailtoLink.Parse(link) is { } clicked)
+            window.Compose(clicked);
         ThreadPool.RegisterWaitForSingleObject(_showSignal, (_, _) => Dispatcher.BeginInvoke(() =>
         {
             if (window.WindowState == WindowState.Minimized)
                 window.WindowState = WindowState.Maximized;
             window.Activate();
+            if (TakeLinks(folder) is [.., var last])
+                window.Compose(last);
         }), null, -1, false);
+    }
+
+    // ---- Links aus anderen Programmen ----
+
+    private const string LinkExtension = ".mailto";
+
+    /// <summary>Legt den angeklickten Link für das schon offene Programm ab.</summary>
+    private static void HandOver(string folder, string link)
+    {
+        try
+        {
+            var path = Path.Combine(folder, Guid.NewGuid().ToString("N"));
+            File.WriteAllText(path, link);
+            File.Move(path, path + LinkExtension);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log(folder, ex);
+        }
+    }
+
+    private static List<MailtoLink> TakeLinks(string folder)
+    {
+        var links = new List<MailtoLink>();
+        foreach (var file in new DirectoryInfo(folder).GetFiles("*" + LinkExtension).OrderBy(f => f.LastWriteTimeUtc))
+            try
+            {
+                if (MailtoLink.Parse(File.ReadAllText(file.FullName)) is { } link)
+                    links.Add(link);
+                file.Delete();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Log(folder, ex);
+            }
+        return links;
     }
 
     /// <summary>Beendet das Programm, tauscht es aus und startet die neue Version.</summary>

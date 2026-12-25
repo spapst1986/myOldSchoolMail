@@ -13,14 +13,16 @@ public partial class CardPicturesWindow : Window
 {
     private static readonly string[] Extensions = [".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".webp"];
     private readonly MailStore _store;
-    private readonly CardDeck _deck;
 
-    private bool German => _deck != CardDeck.French;
+    /// <summary>Wechselt, wenn die Bilder aus einem Ordner zum anderen Blatt gehören.</summary>
+    public CardDeck Deck { get; private set; }
+
+    private bool German => Deck != CardDeck.French;
 
     public CardPicturesWindow(MainWindow owner, CardDeck deck)
     {
         _store = owner.State.Store;
-        _deck = deck;
+        Deck = deck;
         InitializeComponent();
         Owner = owner;
         Height = Math.Min(760, SystemParameters.WorkArea.Height * 0.94);
@@ -35,8 +37,8 @@ public partial class CardPicturesWindow : Window
             for (var rank = Cards.Ace; rank >= Cards.Unter; rank--)
             {
                 var card = Cards.Of(suit, rank);
-                var name = CardFace.CardName(card, _deck);
-                var button = new Button { Content = new CardFace(104) { Card = card, Deck = _deck }, Padding = new(6), Margin = new(0, 0, 10, 10), ToolTip = name };
+                var name = CardFace.CardName(card, Deck);
+                var button = new Button { Content = new CardFace(104) { Card = card, Deck = Deck }, Padding = new(6), Margin = new(0, 0, 10, 10), ToolTip = name };
                 AutomationProperties.SetName(button, name);
                 button.Click += (_, _) => Pick(card);
                 List.Children.Add(button);
@@ -48,7 +50,7 @@ public partial class CardPicturesWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = CardFace.CardName(card, _deck),
+            Title = CardFace.CardName(card, Deck),
             Filter = Texts.Get("CardPictures_Filter") + "|" + string.Join(';', Extensions.Select(e => "*" + e)),
         };
         if (dialog.ShowDialog(this) != true)
@@ -72,7 +74,10 @@ public partial class CardPicturesWindow : Window
         var found = new HashSet<int>();
         try
         {
-            foreach (var file in Directory.GetFiles(dialog.FolderName).Where(f => Extensions.Contains(Path.GetExtension(f).ToLowerInvariant())).Order())
+            var files = Directory.GetFiles(dialog.FolderName).Where(f => Extensions.Contains(Path.GetExtension(f).ToLowerInvariant())).Order().ToList();
+            if (CardFileName.IsGerman(files, German) is var german && german != German)
+                Deck = german ? CardDeck.German : CardDeck.French;
+            foreach (var file in files)
                 if (CardFileName.Parse(file, German) is { } card && !found.Contains(card))
                     try
                     {

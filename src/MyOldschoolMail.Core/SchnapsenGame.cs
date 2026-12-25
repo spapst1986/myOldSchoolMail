@@ -16,11 +16,20 @@ public sealed record SchnapsenRules
 
     /// <summary>Zu dritt darf man die zwei Karten auch beim Bettler tauschen.</summary>
     public bool BettlerWithTalon { get; init; }
+    public bool Schnapser { get; init; } = true;
+    public bool Gang { get; init; } = true;
     public bool Zehnergang { get; init; } = true;
+    public bool Bauernschnapser { get; init; } = true;
+
+    /// <summary>Kontraschnapser und Kontrabauernschnapser der Gegner.</summary>
+    public bool Against { get; init; } = true;
 
     /// <summary>Farbenring und Herrenschnapser: fünf Karten einer Farbe gewinnen ohne Spiel.</summary>
     public bool Rings { get; init; } = true;
     public bool Kontra { get; init; } = true;
+
+    /// <summary>Zu zweit darf man auch noch zudrehen, wenn nur eine verdeckte Karte und der Trumpf da sind.</summary>
+    public bool CloseLate { get; init; }
 
     /// <summary>Wer ohne Punkt verliert, bekommt zwei Bummerl.</summary>
     public bool Schneider { get; init; } = true;
@@ -219,9 +228,10 @@ public sealed class SchnapsenGame
         {
             Contract.Normal => false,
             Contract.Bettler => Rules.Bettler,
-            Contract.Schnapser or Contract.Bauernschnapser => withForehand,
-            Contract.Kontraschnapser or Contract.Kontrabauernschnapser => !withForehand,
-            Contract.Gang => true,
+            Contract.Schnapser => Rules.Schnapser && withForehand,
+            Contract.Bauernschnapser => Rules.Bauernschnapser && withForehand,
+            Contract.Kontraschnapser or Contract.Kontrabauernschnapser => Rules.Against && !withForehand,
+            Contract.Gang => Rules.Gang,
             Contract.Zehnergang => Rules.Zehnergang,
             Contract.Farbenring => Rules.Rings && Players == 4 && Enumerable.Range(0, 4).Any(s => s != Trump && _hands[player] == Cards.SuitMask(s)),
             Contract.Herrenschnapser => Rules.Rings && Players == 4 && player == Forehand && _hands[player] == Cards.SuitMask(Trump),
@@ -366,7 +376,7 @@ public sealed class SchnapsenGame
     private bool Friends(int a, int b) => a == b || Players == 4 && Party(a) == Party(b);
 
     private SchnapsenHand NewHand(Contract c, int declarer, int[] hands, int[]? talon = null, int discarded = 0) => new(Players, c, declarer,
-        HasTrump(c) ? Trump : -1, HasTrump(c) ? Forehand : declarer, hands, talon, discarded, SitsOut(c, declarer), Rules.Points(c));
+        HasTrump(c) ? Trump : -1, HasTrump(c) ? Forehand : declarer, hands, talon, discarded, SitsOut(c, declarer), Rules.Points(c), Rules.CloseLate);
 
     private void StartPlay()
     {

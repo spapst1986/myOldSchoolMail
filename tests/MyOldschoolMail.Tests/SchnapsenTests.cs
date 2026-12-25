@@ -83,23 +83,46 @@ public sealed class SchnapsenTests : IDisposable
     [InlineData("Urlaub 2020.jpg")]
     public void Other_files_are_no_cards(string file) => Assert.Null(CardFileName.Parse(file, true));
 
+    [Theory]
+    [InlineData(true, "Herz König.jpg", "Laub Dame.jpg")]
+    [InlineData(false, "Herz König.jpg", "Pik Dame.jpg")]
+    public void The_deck_is_recognised_by_file_names(bool german, params string[] files) =>
+        Assert.Equal(german, CardFileName.IsGerman(files, !german));
+
     [Fact]
-    public void The_second_card_of_a_meld_stays_open_until_it_is_played()
+    public void Hearts_alone_leave_the_chosen_deck() => Assert.False(CardFileName.IsGerman(["Herz König.jpg"], false));
+
+    [Fact]
+    public void A_meld_opens_one_card_in_the_tricks_of_the_side_that_made_it()
     {
         var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0,
-            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Eichel, Cards.Unter)), Hand(C(Laub, Cards.Unter), C(Schellen, Cards.Ober), C(Eichel, Cards.Ober))]);
+            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Schellen, Cards.King), C(Schellen, Cards.Ober)),
+             Hand(C(Laub, Cards.Unter), C(Eichel, Cards.Unter), C(Schellen, Cards.Unter), C(Eichel, Cards.Ober))]);
+        // Noch kein Stich: erst wenn die angesagte Karte sticht, wird sie im Stapel aufgedeckt.
         Play(h, C(Laub, Cards.King));
-        Assert.Equal((20, Hand(C(Laub, Cards.Ober)), 0), (h.LastMeld, h.Shown[0], h.Shown[1]));
+        Assert.Equal((20, 0), (h.LastMeld, h.Open[0].Count));
         // Vorausdenken ändert am Tisch nichts.
-        var ahead = h.Imagine();
-        Play(ahead, C(Laub, Cards.Unter), C(Laub, Cards.Ober));
-        Assert.Equal((Hand(C(Laub, Cards.Ober)), 0), (h.Shown[0], h.Won.Count));
+        Play(h.Imagine(), C(Laub, Cards.Unter));
+        Assert.Equal((0, 0), (h.Open[0].Count, h.Won.Count));
         Play(h, C(Laub, Cards.Unter));
-        Assert.Equal(Hand(C(Laub, Cards.Ober)), h.Shown[0]);
-        Play(h, C(Laub, Cards.Ober));
-        Assert.Equal(0, h.Shown[0]);
+        Assert.Equal([C(Laub, Cards.King)], h.Open[0]);
         Assert.Equal([C(Laub, Cards.King), C(Laub, Cards.Unter)], Assert.Single(h.Won).Cards);
-        Assert.Equal(0, h.Won[0].Winner);
+        // Mit Stich: sofort, und jede Ansage bekommt ihre eigene Karte.
+        Play(h, C(Schellen, Cards.King));
+        Assert.Equal([C(Laub, Cards.King), C(Laub, Cards.Unter)], h.Open[0]);
+        Assert.Empty(h.Open[1]);
+    }
+
+    [Fact]
+    public void A_meld_that_loses_its_trick_opens_a_card_of_the_next_one_won()
+    {
+        var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0,
+            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Eichel, Cards.Ace)), Hand(C(Laub, Cards.Ace), C(Eichel, Cards.Unter), C(Schellen, Cards.Unter))]);
+        Play(h, C(Laub, Cards.King), C(Laub, Cards.Ace));
+        Assert.Equal((0, 0), (h.Open[0].Count, h.Open[1].Count));
+        Play(h, C(Eichel, Cards.Unter), C(Eichel, Cards.Ace));
+        Assert.Equal([C(Eichel, Cards.Ace)], h.Open[0]);
+        Assert.Empty(h.Open[1]);
     }
 
     [Fact]
@@ -129,6 +152,27 @@ public sealed class SchnapsenTests : IDisposable
         Assert.Equal(Hand(C(Laub, Cards.Ace), C(Laub, Cards.Unter)), h.Hands[1]);
         Assert.Equal(Hand(C(Eichel, Cards.King), C(Herz, Cards.King)), h.Hands[0]);
         Assert.True(h.Strict);
+    }
+
+    [Fact]
+    public void As_a_house_rule_the_stock_can_be_closed_down_to_the_last_card()
+    {
+        int[] talon = [C(Laub, Cards.Unter), C(Herz, Cards.King)];
+        var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0, [Hand(C(Eichel, Cards.Unter), C(Herz, Cards.Unter)), Hand(C(Eichel, Cards.Ace), C(Laub, Cards.Ace))], talon, closeLate: true);
+        Assert.True(h.CanClose);
+        Assert.False(h.CanExchange); // Tauschen geht weiterhin nur bis drei Karten.
+        Assert.True(h.Imagine().CanClose);
+        h.Close();
+        Play(h, C(Eichel, Cards.Unter), C(Eichel, Cards.Ace));
+        Assert.Equal((Hand(C(Laub, Cards.Ace)), 2), (h.Hands[1], h.TalonLeft));
+    }
+
+    [Fact]
+    public void Closing_late_survives_saving()
+    {
+        var rules = new SchnapsenRules { Players = 2, CloseLate = true };
+        Assert.True(SchnapsenGame.Load(new SchnapsenGame(rules, 1).Save())!.Rules.CloseLate);
+        Assert.True(SchnapsenOptions.Load(new SchnapsenOptions { Rules = rules }.Save()).Rules.CloseLate);
     }
 
     [Fact]
@@ -275,7 +319,24 @@ public sealed class SchnapsenTests : IDisposable
         }
         Assert.Equal([Contract.Bettler, Contract.Schnapser, Contract.Gang, Contract.Zehnergang, Contract.Bauernschnapser], Bids(new() { Rings = false }));
         Assert.Equal([Contract.Schnapser, Contract.Gang, Contract.Bauernschnapser], Bids(new() { Bettler = false, Zehnergang = false, Rings = false }));
+        SchnapsenRules none = new() { Bettler = false, Schnapser = false, Gang = false, Zehnergang = false, Bauernschnapser = false, Against = false, Rings = false };
+        Assert.Empty(Bids(none));
+        Assert.Equal([Contract.Gang], Bids(none with { Gang = true }));
         Assert.Equal(5, new SchnapsenRules { BettlerPoints = 5 }.Points(Contract.Bettler));
+    }
+
+    [Fact]
+    public void Opponents_announce_their_own_games_only_if_allowed()
+    {
+        IReadOnlyList<Contract> Bids(bool against)
+        {
+            var game = new SchnapsenGame(new() { Bettler = false, Gang = false, Zehnergang = false, Rings = false, Against = against }, 7);
+            game.Apply(new(SchnapsenMove.Trump, Herz));
+            game.Apply(new(SchnapsenMove.Bid));
+            return game.Bids();
+        }
+        Assert.Equal([Contract.Kontraschnapser, Contract.Kontrabauernschnapser], Bids(true));
+        Assert.Empty(Bids(false));
     }
 
     [Fact]

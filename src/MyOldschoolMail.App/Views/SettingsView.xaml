@@ -45,6 +45,13 @@
             </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="{l:T Settings_Default}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="DefaultText" Style="{StaticResource Hint}"/>
+                    <Button x:Name="DefaultButton" Content="{l:T Settings_DefaultSet}" l:Ui.Icon="mail" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnDefault"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="{l:T Settings_Signature}" Style="{StaticResource H2}"/>
                     <TextBlock Text="{l:T Settings_SignatureText}" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
                     <TextBox x:Name="SignatureBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="120" MaxHeight="260"

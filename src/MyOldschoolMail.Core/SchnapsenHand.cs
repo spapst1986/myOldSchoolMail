@@ -90,18 +90,21 @@ public sealed class SchnapsenHand
     public int[] Known { get; private init; }
     public int[] Excluded { get; private init; }
 
-    /// <summary>Je Spieler die zweite Karte einer Ansage. Sie bleibt offen liegen, bis sie gespielt wird.</summary>
-    public int[] Shown { get; }
+    /// <summary>Je Seite die offenen Karten im Stichstapel: eine für jede Ansage, als Merker.</summary>
+    public List<int>[] Open { get; } = [[], []];
+    /// <summary>Je Seite die angesagten Karten, für die noch ein Stich fehlt.</summary>
+    private readonly List<int>[] _toOpen = [[], []];
     private bool _searching;
+    private readonly bool _closeLate;
 
     public SchnapsenHand(int players, Contract contract, int declarer, int trump, int leader, int[] hands, int[]? talon = null,
-        int discarded = 0, int sitsOut = -1, int stake = 0)
+        int discarded = 0, int sitsOut = -1, int stake = 0, bool closeLate = false)
     {
+        _closeLate = closeLate;
         (Players, Contract, Declarer, Trump, Stake, SitsOut, Discarded) = (players, contract, declarer, trump, stake, sitsOut, discarded);
         (Hands, Talon) = ((int[])hands.Clone(), talon == null ? [] : (int[])talon.Clone());
         Trick = [.. Enumerable.Repeat(-1, players)];
         (Known, Excluded) = (new int[players], new int[players]);
-        Shown = new int[players];
         Leader = ToMove = leader == sitsOut ? Next(leader) : leader;
     }
 
@@ -109,11 +112,11 @@ public sealed class SchnapsenHand
     {
         (Players, Contract, Declarer, Trump, Stake, SitsOut, Discarded) = (h.Players, h.Contract, h.Declarer, h.Trump, h.Stake, h.SitsOut, h.Discarded);
         (Hands, Talon, Drawn) = (hands ?? (int[])h.Hands.Clone(), talon ?? h.Talon, h.Drawn);
+        _closeLate = h._closeLate;
         (ToMove, Leader, Trick, TricksDone) = (h.ToMove, h.Leader, (int[])h.Trick.Clone(), h.TricksDone);
         (Points, Tricks, Played) = ([h.Points[0], h.Points[1]], [h.Tricks[0], h.Tricks[1]], h.Played);
         (ClosedBy, _closedOpponentPoints, _closedOpponentTricks) = (h.ClosedBy, h._closedOpponentPoints, h._closedOpponentTricks);
         (Over, Value, Known, Excluded, _searching) = (h.Over, h.Value, h.Known, h.Excluded, true);
-        Shown = h.Shown;
     }
 
     /// <summary>Eine Kopie zum Vorausdenken, auf Wunsch mit anders verteilten Karten.</summary>
@@ -193,10 +196,7 @@ public sealed class SchnapsenHand
     {
         var (player, side) = (ToMove, Side(ToMove));
         if (!_searching)
-        {
             Learn(player, card);
-            Shown[player] &= ~(1 << card);
-        }
         LastMeld = Meld(card);
         Hands[player] &= ~(1 << card);
         Trick[player] = card;
@@ -206,9 +206,11 @@ public sealed class SchnapsenHand
             Points[side] += LastMeld;
             if (!_searching)
             {
-                var other = 1 << (Cards.Suit(card) * 5 + Cards.King + Cards.Ober - Cards.Rank(card));
-                Known[player] |= other;
-                Shown[player] |= other;
+                Known[player] |= 1 << (Cards.Suit(card) * 5 + Cards.King + Cards.Ober - Cards.Rank(card));
+                if (Won.Any(t => Side(t.Winner) == side))
+                    OpenCard(side, card);
+                else
+                    _toOpen[side].Add(card);
             }
             // Beim Schnapser zählt nur, was der Ansager selbst ansagt.
             if (Points[side] >= 66 && Tricks[side] > 0 && (!IsSchnapser || player == Declarer))
@@ -240,6 +242,13 @@ public sealed class SchnapsenHand
             Excluded[player] |= Higher(Cards.SuitMask(Cards.Suit(card)), best);
     }
 
+    /// <summary>Dreht im Stichstapel eine Karte auf: die angesagte, wenn sie im letzten Stich liegt, sonst eine andere daraus.</summary>
+    private void OpenCard(int side, int melded)
+    {
+        var cards = Won.Where(t => Side(t.Winner) == side).Reverse().SelectMany(t => t.Cards.Prepend(t.Cards[t.Winner]));
+        Open[side].Add(LastTrick.Contains(melded) ? melded : cards.First(c => c >= 0 && !Open[side].Contains(c)));
+    }
+
     private void EndTrick()
     {
         var winner = Winning();
@@ -251,6 +260,9 @@ public sealed class SchnapsenHand
         {
             LastTrick = (int[])Trick.Clone();
             Won.Add(new(winner, LastTrick));
+            foreach (var melded in _toOpen[side])
+                OpenCard(side, melded);
+            _toOpen[side].Clear();
         }
         Array.Fill(Trick, -1);
         Tricks[side]++;
@@ -333,12 +345,13 @@ public sealed class SchnapsenHand
 
     // ---- Nur zu zweit ----
 
-    private bool OnLead => Players == 2 && !Over && Trick[Leader] < 0 && ClosedBy < 0 && TalonLeft > 2;
+    private bool OnLead => Players == 2 && !Over && Trick[Leader] < 0 && ClosedBy < 0;
 
     /// <summary>Zudrehen: Es wird nicht mehr nachgezogen.</summary>
-    public bool CanClose => OnLead;
+    /// <summary>Üblich sind mindestens drei Karten im Talon, als Hausregel geht es bis zur letzten verdeckten.</summary>
+    public bool CanClose => OnLead && TalonLeft >= (_closeLate ? 2 : 3);
 
-    public bool CanExchange => OnLead && (Hands[ToMove] & (1 << Cards.Of(Trump, Cards.Unter))) != 0;
+    public bool CanExchange => OnLead && TalonLeft > 2 && (Hands[ToMove] & (1 << Cards.Of(Trump, Cards.Unter))) != 0;
 
     public void Close()
     {

@@ -42,6 +42,8 @@ public sealed class MailComposer(MailStore store)
 
     public Draft New(long accountId, string to = "") => new() { AccountId = accountId, To = to, Body = Start };
 
+    public Draft New(long accountId, MailtoLink link) => New(accountId, link.To) with { Cc = link.Cc, Subject = link.Subject, Body = link.Body + Start };
+
     public Draft Reply(long rowId, bool toAll)
     {
         var (info, m) = Load(rowId);

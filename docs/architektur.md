@@ -35,6 +35,10 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - Drucken geht über das eigene `PrintWindow` mit Seitenansicht und Druckerwahl, denn das Druckfenster von Windows 11 zeigt für
   Win32-Programme keine Vorschau. Text und Sudoku (`DocumentPrintJob`) erscheinen als Bilder, HTML-E-Mails (`WebPrintJob`) als
   PDF-Datei in einem zweiten WebView2. Gedruckt wird immer das Original. Unter Wine geht das Drucken selbst nicht.
+- Als E-Mail-Programm meldet sich `DefaultMailApp` nur für den angemeldeten Benutzer an (beim Installieren, Aktualisieren und über
+  den Knopf in den Einstellungen); beim Entfernen verschwindet der Eintrag. Zum Standard machen kann es nur der Benutzer selbst in den
+  Windows-Einstellungen. Einen angeklickten Link liest `MailtoLink`. Läuft das Programm schon, legt der zweite Start ihn als Datei
+  `*.mailto` in den Datenordner und weckt das offene Fenster. Anhänge und Blindkopien aus Links werden nie übernommen.
 - Die Unterschrift (Einstellung `signature`) setzt `MailComposer` beim Anlegen ein. Ein geöffneter Entwurf bekommt sie nicht noch einmal.
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
@@ -93,8 +97,9 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
 - `SchnapsenAi` bekommt zwar das ganze Blatt, verteilt aber vor dem Rechnen alles neu, was der Spieler nicht wissen kann. Ein Test
   prüft, dass andere verdeckte Karten den Zug nicht ändern. Die Stufen unterscheiden sich in der Zahl gedachter Verteilungen und
   darin, wie oft er unaufmerksam spielt.
-- Fertige Stiche stehen in `SchnapsenHand.Won`, die offen liegende zweite Karte einer Ansage in `Shown`. Beide dienen nur der
-  Anzeige; der Computer merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
+- Fertige Stiche stehen in `SchnapsenHand.Won`. Für jede Ansage liegt im Stapel des Ansagers eine Karte offen (`Open`), aber erst,
+  wenn er einen Stich hat; die zweite Karte des Paares bleibt verdeckt in der Hand. Beides dient nur der Anzeige, der Computer
+  merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
 - Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
 - Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
   Vom überlieferten doppeldeutschen Blatt stammen nur die Themen (Wilhelm Tell, Jahreszeiten). Bilder käuflicher Karten gehören
