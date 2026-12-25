@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 2;
+    public const int SchemaVersion = 3;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -44,9 +44,10 @@ public sealed class MailStore
         Exec(con, "PRAGMA journal_mode=WAL");
         if (version == SchemaVersion)
             return;
-        if (version == 1)
+        if (version > 0)
         {
-            Exec(con, "BEGIN; ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0; PRAGMA user_version=2; COMMIT;");
+            Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
+                + SendersTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -87,11 +88,14 @@ public sealed class MailStore
             CREATE TABLE events(id INTEGER PRIMARY KEY, title TEXT NOT NULL, place TEXT NOT NULL, note TEXT NOT NULL,
                 day TEXT NOT NULL, time TEXT);
             CREATE INDEX ix_events_day ON events(day);
+            {SendersTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             PRAGMA user_version={SchemaVersion};
             COMMIT;
             """);
     }
+
+    private const string SendersTable = "CREATE TABLE senders(address TEXT PRIMARY KEY COLLATE NOCASE, rule INTEGER NOT NULL);";
 
     // ---- Konten ----
 
@@ -446,6 +450,35 @@ public sealed class MailStore
         ("$n", name.Trim()), ("$a", address.Trim()));
 
     public void DeleteContact(long id) => Exec("DELETE FROM contacts WHERE id=$id", ("$id", id));
+
+    // ---- Absender ----
+
+    public IReadOnlyList<string> GetSenders(SenderRule rule) =>
+        Query("SELECT address FROM senders WHERE rule=$r ORDER BY address", r => r.GetString(0), ("$r", (int)rule));
+
+    public SenderRule? GetSenderRule(string address)
+    {
+        using var con = Open();
+        return (SenderRule?)(long?)Scalar(con, "SELECT rule FROM senders WHERE address=$a", ("$a", address));
+    }
+
+    /// <param name="rule">null = wieder wie jeder andere Absender behandeln.</param>
+    public void SetSenderRule(string address, SenderRule? rule)
+    {
+        if (rule is { } r)
+            Exec("INSERT INTO senders VALUES($a,$r) ON CONFLICT DO UPDATE SET rule=$r", ("$a", address), ("$r", (int)r));
+        else
+            Exec("DELETE FROM senders WHERE address=$a", ("$a", address));
+    }
+
+    /// <summary>Verschiebt eine neue E-Mail in den Spam-Ordner, wenn ihr Absender gesperrt ist.</summary>
+    public bool JunkIfBlocked(long id)
+    {
+        if (GetInfo(id) is not { } info || GetSenderRule(info.FromAddress) != SenderRule.Blocked)
+            return false;
+        Move(id, MailFolderKind.Junk);
+        return true;
+    }
 
     // ---- Kalender ----
 

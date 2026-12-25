@@ -88,7 +88,11 @@ public sealed class MailSync(MailStore store)
             {
                 var count = await SyncFolderAsync(account, kind, folder, kind == MailFolderKind.Inbox ? progress : null, ct);
                 if (kind == MailFolderKind.Inbox)
+                {
                     fresh = count;
+                    // Gesperrte Absender auch auf dem Server gleich verschieben, damit sie am Handy ebenfalls weg sind.
+                    await SendPendingAsync(account, client, folders, ct);
+                }
             }
         await client.DisconnectAsync(true, ct);
         return fresh;
@@ -121,7 +125,7 @@ public sealed class MailSync(MailStore store)
                 : null;
             folder ??= names.Select(n => all.FirstOrDefault(f => f.Name.Equals(n, StringComparison.OrdinalIgnoreCase)
                 && !f.Attributes.HasFlag(FolderAttributes.NoSelect))).FirstOrDefault(f => f != null);
-            if (folder == null && kind != MailFolderKind.Junk)
+            if (folder == null)
             {
                 try
                 {
@@ -142,6 +146,9 @@ public sealed class MailSync(MailStore store)
     {
         foreach (var change in store.GetPending(account.Id))
         {
+            // Ohne Zielordner bleibt die Verschiebung vorgemerkt, sonst käme die E-Mail beim Abgleich wieder zurück.
+            if (change.Kind == PendingKind.Move && !folders.ContainsKey(change.Target))
+                continue;
             try
             {
                 await SendPendingAsync(account, client, folders, change, ct);
@@ -193,8 +200,8 @@ public sealed class MailSync(MailStore store)
             case PendingKind.MarkUnread:
                 await source.RemoveFlagsAsync(uid, MessageFlags.Seen, true, ct);
                 break;
-            case PendingKind.Move when folders.TryGetValue(change.Target, out var target):
-                if (await source.MoveToAsync(uid, target, ct) is { } moved)
+            case PendingKind.Move:
+                if (await source.MoveToAsync(uid, folders[change.Target], ct) is { } moved)
                     store.SetUid(change.MessageRowId, change.Target, moved.Id.ToString());
                 break;
             case PendingKind.Delete:
@@ -267,8 +274,9 @@ public sealed class MailSync(MailStore store)
                 {
                     continue; // inzwischen auf einem anderen Gerät gelöscht
                 }
-                store.AddMessage(account.Id, kind, uid, raw, read, s.InternalDate);
-                if (!read)
+                var id = store.AddMessage(account.Id, kind, uid, raw, read, s.InternalDate);
+                var blocked = kind == MailFolderKind.Inbox && store.JunkIfBlocked(id);
+                if (!read && !blocked)
                     fresh++;
             }
             progress?.Report((Math.Min(i + BatchSize, missing.Count), missing.Count));
@@ -290,7 +298,7 @@ public sealed class MailSync(MailStore store)
         var changes = store.GetPending(account.Id);
         var delete = changes.Where(c => c.Kind == PendingKind.Delete && c.Uid != null).Select(c => c.Uid!).ToHashSet();
         var missing = uids.Count(u => !seen.Contains(u));
-        var fresh = 0;
+        var (fresh, loaded) = (0, 0);
         for (var i = uids.Count - 1; i >= 0; i--)
         {
             ct.ThrowIfCancellationRequested();
@@ -299,9 +307,11 @@ public sealed class MailSync(MailStore store)
             if (isNew)
             {
                 using var stream = await client.GetStreamAsync(i, false, ct);
-                store.AddMessage(account.Id, MailFolderKind.Inbox, uid, await ReadAllAsync(stream, ct), isRead: false, popUid: uid);
-                fresh++;
-                progress?.Report((fresh, missing));
+                var id = store.AddMessage(account.Id, MailFolderKind.Inbox, uid, await ReadAllAsync(stream, ct), isRead: false, popUid: uid);
+                loaded++;
+                if (!store.JunkIfBlocked(id))
+                    fresh++;
+                progress?.Report((loaded, missing));
             }
             if (delete.Contains(uid) || !account.LeaveOnServer)
                 await client.DeleteMessageAsync(i, ct);

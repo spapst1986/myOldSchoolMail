@@ -132,6 +132,7 @@ public partial class MailView : UserControl
         NewButton.Show(wide || _open == null);
         FetchButton.Show(wide || _open == null);
         BarLine.Show(wide);
+        BlockButton.Content = Texts.Get(wide ? "Bar_Block" : "Bar_BlockShort");
         Body.Scale = _shell.State.Scale;
         UpdateBar();
     }
@@ -148,16 +149,21 @@ public partial class MailView : UserControl
         PrintButton.Show(!draft && !narrowList && Folder != MailFolderKind.Junk);
         RestoreButton.Show(Folder == MailFolderKind.Trash && !narrowList);
         NotJunkButton.Show(Folder == MailFolderKind.Junk && !narrowList);
+        JunkButton.Show(Folder == MailFolderKind.Inbox && !narrowList);
+        BlockButton.Show(Folder == MailFolderKind.Inbox && !narrowList);
         DeleteButton.Show(!narrowList);
         EmptyButton.Show(Folder is MailFolderKind.Trash or MailFolderKind.Junk && (narrowList || BackButton.Visibility != Visibility.Visible));
         EmptyButton.IsEnabled = _rows.Count > 0 && SearchBox.Text == "";
-        foreach (var b in new[] { EditButton, ReplyButton, ReplyAllButton, ForwardButton, PrintButton, RestoreButton, NotJunkButton, DeleteButton })
+        foreach (var b in new[] { EditButton, ReplyButton, ReplyAllButton, ForwardButton, PrintButton, RestoreButton, NotJunkButton, JunkButton, DeleteButton })
             b.IsEnabled = open;
+        // Die eigene Adresse wird gern gefälscht; gesperrt träfe es auch E-Mails an sich selbst.
+        BlockButton.IsEnabled = open && _open!.FromAddress != "" && !_fromMe;
     }
 
     // ---- E-Mail anzeigen ----
 
     private bool _others;
+    private bool _fromMe;
 
     private void ShowMessage(MessageInfo? info)
     {
@@ -167,6 +173,7 @@ public partial class MailView : UserControl
             part.Show(info != null);
         PickHint.Show(info == null);
         JunkWarning.Show(info?.Folder == MailFolderKind.Junk);
+        SenderBar.Show(false);
         ImagesBar.Show(false);
         AttachmentScroll.Show(false);
         if (info == null)
@@ -188,6 +195,14 @@ public partial class MailView : UserControl
             _others = message.To.Mailboxes.Concat(message.Cc.Mailboxes).Any(m => !own.Contains(m.Address));
             if (info.Folder == MailFolderKind.Sent)
                 _others = message.Cc.Count > 0;
+            _fromMe = own.Contains(info.FromAddress);
+            if (info.Folder is MailFolderKind.Inbox or MailFolderKind.Trash
+                && SenderCheck.Check(message, Store.GetContacts(), own, Store.GetSenderRule(info.FromAddress)) is { } warning)
+            {
+                SenderText.Text = warning.Text;
+                TrustButton.Show(warning.CanTrust);
+                SenderBar.Show(true);
+            }
             Body.Show(message, allowImages: false);
         }
         UpdateLayoutMode();
@@ -226,7 +241,7 @@ public partial class MailView : UserControl
         }
         var url = link.Target.AbsoluteUri;
         var target = link.Target.Host + "\n\n" + (url.Length > 200 ? url[..200] + " …" : url);
-        var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk;
+        var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk || SenderBar.Visibility == Visibility.Visible;
         if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target),
                 Texts.Get(suspicious ? "Link_OpenAnyway" : "Link_Open"), suspicious))
             AppState.OpenPage(url);
@@ -301,18 +316,48 @@ public partial class MailView : UserControl
 
     private void OnRestore(object sender, RoutedEventArgs e) => MoveOpen(MailFolderKind.Inbox);
 
+    private void OnNotJunk(object sender, RoutedEventArgs e)
+    {
+        var address = _open!.FromAddress;
+        // Sonst käme die nächste E-Mail wieder hierher.
+        var blocked = Store.GetSenderRule(address) == SenderRule.Blocked;
+        if (blocked)
+            Store.SetSenderRule(address, null);
+        MoveOpen(MailFolderKind.Inbox);
+        if (blocked)
+            _shell.Notice(Texts.Get("Sender_Unblocked", address));
+    }
+
+    private void OnJunk(object sender, RoutedEventArgs e) => MoveOpen(MailFolderKind.Junk, Texts.Get("Junk_Moved"));
+
+    private void OnBlock(object sender, RoutedEventArgs e)
+    {
+        var address = _open!.FromAddress;
+        var before = Store.GetSenderRule(address);
+        Store.SetSenderRule(address, SenderRule.Blocked);
+        MoveOpen(MailFolderKind.Junk, Texts.Get("Sender_Blocked", address), () => Store.SetSenderRule(address, before));
+    }
+
+    private void OnTrust(object sender, RoutedEventArgs e)
+    {
+        Store.SetSenderRule(_open!.FromAddress, SenderRule.Trusted);
+        ShowMessage(_open);
+    }
+
     private void OnDelete(object sender, RoutedEventArgs e) => DeleteOpen();
 
-    private void MoveOpen(MailFolderKind target)
+    /// <param name="notice">Meldung mit „Rückgängig“; null = keine.</param>
+    private void MoveOpen(MailFolderKind target, string? notice = null, Action? undo = null)
     {
         if (_open is not { } info)
             return;
         Store.Move(info.Id, target);
         AfterChange();
-        if (target != MailFolderKind.Trash)
+        if (notice == null)
             return;
-        _shell.Notice(Texts.Get("Trash_Moved"), Texts.Get("Trash_Undo"), () =>
+        _shell.Notice(notice, Texts.Get("Trash_Undo"), () =>
         {
+            undo?.Invoke();
             Store.Move(info.Id, info.Folder);
             AfterChange();
         });
@@ -324,7 +369,7 @@ public partial class MailView : UserControl
             return;
         if (Folder != MailFolderKind.Trash)
         {
-            MoveOpen(MailFolderKind.Trash);
+            MoveOpen(MailFolderKind.Trash, Texts.Get("Trash_Moved"));
             return;
         }
         if (!MessageWindow.Ask(Texts.Get("Trash_ForeverTitle"), Texts.Get("Trash_ForeverText"), Texts.Get("Trash_ForeverYes"), danger: true))

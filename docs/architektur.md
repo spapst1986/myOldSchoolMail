@@ -29,6 +29,16 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
 
+## Spam und falsche Absender
+
+- Tabelle `senders`: gesperrte und ausdrücklich bekannte Adressen. E-Mails gesperrter Absender verschiebt der Abgleich gleich
+  nach dem Laden in den Spam-Ordner, bei IMAP auch auf dem Server. Gelöscht wird nichts.
+- `SenderCheck` prüft beim Öffnen und nur auf dem Computer: bekannter Firmenname mit fremder oder nachgeahmter Adresse, Behörde
+  oder Bank mit kostenloser Adresse, andere Adresse im Namen, Name aus dem Adressbuch mit neuer Adresse, und das
+  DMARC-Ergebnis des eigenen Anbieters. „Ich kenne diese Adresse“ schaltet alles außer dem DMARC-Ergebnis ab.
+- Die Liste der Firmen steht in `SenderCheck.Brands`. Fehlt dort eine echte Domain, warnt das Programm zu Unrecht; deutsche
+  Sparkassen und Volksbanken haben z. B. je eine eigene.
+
 ## Serverdaten
 
 `Providers` kennt GMX, WEB.DE, A1, T-Online, Gmail, iCloud, Yahoo und Microsoft. Für andere Adressen wird der Teil nach dem @ bei der

@@ -53,6 +53,45 @@ public sealed class SyncTests : IDisposable
     }
 
     [ServerFact]
+    public async Task Blocked_senders_go_to_spam_here_and_on_the_server()
+    {
+        var a = Store.SaveAccount(Mails.Account(_user));
+        Store.SetSenderRule("werbung@boese.example", SenderRule.Blocked);
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        await other.DeliverAsync(Mails.Raw("Gewinn", from: "Lotto <Werbung@boese.example>"));
+        await other.DeliverAsync(Mails.Raw("Hallo"));
+        Assert.Equal(1, await Sync(a));
+        Assert.Equal(["Gewinn"], await other.SubjectsAsync("Spam"));
+        Assert.Equal(["Hallo"], await other.SubjectsAsync("INBOX"));
+        await Sync(a);
+        Assert.Equal(["Gewinn"], Subjects(MailFolderKind.Junk));
+        Assert.Equal(["Hallo"], Subjects(MailFolderKind.Inbox));
+
+        // Als Spam markiert und wieder zurückgeholt.
+        Store.Move(Store.ListMessages(MailFolderKind.Inbox).Single().Id, MailFolderKind.Junk);
+        await Sync(a);
+        Assert.Equal(["Gewinn", "Hallo"], (await other.SubjectsAsync("Spam")).Order());
+        Store.Move(Store.ListMessages(MailFolderKind.Junk).Single(m => m.Subject == "Hallo").Id, MailFolderKind.Inbox);
+        await Sync(a);
+        Assert.Equal(["Hallo"], await other.SubjectsAsync("INBOX"));
+        Assert.Empty(Store.GetPending(a.Id));
+    }
+
+    [ServerFact]
+    public async Task Blocked_senders_go_to_spam_with_pop()
+    {
+        var a = Store.SaveAccount(Mails.Account(_user, IncomingKind.Pop));
+        Store.SetSenderRule("werbung@boese.example", SenderRule.Blocked);
+        await using var other = await OtherDevice.ConnectAsync(_user);
+        await other.DeliverAsync(Mails.Raw("Gewinn", from: "Lotto <werbung@boese.example>"));
+        await other.DeliverAsync(Mails.Raw("Hallo"));
+        Assert.Equal(1, await Sync(a));
+        Assert.Equal(0, await Sync(a));
+        Assert.Equal(["Gewinn"], Subjects(MailFolderKind.Junk));
+        Assert.Equal(["Hallo"], Subjects(MailFolderKind.Inbox));
+    }
+
+    [ServerFact]
     public async Task Undo_after_sync_brings_the_mail_back()
     {
         var a = Store.SaveAccount(Mails.Account(_user));

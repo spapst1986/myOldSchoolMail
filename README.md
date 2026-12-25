@@ -5,6 +5,7 @@ wenige Funktionen, klare Texte.
 
 - IMAP- und POP-Konten, Verbindung nur verschlüsselt (SSL/TLS oder STARTTLS)
 - Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, Adressbuch, Suche, Anhänge, Drucken
+- Spam markieren, Absender sperren und Warnung bei falschen Absendern, z. B. einer angeblichen Bank
 - Kalender, der nur erscheint, wenn man ihn in den Einstellungen einschaltet; ohne Erinnerungen
 - Datensicherung in einen Ordner nach Wahl, z. B. auf einen USB-Stick, und Wiederherstellung
 - drei Schriftgrößen

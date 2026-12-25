@@ -59,6 +59,9 @@ public sealed record MessageInfo
     public string Preview { get; init; } = "";
 }
 
+/// <summary>Was der Benutzer über einen Absender entschieden hat.</summary>
+public enum SenderRule { Blocked = 1, Trusted = 2 }
+
 public sealed record Contact(long Id, string Name, string Address);
 
 public sealed record CalendarEntry

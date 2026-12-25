@@ -31,7 +31,9 @@
                 <Button x:Name="ForwardButton" Style="{StaticResource Tool}" l:Ui.Icon="forward" Content="{l:T Bar_Forward}" Click="OnForward"/>
                 <Button x:Name="PrintButton" Style="{StaticResource Tool}" l:Ui.Icon="printer" Content="{l:T Bar_Print}" Click="OnPrint"/>
                 <Button x:Name="RestoreButton" Style="{StaticResource Tool}" l:Ui.Icon="archive-restore" Content="{l:T Bar_Restore}" Click="OnRestore"/>
-                <Button x:Name="NotJunkButton" Style="{StaticResource Tool}" l:Ui.Icon="inbox" Content="{l:T Bar_NotJunk}" Click="OnRestore"/>
+                <Button x:Name="NotJunkButton" Style="{StaticResource Tool}" l:Ui.Icon="inbox" Content="{l:T Bar_NotJunk}" Click="OnNotJunk"/>
+                <Button x:Name="JunkButton" Style="{StaticResource Tool}" l:Ui.Icon="shield-alert" Content="{l:T Bar_Junk}" Click="OnJunk"/>
+                <Button x:Name="BlockButton" Style="{StaticResource Tool}" l:Ui.Icon="ban" ToolTip="{l:T Bar_BlockTip}" Click="OnBlock"/>
                 <Button x:Name="DeleteButton" Style="{StaticResource Tool}" Tag="red" l:Ui.Icon="trash-2" Content="{l:T Bar_Delete}" Click="OnDelete"/>
                 <Button x:Name="EmptyButton" Style="{StaticResource Tool}" Tag="red" l:Ui.Icon="x" Content="{l:T Bar_Empty}" Click="OnEmpty"/>
             </WrapPanel>
@@ -82,6 +84,16 @@
                     <DockPanel>
                         <l:Icon Kind="triangle-alert" Width="28" Height="28" Foreground="{StaticResource Red}" Margin="0,0,12,0"/>
                         <TextBlock Text="{l:T Reader_JunkWarning}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="SenderBar" DockPanel.Dock="Top" Background="{StaticResource RedTint}" Padding="20,10">
+                    <DockPanel>
+                        <l:Icon Kind="triangle-alert" Width="28" Height="28" Foreground="{StaticResource Red}" VerticalAlignment="Top" Margin="0,0,12,0"/>
+                        <StackPanel>
+                            <TextBlock Text="{l:T Sender_Title}" FontSize="19" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="SenderText" FontSize="18" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            <Button x:Name="TrustButton" Content="{l:T Sender_Trust}" l:Ui.Icon="check" MinHeight="42" Padding="12,4" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnTrust"/>
+                        </StackPanel>
                     </DockPanel>
                 </Border>
                 <Border x:Name="ImagesBar" DockPanel.Dock="Top" Background="{StaticResource Tint}" Padding="20,6">

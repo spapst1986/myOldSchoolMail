@@ -244,4 +244,22 @@ Dafür muss bei Apple die Zwei-Faktor-Anmeldung eingeschaltet sein.</value></dat
   <data name="Account_WaitBrowser" xml:space="preserve"><value>Bitte melden Sie sich jetzt im Browser an.</value></data>
   <data name="Account_WaitBrowserText" xml:space="preserve"><value>Die Seite von Microsoft wurde geöffnet. Wenn Sie dort fertig sind, geht es hier von selbst weiter.</value></data>
   <data name="Problem_SignIn" xml:space="preserve"><value>Neu anmelden</value></data>
+  <data name="Bar_Junk" xml:space="preserve"><value>Spam</value></data>
+  <data name="Bar_Block" xml:space="preserve"><value>Absender sperren</value></data>
+  <data name="Bar_BlockShort" xml:space="preserve"><value>Sperren</value></data>
+  <data name="Bar_BlockTip" xml:space="preserve"><value>Absender sperren: Neue E-Mails von dieser Adresse kommen gleich in den Spam-Ordner.</value></data>
+  <data name="Junk_Moved" xml:space="preserve"><value>In den Spam-Ordner verschoben.</value></data>
+  <data name="Sender_Blocked" xml:space="preserve"><value>{0} ist gesperrt. E-Mails von dort kommen künftig in den Spam-Ordner.</value></data>
+  <data name="Sender_Unblocked" xml:space="preserve"><value>{0} ist nicht mehr gesperrt.</value></data>
+  <data name="Sender_Title" xml:space="preserve"><value>Vorsicht, möglicherweise ein falscher Absender!</value></data>
+  <data name="Sender_Brand" xml:space="preserve"><value>Der Absender nennt sich wie „{0}“, schreibt aber von {1}. Diese Adresse ist nicht als echte Adresse von „{0}“ bekannt. Klicken Sie nichts an und geben Sie keine Daten ein. Rufen Sie im Zweifel dort an, aber nicht unter einer Nummer aus dieser E-Mail.</value></data>
+  <data name="Sender_Lookalike" xml:space="preserve"><value>Die Adresse {0} klingt nach „{1}“, ist aber nicht als echte Adresse bekannt. Klicken Sie nichts an und geben Sie keine Daten ein.</value></data>
+  <data name="Sender_OtherAddress" xml:space="preserve"><value>Als Absender ist {0} angegeben. In Wirklichkeit kommt die E-Mail von {1}.</value></data>
+  <data name="Sender_FreeMail" xml:space="preserve"><value>„{0}“ schreibt von {1}. So eine Adresse kann sich jeder kostenlos anlegen, Banken und Ämter verwenden sie nicht.</value></data>
+  <data name="Sender_Contact" xml:space="preserve"><value>Sie kennen {0} unter der Adresse {1}. Diese E-Mail kommt aber von {2}. Fragen Sie im Zweifel telefonisch nach, vor allem wenn es um Geld geht.</value></data>
+  <data name="Sender_NotConfirmed" xml:space="preserve"><value>Ihr E-Mail-Anbieter konnte nicht bestätigen, dass diese E-Mail wirklich von {0} kommt. Klicken Sie nichts an und geben Sie keine Daten ein, wenn Sie die E-Mail nicht erwartet haben.</value></data>
+  <data name="Sender_Trust" xml:space="preserve"><value>Ich kenne diese Adresse</value></data>
+  <data name="Settings_Blocked" xml:space="preserve"><value>Gesperrte Absender</value></data>
+  <data name="Settings_BlockedNone" xml:space="preserve"><value>Sie haben niemanden gesperrt.</value></data>
+  <data name="Settings_Unblock" xml:space="preserve"><value>Freigeben</value></data>
 </root>

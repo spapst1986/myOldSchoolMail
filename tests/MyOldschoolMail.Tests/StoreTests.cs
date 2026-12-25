@@ -101,7 +101,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; PRAGMA user_version=1;";
+            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; PRAGMA user_version=1;";
             cmd.ExecuteNonQuery();
         }
         var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "Sicherung"), new DateTime(2026, 12, 24));
@@ -113,6 +113,8 @@ public sealed class StoreTests : IDisposable
         Assert.Single(Store.ListMessages(MailFolderKind.Inbox));
         Store.SaveAccount(account with { SignIn = SignInKind.Microsoft });
         Assert.Equal(SignInKind.Microsoft, Store.GetAccounts()[0].SignIn);
+        Store.SetSenderRule("x@boese.example", SenderRule.Blocked);
+        Assert.Single(Store.GetSenders(SenderRule.Blocked));
     }
 
     [Fact]

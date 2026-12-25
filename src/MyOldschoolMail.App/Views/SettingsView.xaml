@@ -35,6 +35,23 @@
             </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="{l:T Settings_Blocked}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="NoneBlocked" Text="{l:T Settings_BlockedNone}" Style="{StaticResource Hint}"/>
+                    <ItemsControl x:Name="Blocked">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Content="{l:T Settings_Unblock}" l:Ui.Icon="check" Margin="10,0,0,0" Click="OnUnblock"/>
+                                    <l:Icon Kind="ban" Width="28" Height="28" Margin="0,0,12,0"/>
+                                    <TextBlock Text="{Binding}" FontSize="20" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="{l:T Settings_Calendar}" Style="{StaticResource H2}"/>
                     <CheckBox x:Name="CalendarBox" Content="{l:T Settings_CalendarOn}" Click="OnCalendar"/>
                 </StackPanel>

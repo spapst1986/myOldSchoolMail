@@ -129,7 +129,7 @@ public sealed partial class HtmlView
         return m.Success && !SameSite(m.Groups[1].Value, target.Host);
     }
 
-    private static bool SameSite(string a, string b)
+    internal static bool SameSite(string a, string b)
     {
         a = Strip(a);
         b = Strip(b);

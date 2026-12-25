@@ -23,6 +23,7 @@ public partial class SettingsView : UserControl
     {
         new[] { Size0, Size1, Size2 }[State.TextSize].IsChecked = true;
         Accounts.ItemsSource = State.Store.GetAccounts();
+        ShowBlocked();
         CalendarBox.IsChecked = State.CalendarEnabled;
         AutoBox.IsChecked = State.AutoBackup;
         VersionText.Text = Texts.Get("AppName") + " · " + Texts.Get("Settings_Version", typeof(App).Assembly.GetName().Version!.ToString(3));
@@ -65,6 +66,21 @@ public partial class SettingsView : UserControl
             _shell.ShowAccount(null);
         else
             Refresh();
+    }
+
+    // ---- Gesperrte Absender ----
+
+    private void ShowBlocked()
+    {
+        var blocked = State.Store.GetSenders(SenderRule.Blocked);
+        Blocked.ItemsSource = blocked;
+        NoneBlocked.Show(blocked.Count == 0);
+    }
+
+    private void OnUnblock(object sender, RoutedEventArgs e)
+    {
+        State.Store.SetSenderRule((string)((FrameworkElement)sender).DataContext, null);
+        ShowBlocked();
     }
 
     // ---- Sicherung ----
