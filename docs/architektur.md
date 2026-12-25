@@ -75,6 +75,17 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
 - Punkte: 100 minus angezeigte Fehler. Dieselbe falsche Zahl im selben Feld zählt einmal, Tipps kosten nichts.
 - Das laufende Spiel liegt nach jedem Zug in den Einstellungen (`sudokugame`), gelöste Spiele in der Tabelle `sudoku`.
 
+## Schnapsen
+
+- `SchnapsenHand` kennt nur das Ausspielen, `SchnapsenGame` Geben, Ansagen, Hausregeln und Punkte bis zum Bummerl. Gespeichert werden
+  Startzahl und Züge; beim Laden wird nachgespielt. **Änderungen an Regeln oder Geben machen angefangene Partien ungültig**, sie
+  werden dann verworfen.
+- `SchnapsenAi` bekommt zwar das ganze Blatt, verteilt aber vor dem Rechnen alles neu, was der Spieler nicht wissen kann. Ein Test
+  prüft, dass andere verdeckte Karten den Zug nicht ändern. Die Stufen unterscheiden sich in der Zahl gedachter Verteilungen und
+  darin, wie oft er unaufmerksam spielt.
+- Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
+- Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
+
 ## Fehler melden
 
 `BugReport` öffnet ein vorausgefülltes GitHub-Formular im Browser. Ein direkter Versand bräuchte einen Zugangsschlüssel in der

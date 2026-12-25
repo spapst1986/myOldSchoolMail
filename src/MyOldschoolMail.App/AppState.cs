@@ -119,6 +119,12 @@ public sealed class AppState
         set => Store.SetSetting("sudokucheck", value ? "1" : "0");
     }
 
+    public SchnapsenOptions Schnapsen
+    {
+        get => SchnapsenOptions.Load(Store.GetSetting("schnapsen"));
+        set => Store.SetSetting("schnapsen", value.Save());
+    }
+
     public bool AutoBackup
     {
         get => Store.GetSetting("autobackup") != "0";

@@ -134,6 +134,12 @@ public partial class MainWindow : Window
         SetPage(new ComposeView(this, draft ?? new Draft { AccountId = first.Id }), null);
     }
 
+    public void ShowGames() => SetPage(new GamesView(this), NavGames);
+
+    public void ShowSudoku() => SetPage(new SudokuView(this), NavGames);
+
+    public void ShowSchnapsen() => SetPage(new SchnapsenView(this), NavGames);
+
     public void ShowSettings() => SetPage(new SettingsView(this), NavSettings);
 
     public void ShowAccount(Account? account) => SetPage(new AccountView(this, account), account == null ? null : NavSettings);
@@ -148,7 +154,7 @@ public partial class MainWindow : Window
         else if (nav == NavCalendar)
             SetPage(new CalendarView(this), nav);
         else if (nav == NavGames)
-            SetPage(new SudokuView(this), nav);
+            ShowGames();
         else
             ShowSettings();
     }

@@ -41,7 +41,7 @@
                 <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="settings" Content="{l:T Nav_Settings}" Click="OnNav"/>
                 <RadioButton x:Name="NavCalendar" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="calendar-days" Content="{l:T Nav_Calendar}" Click="OnNav"/>
                 <RadioButton x:Name="NavContacts" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="notebook-tabs" Content="{l:T Nav_Contacts}" Click="OnNav"/>
-                <RadioButton x:Name="NavGames" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="grid-3x3" Content="{l:T Nav_Games}" Click="OnNav"/>
+                <RadioButton x:Name="NavGames" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" l:Ui.Icon="puzzle" Content="{l:T Nav_Games}" Click="OnNav"/>
             </DockPanel>
             </ScrollViewer>
         </Border>

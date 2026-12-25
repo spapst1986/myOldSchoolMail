@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 using MyOldschoolMail.Core;
 
 namespace MyOldschoolMail.App.Views;
@@ -304,38 +303,15 @@ public partial class SudokuView : UserControl
             SolvedText.Text = solved.Mistakes == 0 ? Texts.Get("Sudoku_SolvedPerfect") : Texts.Get("Sudoku_SolvedText", solved.Points, solved.Mistakes);
         BackButton.Show(_game != null);
 
-        Table.Children.Clear();
-        Table.RowDefinitions.Clear();
-        Table.ColumnDefinitions.Clear();
         var all = State.Store.GetSudokuStatistics();
-        Row(true, Texts.Get("Sudoku_ColLevel"), Texts.Get("Sudoku_ColSolved"), Texts.Get("Sudoku_ColPerfect"), Texts.Get("Sudoku_ColPoints"), Texts.Get("Sudoku_ColAverage"), Texts.Get("Sudoku_ColHints"));
-        foreach (var s in all)
-            StatisticsRow(LevelName(s.Level), s, false);
-        StatisticsRow(Texts.Get("Sudoku_Total"), new(default, all.Sum(s => s.Solved), all.Sum(s => s.Perfect), all.Sum(s => s.Points), all.Sum(s => s.Hints)), true);
+        Table.Show([
+            [Texts.Get("Sudoku_ColLevel"), Texts.Get("Sudoku_ColSolved"), Texts.Get("Sudoku_ColPerfect"), Texts.Get("Sudoku_ColPoints"), Texts.Get("Sudoku_ColAverage"), Texts.Get("Sudoku_ColHints")],
+            .. all.Select(s => Row(LevelName(s.Level), s)),
+            Row(Texts.Get("Sudoku_Total"), new(default, all.Sum(s => s.Solved), all.Sum(s => s.Perfect), all.Sum(s => s.Points), all.Sum(s => s.Hints))),
+        ], total: true);
         ShowPanel(StatisticsPanel);
 
-        void StatisticsRow(string name, SudokuStatistics s, bool bold) =>
-            Row(bold, name, s.Solved.ToString(), s.Perfect.ToString(), s.Points.ToString("N0", Texts.Culture), s.Solved == 0 ? "–" : s.Average.ToString("0.#", Texts.Culture), s.Hints.ToString());
-
-        void Row(bool bold, params string[] cells)
-        {
-            var row = Table.RowDefinitions.Count;
-            Table.RowDefinitions.Add(new());
-            for (var i = 0; i < cells.Length; i++)
-            {
-                if (row == 0)
-                    Table.ColumnDefinitions.Add(new() { Width = i == 0 ? new(1.3, GridUnitType.Star) : new(1, GridUnitType.Star) });
-                var cell = new Border
-                {
-                    BorderBrush = (Brush)FindResource("Border"),
-                    BorderThickness = new(0, 0, 0, 1),
-                    Padding = new(4, 9, 4, 9),
-                    Child = new TextBlock { Text = cells[i], FontSize = 18, FontWeight = bold ? FontWeights.Bold : FontWeights.Normal, HorizontalAlignment = i == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Right },
-                };
-                Grid.SetRow(cell, row);
-                Grid.SetColumn(cell, i);
-                Table.Children.Add(cell);
-            }
-        }
+        static string[] Row(string name, SudokuStatistics s) => [name, s.Solved.ToString(), s.Perfect.ToString(), s.Points.ToString("N0", Texts.Culture),
+            s.Solved == 0 ? "–" : s.Average.ToString("0.#", Texts.Culture), s.Hints.ToString()];
     }
 }

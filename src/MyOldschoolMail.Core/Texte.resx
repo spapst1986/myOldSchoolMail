@@ -291,7 +291,6 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Report_PasteHere" xml:space="preserve"><value>(Bildschirmfoto hier mit Strg+V einfügen und diese Zeile löschen)</value></data>
   <data name="Nav_Sudoku" xml:space="preserve"><value>Sudoku</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Spiele</value></data>
-  <data name="Settings_GamesOn" xml:space="preserve"><value>Spiele anzeigen (Sudoku)</value></data>
   <data name="Update_Found" xml:space="preserve"><value>Eine neue Version ist da ({0}). Ihre E-Mails bleiben erhalten.</value></data>
   <data name="Update_Now" xml:space="preserve"><value>Jetzt aktualisieren</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Später</value></data>
@@ -355,4 +354,124 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Sudoku_ColAverage" xml:space="preserve"><value>Im Schnitt</value></data>
   <data name="Sudoku_ColHints" xml:space="preserve"><value>Tipps</value></data>
   <data name="Sudoku_Total" xml:space="preserve"><value>Gesamt</value></data>
+  <data name="Settings_GamesOn" xml:space="preserve"><value>Spiele anzeigen (Sudoku und Schnapsen)</value></data>
+  <data name="Nav_Schnapsen" xml:space="preserve"><value>Schnapsen</value></data>
+  <data name="Games_SudokuText" xml:space="preserve"><value>Zahlenrätsel in vier Stufen, von leicht bis sehr schwer.</value></data>
+  <data name="Games_SchnapsenText" xml:space="preserve"><value>Kartenspiel gegen den Computer, zu zweit, zu dritt oder zu viert.</value></data>
+  <data name="Games_Play" xml:space="preserve"><value>Spielen</value></data>
+  <data name="Schnapsen_New" xml:space="preserve"><value>Neue Partie</value></data>
+  <data name="Schnapsen_Close" xml:space="preserve"><value>Zudrehen</value></data>
+  <data name="Schnapsen_Exchange" xml:space="preserve"><value>Trumpf tauschen</value></data>
+  <data name="Schnapsen_Rules" xml:space="preserve"><value>Einrichten</value></data>
+  <data name="Schnapsen_Players" xml:space="preserve"><value>Wie viele spielen mit?</value></data>
+  <data name="Schnapsen_Players2" xml:space="preserve"><value>Zu zweit: Schnapsen</value></data>
+  <data name="Schnapsen_Players3" xml:space="preserve"><value>Zu dritt: Dreierschnapsen</value></data>
+  <data name="Schnapsen_Players4" xml:space="preserve"><value>Zu viert: Bauernschnapsen</value></data>
+  <data name="Schnapsen_Cards" xml:space="preserve"><value>Welche Karten?</value></data>
+  <data name="Schnapsen_CardsGerman" xml:space="preserve"><value>Doppeldeutsch</value></data>
+  <data name="Schnapsen_CardsFrench" xml:space="preserve"><value>Französisch</value></data>
+  <data name="Schnapsen_Strength" xml:space="preserve"><value>Wie gut sollen die Computerspieler sein?</value></data>
+  <data name="Schnapsen_Easy" xml:space="preserve"><value>Leicht</value></data>
+  <data name="Schnapsen_Medium" xml:space="preserve"><value>Mittel</value></data>
+  <data name="Schnapsen_Hard" xml:space="preserve"><value>Schwer</value></data>
+  <data name="Schnapsen_Wait" xml:space="preserve"><value>Nach jedem Stich warten, bis ich weiterklicke</value></data>
+  <data name="Schnapsen_HouseRules" xml:space="preserve"><value>Hausregeln</value></data>
+  <data name="Schnapsen_HouseRulesText" xml:space="preserve"><value>So kann jede Runde nach ihren gewohnten Regeln spielen. Änderungen gelten ab der nächsten Partie.</value></data>
+  <data name="Schnapsen_RuleBettler" xml:space="preserve"><value>Bettler erlauben</value></data>
+  <data name="Schnapsen_RuleBettlerText" xml:space="preserve"><value>Ohne Trumpf keinen einzigen Stich machen.</value></data>
+  <data name="Schnapsen_RuleBettlerPoints" xml:space="preserve"><value>Punkte für den Bettler</value></data>
+  <data name="Schnapsen_RulePartner" xml:space="preserve"><value>Beim Bettler setzt der Partner aus</value></data>
+  <data name="Schnapsen_RuleTalon" xml:space="preserve"><value>Auch beim Bettler die zwei Karten vom Talon nehmen</value></data>
+  <data name="Schnapsen_RuleZehner" xml:space="preserve"><value>Zehnergang erlauben</value></data>
+  <data name="Schnapsen_RuleZehnerText" xml:space="preserve"><value>Ohne Trumpf alle Stiche machen; der Zehner ist die höchste Karte, das Ass die niedrigste. 10 Punkte.</value></data>
+  <data name="Schnapsen_RuleRings" xml:space="preserve"><value>Farbenring und Herrenschnapser erlauben</value></data>
+  <data name="Schnapsen_RuleRingsText" xml:space="preserve"><value>Fünf Karten einer Farbe gewinnen, ohne zu spielen: 18 Punkte, alle fünf Trümpfe 24 Punkte.</value></data>
+  <data name="Schnapsen_RuleKontra" xml:space="preserve"><value>Kontra erlauben</value></data>
+  <data name="Schnapsen_RuleKontraText" xml:space="preserve"><value>Die Gegner können die Punkte verdoppeln, der Ansager mit Rekontra noch einmal.</value></data>
+  <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider zählt doppelt</value></data>
+  <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Wer ohne einen einzigen Punkt verliert, bekommt zwei Bummerl.</value></data>
+  <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>Kurz erklärt</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer zuerst 66 Augen hat, gewinnt das Spiel und bekommt 1 bis 3 Punkte. Wer zuerst 7 Punkte hat, gewinnt die Partie, der andere bekommt ein Bummerl. König und Ober oder Dame einer Farbe zählen beim Ausspielen 20 Augen, in Trumpf 40. Das sagt das Programm von selbst an.</value></data>
+  <data name="Schnapsen_Help3" xml:space="preserve"><value>Wer die höchste Ansage macht, spielt allein gegen die beiden anderen und darf zwei Karten tauschen. Gewonnen hat, wer zuerst 24 Punkte erreicht. Wer dann am wenigsten hat, bekommt ein Bummerl.</value></data>
+  <data name="Schnapsen_Help4" xml:space="preserve"><value>Sie spielen mit dem Partner gegenüber gegen die beiden anderen. Links vom Geber wird nach drei Karten der Trumpf bestimmt. Dann kann jeder ein höheres Spiel ansagen. Gewonnen hat, wer zuerst 24 Punkte erreicht.</value></data>
+  <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): mit den ersten drei Stichen, zu dritt vier, 66 Augen. Gang (9): alle Stiche ohne Trumpf. Bauernschnapser (12): alle Stiche mit Trumpf. Kontraschnapser (12) und Kontrabauernschnapser (24) sagen die Gegner des Trumpfansagers an. Diese Stiche muss der Ansager selbst machen.</value></data>
+  <data name="Schnapsen_Replace" xml:space="preserve"><value>Bei „Neue Partie“ wird die angefangene Partie verworfen.</value></data>
+  <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
+  <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
+  <data name="Schnapsen_Name3" xml:space="preserve"><value>Hilde</value></data>
+  <data name="Schnapsen_You" xml:space="preserve"><value>Sie</value></data>
+  <data name="Schnapsen_And" xml:space="preserve"><value>{0} und {1}</value></data>
+  <data name="Schnapsen_Partner" xml:space="preserve"><value>{0} (Ihr Partner)</value></data>
+  <data name="Schnapsen_Suit0" xml:space="preserve"><value>Eichel</value></data>
+  <data name="Schnapsen_Suit1" xml:space="preserve"><value>Laub</value></data>
+  <data name="Schnapsen_Suit2" xml:space="preserve"><value>Herz</value></data>
+  <data name="Schnapsen_Suit3" xml:space="preserve"><value>Schellen</value></data>
+  <data name="Schnapsen_SuitF0" xml:space="preserve"><value>Treff</value></data>
+  <data name="Schnapsen_SuitF1" xml:space="preserve"><value>Pik</value></data>
+  <data name="Schnapsen_SuitF2" xml:space="preserve"><value>Herz</value></data>
+  <data name="Schnapsen_SuitF3" xml:space="preserve"><value>Karo</value></data>
+  <data name="Schnapsen_RankUnter" xml:space="preserve"><value>Unter</value></data>
+  <data name="Schnapsen_RankOber" xml:space="preserve"><value>Ober</value></data>
+  <data name="Schnapsen_RankJack" xml:space="preserve"><value>Bube</value></data>
+  <data name="Schnapsen_RankQueen" xml:space="preserve"><value>Dame</value></data>
+  <data name="Schnapsen_RankKing" xml:space="preserve"><value>König</value></data>
+  <data name="Schnapsen_RankTen" xml:space="preserve"><value>Zehner</value></data>
+  <data name="Schnapsen_RankAce" xml:space="preserve"><value>Ass</value></data>
+  <data name="Schnapsen_LetterJack" xml:space="preserve"><value>B</value></data>
+  <data name="Schnapsen_LetterQueen" xml:space="preserve"><value>D</value></data>
+  <data name="Schnapsen_Contract0" xml:space="preserve"><value>Normales Spiel</value></data>
+  <data name="Schnapsen_Contract1" xml:space="preserve"><value>Bettler</value></data>
+  <data name="Schnapsen_Contract2" xml:space="preserve"><value>Schnapser</value></data>
+  <data name="Schnapsen_Contract3" xml:space="preserve"><value>Gang</value></data>
+  <data name="Schnapsen_Contract4" xml:space="preserve"><value>Zehnergang</value></data>
+  <data name="Schnapsen_Contract5" xml:space="preserve"><value>Kontraschnapser</value></data>
+  <data name="Schnapsen_Contract6" xml:space="preserve"><value>Bauernschnapser</value></data>
+  <data name="Schnapsen_Contract7" xml:space="preserve"><value>Farbenring</value></data>
+  <data name="Schnapsen_Contract8" xml:space="preserve"><value>Kontrabauernschnapser</value></data>
+  <data name="Schnapsen_Contract9" xml:space="preserve"><value>Herrenschnapser</value></data>
+  <data name="Schnapsen_WithPoints" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Schnapsen_Of" xml:space="preserve"><value>{0}, angesagt von: {1}</value></data>
+  <data name="Schnapsen_Trump" xml:space="preserve"><value>Trumpf:</value></data>
+  <data name="Schnapsen_NoTrump" xml:space="preserve"><value>ohne Trumpf</value></data>
+  <data name="Schnapsen_Eyes" xml:space="preserve"><value>Ihre Augen: {0}</value></data>
+  <data name="Schnapsen_Score" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Schnapsen_ScoreYou" xml:space="preserve"><value>Sie</value></data>
+  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>Sie und Franz</value></data>
+  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>Rosi und Hilde</value></data>
+  <data name="Schnapsen_YourTurn" xml:space="preserve"><value>Sie sind an der Reihe.</value></data>
+  <data name="Schnapsen_YourLead" xml:space="preserve"><value>Sie spielen aus.</value></data>
+  <data name="Schnapsen_Thinking" xml:space="preserve"><value>{0} überlegt …</value></data>
+  <data name="Schnapsen_NotAllowed" xml:space="preserve"><value>Diese Karte dürfen Sie jetzt nicht spielen: Sie müssen die Farbe bedienen, wenn möglich höher, sonst mit Trumpf stechen.</value></data>
+  <data name="Schnapsen_AskTrump" xml:space="preserve"><value>Sie sagen den Trumpf an. Welche Farbe?</value></data>
+  <data name="Schnapsen_TurnUp" xml:space="preserve"><value>Aufschlagen</value></data>
+  <data name="Schnapsen_AskBid" xml:space="preserve"><value>Möchten Sie etwas ansagen?</value></data>
+  <data name="Schnapsen_Pass" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Schnapsen_AskDiscard" xml:space="preserve"><value>Sie bekommen die zwei Karten vom Talon. Welche zwei legen Sie weg?</value></data>
+  <data name="Schnapsen_DiscardNow" xml:space="preserve"><value>Weglegen</value></data>
+  <data name="Schnapsen_AskKontra" xml:space="preserve"><value>Möchten Sie die Punkte verdoppeln?</value></data>
+  <data name="Schnapsen_Kontra" xml:space="preserve"><value>Kontra</value></data>
+  <data name="Schnapsen_Rekontra" xml:space="preserve"><value>Rekontra</value></data>
+  <data name="Schnapsen_SayTrump" xml:space="preserve"><value>Trumpf: {0}</value></data>
+  <data name="Schnapsen_SayTurned" xml:space="preserve"><value>Aufgeschlagen: {0}</value></data>
+  <data name="Schnapsen_SayMeld" xml:space="preserve"><value>{0} angesagt</value></data>
+  <data name="Schnapsen_SayClosed" xml:space="preserve"><value>Zugedreht</value></data>
+  <data name="Schnapsen_SayExchanged" xml:space="preserve"><value>Trumpf getauscht</value></data>
+  <data name="Schnapsen_SayDiscarded" xml:space="preserve"><value>Zwei Karten getauscht</value></data>
+  <data name="Schnapsen_ToTrick" xml:space="preserve"><value>Stich für {0}</value></data>
+  <data name="Schnapsen_Continue" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Schnapsen_HandWon" xml:space="preserve"><value>Gewonnen!</value></data>
+  <data name="Schnapsen_HandLost" xml:space="preserve"><value>Verloren</value></data>
+  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} Punkte für {1}.</value></data>
+  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 Punkt für {0}.</value></data>
+  <data name="Schnapsen_NextHand" xml:space="preserve"><value>Nächstes Spiel</value></data>
+  <data name="Schnapsen_GameWon" xml:space="preserve"><value>Bravo, Partie gewonnen!</value></data>
+  <data name="Schnapsen_GameLost" xml:space="preserve"><value>Partie verloren</value></data>
+  <data name="Schnapsen_GameBummerl" xml:space="preserve"><value>Bummerl für {0}: {1}</value></data>
+  <data name="Schnapsen_ColGame" xml:space="preserve"><value>Spiel</value></data>
+  <data name="Schnapsen_ColPlayed" xml:space="preserve"><value>Gespielt</value></data>
+  <data name="Schnapsen_ColWon" xml:space="preserve"><value>Gewonnen</value></data>
+  <data name="Schnapsen_ColBummerl" xml:space="preserve"><value>Bummerl</value></data>
+  <data name="Schnapsen_StatisticsText" xml:space="preserve"><value>Gezählt werden fertige Partien. Bummerl sind die, die Sie selbst bekommen haben.</value></data>
+  <data name="Schnapsen_SitsOut" xml:space="preserve"><value>setzt aus</value></data>
+  <data name="Schnapsen_HandEyes" xml:space="preserve"><value>Augen: {0} zu {1}</value></data>
 </root>

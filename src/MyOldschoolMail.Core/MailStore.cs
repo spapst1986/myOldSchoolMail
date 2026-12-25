@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 4;
+    public const int SchemaVersion = 5;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -47,7 +47,7 @@ public sealed class MailStore
         if (version > 0)
         {
             Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
-                + (version < 3 ? SendersTable : "") + SudokuTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
+                + (version < 3 ? SendersTable : "") + (version < 4 ? SudokuTable : "") + SchnapsenTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -90,6 +90,7 @@ public sealed class MailStore
             CREATE INDEX ix_events_day ON events(day);
             {SendersTable}
             {SudokuTable}
+            {SchnapsenTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             PRAGMA user_version={SchemaVersion};
             COMMIT;
@@ -98,6 +99,7 @@ public sealed class MailStore
 
     private const string SendersTable = "CREATE TABLE senders(address TEXT PRIMARY KEY COLLATE NOCASE, rule INTEGER NOT NULL);";
     private const string SudokuTable = "CREATE TABLE sudoku(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, points INTEGER NOT NULL, mistakes INTEGER NOT NULL, hints INTEGER NOT NULL);";
+    private const string SchnapsenTable = "CREATE TABLE schnapsen(id INTEGER PRIMARY KEY, players INTEGER NOT NULL, won INTEGER NOT NULL, bummerl INTEGER NOT NULL);";
 
     // ---- Konten ----
 
@@ -530,6 +532,31 @@ public sealed class MailStore
         var played = Query("SELECT level,COUNT(*),SUM(mistakes=0),SUM(points),SUM(hints) FROM sudoku GROUP BY level",
             r => new SudokuStatistics((SudokuLevel)r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3), r.GetInt32(4)));
         return [.. Enum.GetValues<SudokuLevel>().Select(l => played.FirstOrDefault(p => p.Level == l) ?? new(l, 0, 0, 0, 0))];
+    }
+
+    // ---- Schnapsen ----
+
+    /// <summary>Die angefangene Partie.</summary>
+    public SchnapsenGame? LoadSchnapsen() => SchnapsenGame.Load(GetSetting("schnapsengame"));
+
+    public void SaveSchnapsen(SchnapsenGame game) => SetSetting("schnapsengame", game.Save());
+
+    /// <summary>Trägt eine fertige Partie ein und beendet sie, damit sie nicht doppelt zählt.</summary>
+    public void FinishSchnapsen(SchnapsenGame game)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        Exec(con, "INSERT INTO schnapsen(players,won,bummerl) VALUES($p,$w,$b)", ("$p", game.Players), ("$w", game.HumanWon ? 1 : 0), ("$b", game.BummerlOf(0)));
+        Exec(con, "DELETE FROM settings WHERE key='schnapsengame'");
+        tx.Commit();
+    }
+
+    /// <summary>Immer zu zweit, zu dritt und zu viert, auch noch nie gespielt.</summary>
+    public IReadOnlyList<SchnapsenStatistics> GetSchnapsenStatistics()
+    {
+        var played = Query("SELECT players,COUNT(*),SUM(won),SUM(bummerl) FROM schnapsen GROUP BY players",
+            r => new SchnapsenStatistics(r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3)));
+        return [.. Enumerable.Range(2, 3).Select(n => played.FirstOrDefault(p => p.Players == n) ?? new(n, 0, 0, 0))];
     }
 
     // ---- Einstellungen ----

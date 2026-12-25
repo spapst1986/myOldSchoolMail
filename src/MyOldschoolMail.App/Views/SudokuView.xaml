@@ -75,7 +75,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{l:T Sudoku_Statistics}" Style="{StaticResource H2}"/>
-                            <Grid x:Name="Table"/>
+                            <l:StatisticsTable x:Name="Table"/>
                         </StackPanel>
                     </Border>
                     <Button x:Name="BackButton" Content="{l:T Sudoku_Continue}" l:Ui.Icon="arrow-left" HorizontalAlignment="Center" Click="OnContinue"/>
