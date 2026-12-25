@@ -95,10 +95,12 @@ public sealed class SchnapsenHand
     /// <summary>Je Seite die angesagten Karten, für die noch ein Stich fehlt.</summary>
     private readonly List<int>[] _toOpen = [[], []];
     private bool _searching;
+    private readonly bool _closeLate;
 
     public SchnapsenHand(int players, Contract contract, int declarer, int trump, int leader, int[] hands, int[]? talon = null,
-        int discarded = 0, int sitsOut = -1, int stake = 0)
+        int discarded = 0, int sitsOut = -1, int stake = 0, bool closeLate = false)
     {
+        _closeLate = closeLate;
         (Players, Contract, Declarer, Trump, Stake, SitsOut, Discarded) = (players, contract, declarer, trump, stake, sitsOut, discarded);
         (Hands, Talon) = ((int[])hands.Clone(), talon == null ? [] : (int[])talon.Clone());
         Trick = [.. Enumerable.Repeat(-1, players)];
@@ -110,6 +112,7 @@ public sealed class SchnapsenHand
     {
         (Players, Contract, Declarer, Trump, Stake, SitsOut, Discarded) = (h.Players, h.Contract, h.Declarer, h.Trump, h.Stake, h.SitsOut, h.Discarded);
         (Hands, Talon, Drawn) = (hands ?? (int[])h.Hands.Clone(), talon ?? h.Talon, h.Drawn);
+        _closeLate = h._closeLate;
         (ToMove, Leader, Trick, TricksDone) = (h.ToMove, h.Leader, (int[])h.Trick.Clone(), h.TricksDone);
         (Points, Tricks, Played) = ([h.Points[0], h.Points[1]], [h.Tricks[0], h.Tricks[1]], h.Played);
         (ClosedBy, _closedOpponentPoints, _closedOpponentTricks) = (h.ClosedBy, h._closedOpponentPoints, h._closedOpponentTricks);
@@ -342,12 +345,13 @@ public sealed class SchnapsenHand
 
     // ---- Nur zu zweit ----
 
-    private bool OnLead => Players == 2 && !Over && Trick[Leader] < 0 && ClosedBy < 0 && TalonLeft > 2;
+    private bool OnLead => Players == 2 && !Over && Trick[Leader] < 0 && ClosedBy < 0;
 
     /// <summary>Zudrehen: Es wird nicht mehr nachgezogen.</summary>
-    public bool CanClose => OnLead;
+    /// <summary>Üblich sind mindestens drei Karten im Talon, als Hausregel geht es bis zur letzten verdeckten.</summary>
+    public bool CanClose => OnLead && TalonLeft >= (_closeLate ? 2 : 3);
 
-    public bool CanExchange => OnLead && (Hands[ToMove] & (1 << Cards.Of(Trump, Cards.Unter))) != 0;
+    public bool CanExchange => OnLead && TalonLeft > 2 && (Hands[ToMove] & (1 << Cards.Of(Trump, Cards.Unter))) != 0;
 
     public void Close()
     {

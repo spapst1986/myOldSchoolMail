@@ -31,6 +31,14 @@ public static partial class CardFileName
         return ranks.Count == 1 ? Cards.Of(suits[0].Suit, ranks[0]) : null;
     }
 
+    /// <summary>Zu welchem Blatt die Dateien gehören. Herz gibt es in beiden, die anderen Farben entscheiden.</summary>
+    /// <param name="preferred">Gilt, wenn beide gleich gut passen.</param>
+    public static bool IsGerman(IReadOnlyCollection<string> files, bool preferred)
+    {
+        int Count(bool german) => files.Select(f => Parse(f, german)).OfType<int>().Distinct().Count();
+        return (Count(true) - Count(false)) switch { > 0 => true, < 0 => false, _ => preferred };
+    }
+
     [GeneratedRegex(@"\d+|\p{L}+")]
     private static partial Regex Word();
 }

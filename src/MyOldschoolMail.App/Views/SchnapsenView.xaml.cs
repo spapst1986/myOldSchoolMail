@@ -54,7 +54,13 @@ public partial class SchnapsenView : UserControl
 
     private void OnPictures(object sender, RoutedEventArgs e)
     {
-        new CardPicturesWindow(_shell, Deck).ShowDialog();
+        var window = new CardPicturesWindow(_shell, Deck);
+        window.ShowDialog();
+        if (window.Deck != Deck)
+        {
+            (window.Deck == CardDeck.French ? FrenchBox : GermanBox).IsChecked = true;
+            OnOption(sender, e);
+        }
         ShowSamples();
     }
 
@@ -102,14 +108,21 @@ public partial class SchnapsenView : UserControl
         (r.BettlerPoints == 5 ? Bettler5 : Bettler4).IsChecked = true;
         PartnerBox.IsChecked = r.PartnerSitsOut;
         TalonBox.IsChecked = r.BettlerWithTalon;
+        SchnapserBox.IsChecked = r.Schnapser;
+        GangBox.IsChecked = r.Gang;
         ZehnerBox.IsChecked = r.Zehnergang;
+        BauernBox.IsChecked = r.Bauernschnapser;
+        AgainstBox.IsChecked = r.Against;
         RingsBox.IsChecked = r.Rings;
         KontraBox.IsChecked = r.Kontra;
         SchneiderBox.IsChecked = r.Schneider;
+        CloseLateBox.IsChecked = r.CloseLate;
         BidRules.Show(r.Players > 2);
+        KontraRules.Show(r.Players > 2);
         BettlerRules.Show(r.Bettler);
         PartnerBox.Show(r.Players == 4);
         TalonBox.Show(r.Players == 3);
+        CloseRules.Show(r.Players == 2);
         RingRules.Show(r.Players == 4);
         HelpBids.Show(r.Players > 2);
         HelpText.Text = r.Players switch { 2 => Texts.Get("Schnapsen_Help2", CardFace.RankName(Cards.Ober, Deck)), 3 => Texts.Get("Schnapsen_Help3"), _ => Texts.Get("Schnapsen_Help4") };
@@ -134,10 +147,15 @@ public partial class SchnapsenView : UserControl
                 BettlerPoints = On(Bettler5) ? 5 : 4,
                 PartnerSitsOut = On(PartnerBox),
                 BettlerWithTalon = On(TalonBox),
+                Schnapser = On(SchnapserBox),
+                Gang = On(GangBox),
                 Zehnergang = On(ZehnerBox),
+                Bauernschnapser = On(BauernBox),
+                Against = On(AgainstBox),
                 Rings = On(RingsBox),
                 Kontra = On(KontraBox),
                 Schneider = On(SchneiderBox),
+                CloseLate = On(CloseLateBox),
             },
         };
         State.Schnapsen = _options;
@@ -356,6 +374,7 @@ public partial class SchnapsenView : UserControl
                 Put(open, 195, 110);
             if (hand.TalonLeft > 1)
                 Put(new CardFace(78), hand.ClosedBy < 0 ? 140 : 165, 110);
+            Put(new TextBlock { Text = Texts.Get("Schnapsen_Left", hand.TalonLeft), FontSize = 20, FontWeight = FontWeights.Bold, Foreground = Brushes.White }, 288, 156);
         }
 
         if ((_shownTrick ?? hand?.Trick) is not { } trick || hand == null)

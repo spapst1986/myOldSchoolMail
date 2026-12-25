@@ -35,6 +35,10 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - Drucken geht über das eigene `PrintWindow` mit Seitenansicht und Druckerwahl, denn das Druckfenster von Windows 11 zeigt für
   Win32-Programme keine Vorschau. Text und Sudoku (`DocumentPrintJob`) erscheinen als Bilder, HTML-E-Mails (`WebPrintJob`) als
   PDF-Datei in einem zweiten WebView2. Gedruckt wird immer das Original. Unter Wine geht das Drucken selbst nicht.
+- Als E-Mail-Programm meldet sich `DefaultMailApp` nur für den angemeldeten Benutzer an (beim Installieren, Aktualisieren und über
+  den Knopf in den Einstellungen); beim Entfernen verschwindet der Eintrag. Zum Standard machen kann es nur der Benutzer selbst in den
+  Windows-Einstellungen. Einen angeklickten Link liest `MailtoLink`. Läuft das Programm schon, legt der zweite Start ihn als Datei
+  `*.mailto` in den Datenordner und weckt das offene Fenster. Anhänge und Blindkopien aus Links werden nie übernommen.
 - Die Unterschrift (Einstellung `signature`) setzt `MailComposer` beim Anlegen ein. Ein geöffneter Entwurf bekommt sie nicht noch einmal.
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.

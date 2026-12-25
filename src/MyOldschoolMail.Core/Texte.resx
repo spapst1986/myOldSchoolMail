@@ -378,17 +378,30 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_Wait" xml:space="preserve"><value>Nach jedem Stich warten, bis ich weiterklicke</value></data>
   <data name="Schnapsen_HouseRules" xml:space="preserve"><value>Hausregeln</value></data>
   <data name="Schnapsen_HouseRulesText" xml:space="preserve"><value>So kann jede Runde nach ihren gewohnten Regeln spielen. Änderungen gelten ab der nächsten Partie.</value></data>
-  <data name="Schnapsen_RuleBettler" xml:space="preserve"><value>Bettler erlauben</value></data>
+  <data name="Schnapsen_Allowed" xml:space="preserve"><value>Welche Spielarten sind erlaubt?</value></data>
+  <data name="Schnapsen_AllowedText" xml:space="preserve"><value>Was hier kein Häkchen hat, kann niemand ansagen, auch der Computer nicht. Gilt ab der nächsten Partie.</value></data>
+  <data name="Schnapsen_RuleSchnapser" xml:space="preserve"><value>Schnapser</value></data>
+  <data name="Schnapsen_RuleSchnapserText" xml:space="preserve"><value>66 Augen mit den ersten drei Stichen, zu dritt mit vier. 6 Punkte.</value></data>
+  <data name="Schnapsen_RuleGang" xml:space="preserve"><value>Gang</value></data>
+  <data name="Schnapsen_RuleGangText" xml:space="preserve"><value>Ohne Trumpf alle Stiche machen. 9 Punkte.</value></data>
+  <data name="Schnapsen_RuleBauern" xml:space="preserve"><value>Bauernschnapser</value></data>
+  <data name="Schnapsen_RuleBauernText" xml:space="preserve"><value>Mit Trumpf alle Stiche machen. 12 Punkte.</value></data>
+  <data name="Schnapsen_RuleAgainst" xml:space="preserve"><value>Kontraschnapser und Kontrabauernschnapser</value></data>
+  <data name="Schnapsen_RuleAgainstText" xml:space="preserve"><value>Die Gegner des Trumpfansagers sagen selbst einen Schnapser (12 Punkte) oder Bauernschnapser (24 Punkte) an.</value></data>
+  <data name="Schnapsen_RuleBettler" xml:space="preserve"><value>Bettler</value></data>
   <data name="Schnapsen_RuleBettlerText" xml:space="preserve"><value>Ohne Trumpf keinen einzigen Stich machen.</value></data>
   <data name="Schnapsen_RuleBettlerPoints" xml:space="preserve"><value>Punkte für den Bettler</value></data>
   <data name="Schnapsen_RulePartner" xml:space="preserve"><value>Beim Bettler setzt der Partner aus</value></data>
   <data name="Schnapsen_RuleTalon" xml:space="preserve"><value>Auch beim Bettler die zwei Karten vom Talon nehmen</value></data>
-  <data name="Schnapsen_RuleZehner" xml:space="preserve"><value>Zehnergang erlauben</value></data>
+  <data name="Schnapsen_RuleZehner" xml:space="preserve"><value>Zehnergang</value></data>
   <data name="Schnapsen_RuleZehnerText" xml:space="preserve"><value>Ohne Trumpf alle Stiche machen; der Zehner ist die höchste Karte, das Ass die niedrigste. 10 Punkte.</value></data>
-  <data name="Schnapsen_RuleRings" xml:space="preserve"><value>Farbenring und Herrenschnapser erlauben</value></data>
+  <data name="Schnapsen_RuleRings" xml:space="preserve"><value>Farbenring und Herrenschnapser</value></data>
   <data name="Schnapsen_RuleRingsText" xml:space="preserve"><value>Fünf Karten einer Farbe gewinnen, ohne zu spielen: 18 Punkte, alle fünf Trümpfe 24 Punkte.</value></data>
   <data name="Schnapsen_RuleKontra" xml:space="preserve"><value>Kontra erlauben</value></data>
   <data name="Schnapsen_RuleKontraText" xml:space="preserve"><value>Die Gegner können die Punkte verdoppeln, der Ansager mit Rekontra noch einmal.</value></data>
+  <data name="Schnapsen_Left" xml:space="preserve"><value>{0} Karten</value></data>
+  <data name="Schnapsen_RuleCloseLate" xml:space="preserve"><value>Zudrehen bis zur letzten Karte</value></data>
+  <data name="Schnapsen_RuleCloseLateText" xml:space="preserve"><value>Sie dürfen auch noch zudrehen, wenn nur eine verdeckte Karte und der offene Trumpf übrig sind.</value></data>
   <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider zählt doppelt</value></data>
   <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Wer ohne einen einzigen Punkt verliert, bekommt zwei Bummerl.</value></data>
   <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>Kurz erklärt</value></data>
@@ -488,6 +501,21 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_MyTricks" xml:space="preserve"><value>Ihre Stiche</value></data>
   <data name="Schnapsen_FirstTrick" xml:space="preserve"><value>Der erste Stich der Gegner</value></data>
   <data name="Schnapsen_BackToGame" xml:space="preserve"><value>Zurück zum Spiel</value></data>
+  <data name="Settings_Default" xml:space="preserve"><value>Standard-E-Mail-Programm</value></data>
+  <data name="Settings_DefaultText" xml:space="preserve"><value>Wenn Sie im Internet oder in einem anderen Programm auf eine E-Mail-Adresse klicken, kann sich myOldschoolMail öffnen.</value></data>
+  <data name="Settings_DefaultIs" xml:space="preserve"><value>myOldschoolMail ist Ihr Standard-E-Mail-Programm. Es öffnet sich, wenn Sie irgendwo auf eine E-Mail-Adresse klicken.</value></data>
+  <data name="Settings_DefaultSet" xml:space="preserve"><value>Als Standard festlegen</value></data>
+  <data name="Settings_DefaultSteps11" xml:space="preserve"><value>Das letzte Wort hat Windows. Es öffnen sich jetzt die Windows-Einstellungen mit der Seite von myOldschoolMail.
+
+1. Klicken Sie dort oben auf den Knopf zum Festlegen als Standard.
+2. Fehlt dieser Knopf, klicken Sie auf „MAILTO“ und wählen Sie myOldschoolMail.
+3. Schließen Sie die Windows-Einstellungen wieder.</value></data>
+  <data name="Settings_DefaultSteps10" xml:space="preserve"><value>Das letzte Wort hat Windows. Es öffnen sich jetzt die Windows-Einstellungen mit den Standard-Apps.
+
+1. Klicken Sie dort unter „E-Mail“ auf das angezeigte Programm.
+2. Wählen Sie myOldschoolMail.
+3. Schließen Sie die Windows-Einstellungen wieder.</value></data>
+  <data name="Settings_DefaultOpen" xml:space="preserve"><value>Einstellungen öffnen</value></data>
   <data name="Settings_Signature" xml:space="preserve"><value>Ihre Unterschrift (Signatur)</value></data>
   <data name="Settings_SignatureText" xml:space="preserve"><value>Dieser Text steht automatisch unter jeder E-Mail, die Sie schreiben, zum Beispiel Ihr Name und Ihre Telefonnummer. Wenn Sie nichts eintragen, kommt nichts dazu.</value></data>
   <data name="Print_Title" xml:space="preserve"><value>Seitenansicht</value></data>

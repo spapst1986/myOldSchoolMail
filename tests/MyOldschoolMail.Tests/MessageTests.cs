@@ -119,6 +119,33 @@ public sealed class MessageTests
         Assert.Equal("Maria Huber <maria@beispiel.at>", composer.Reply(id, false).To);
     }
 
+    [Theory]
+    [InlineData("mailto:eva@beispiel.at", "eva@beispiel.at", "", "", "")]
+    [InlineData("MAILTO:eva@beispiel.at,max@beispiel.at?CC=uli@beispiel.at&Subject=Sch%C3%B6ne%20Gr%C3%BC%C3%9Fe&body=Eins%0D%0AZwei%26drei", "eva@beispiel.at; max@beispiel.at", "uli@beispiel.at", "Schöne Grüße", "Eins\nZwei&drei")]
+    [InlineData("mailto:?to=eva@beispiel.at&subject=a+b=c", "eva@beispiel.at", "", "a+b=c", "")]
+    [InlineData("mailto:Huber%2C%20Eva%20%3Ceva@beispiel.at%3E", "Huber, Eva <eva@beispiel.at>", "", "", "")]
+    [InlineData("mailto:eva@beispiel.at?subject=a%0D%0ABcc:%20x@beispiel.at&bcc=x@beispiel.at&attach=C:%5Cgeheim.txt", "eva@beispiel.at", "", "a Bcc: x@beispiel.at", "")]
+    [InlineData("mailto:100%@beispiel.at", "100%@beispiel.at", "", "", "")]
+    [InlineData("mailto:", "", "", "", "")]
+    public void Mailto_link_is_read(string link, string to, string cc, string subject, string body) =>
+        Assert.Equal(new MailtoLink(to, cc, subject, body), MailtoLink.Parse(link));
+
+    [Theory]
+    [InlineData("https://beispiel.at")]
+    [InlineData("--daten")]
+    [InlineData(null)]
+    public void Other_links_are_ignored(string? link) => Assert.Null(MailtoLink.Parse(link));
+
+    [Fact]
+    public void Mailto_text_stands_above_the_signature()
+    {
+        using var t = new TempStore();
+        var account = t.Store.SaveAccount(Mails.Account("hans"));
+        var composer = new MailComposer(t.Store) { Signature = "Hans" };
+        var draft = composer.New(account.Id, new MailtoLink("eva@beispiel.at", "", "Frage", "Hallo"));
+        Assert.Equal(("eva@beispiel.at", "Frage", "Hallo\n\n\nHans"), (draft.To, draft.Subject, draft.Body));
+    }
+
     [Fact]
     public void Signature_is_added_once_above_the_quote()
     {

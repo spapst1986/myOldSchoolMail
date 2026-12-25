@@ -17,6 +17,10 @@ public partial class SettingsView : UserControl
         _shell = shell;
         InitializeComponent();
         Refresh();
+        // Nach dem Umstellen kommt der Benutzer aus den Windows-Einstellungen zurück.
+        void OnActivated(object? sender, EventArgs e) => ShowDefault();
+        Loaded += (_, _) => shell.Activated += OnActivated;
+        Unloaded += (_, _) => shell.Activated -= OnActivated;
     }
 
     private void Refresh()
@@ -25,6 +29,7 @@ public partial class SettingsView : UserControl
         (Texts.Language == "de" ? GermanBox : EnglishBox).IsChecked = true;
         Accounts.ItemsSource = State.Store.GetAccounts();
         SignatureBox.Text = State.Composer.Signature.Replace("\n", "\r\n");
+        ShowDefault();
         ShowBlocked();
         CalendarBox.IsChecked = State.CalendarEnabled;
         GamesBox.IsChecked = State.GamesEnabled;
@@ -82,6 +87,31 @@ public partial class SettingsView : UserControl
             _shell.ShowAccount(null);
         else
             Refresh();
+    }
+
+    // ---- Standard-E-Mail-Programm ----
+
+    private void ShowDefault()
+    {
+        var isDefault = DefaultMailApp.IsDefault;
+        DefaultText.Text = Texts.Get(isDefault ? "Settings_DefaultIs" : "Settings_DefaultText");
+        DefaultButton.Show(!isDefault);
+    }
+
+    private void OnDefault(object sender, RoutedEventArgs e)
+    {
+        if (!MessageWindow.Ask(Texts.Get("Settings_Default"), Texts.Get(DefaultMailApp.HasOwnPage ? "Settings_DefaultSteps11" : "Settings_DefaultSteps10"),
+                Texts.Get("Settings_DefaultOpen")))
+            return;
+        try
+        {
+            DefaultMailApp.Register();
+            DefaultMailApp.OpenWindowsSettings();
+        }
+        catch (Exception ex) when (DefaultMailApp.IsLocked(ex) || ex is System.ComponentModel.Win32Exception)
+        {
+            _shell.ShowProblem(ex);
+        }
     }
 
     // ---- Unterschrift ----

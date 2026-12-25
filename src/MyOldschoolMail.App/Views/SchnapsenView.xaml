@@ -94,30 +94,48 @@
                             <CheckBox x:Name="FirstTrickBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_SeeFirstTrick}" TextWrapping="Wrap"/></CheckBox>
                         </StackPanel>
                     </Border>
+                    <Border x:Name="BidRules" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Schnapsen_Allowed}" Style="{StaticResource H2}" Margin="0,0,0,4"/>
+                            <TextBlock Text="{l:T Schnapsen_AllowedText}" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="BettlerBox" Content="{l:T Schnapsen_RuleBettler}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleBettlerText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <StackPanel x:Name="BettlerRules" Margin="42,0,0,8">
+                                <WrapPanel>
+                                    <TextBlock Text="{l:T Schnapsen_RuleBettlerPoints}" FontSize="18" VerticalAlignment="Center" Margin="0,0,14,10"/>
+                                    <RadioButton x:Name="Bettler4" GroupName="Bettler" Content="4" Click="OnOption"/>
+                                    <RadioButton x:Name="Bettler5" GroupName="Bettler" Content="5" Click="OnOption"/>
+                                </WrapPanel>
+                                <CheckBox x:Name="PartnerBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_RulePartner}" TextWrapping="Wrap"/></CheckBox>
+                                <CheckBox x:Name="TalonBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_RuleTalon}" TextWrapping="Wrap"/></CheckBox>
+                            </StackPanel>
+                            <CheckBox x:Name="SchnapserBox" Content="{l:T Schnapsen_RuleSchnapser}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleSchnapserText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <CheckBox x:Name="GangBox" Content="{l:T Schnapsen_RuleGang}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleGangText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <CheckBox x:Name="ZehnerBox" Content="{l:T Schnapsen_RuleZehner}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleZehnerText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <CheckBox x:Name="BauernBox" Content="{l:T Schnapsen_RuleBauern}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleBauernText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <CheckBox x:Name="AgainstBox" Content="{l:T Schnapsen_RuleAgainst}" Click="OnOption"/>
+                            <TextBlock Text="{l:T Schnapsen_RuleAgainstText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            <StackPanel x:Name="RingRules">
+                                <CheckBox x:Name="RingsBox" Content="{l:T Schnapsen_RuleRings}" Click="OnOption"/>
+                                <TextBlock Text="{l:T Schnapsen_RuleRingsText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
                     <Border x:Name="RulesCard" Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{l:T Schnapsen_HouseRules}" Style="{StaticResource H2}" Margin="0,0,0,4"/>
                             <TextBlock Text="{l:T Schnapsen_HouseRulesText}" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
-                            <StackPanel x:Name="BidRules">
-                                <CheckBox x:Name="BettlerBox" Content="{l:T Schnapsen_RuleBettler}" Click="OnOption"/>
-                                <TextBlock Text="{l:T Schnapsen_RuleBettlerText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
-                                <StackPanel x:Name="BettlerRules" Margin="42,0,0,8">
-                                    <WrapPanel>
-                                        <TextBlock Text="{l:T Schnapsen_RuleBettlerPoints}" FontSize="18" VerticalAlignment="Center" Margin="0,0,14,10"/>
-                                        <RadioButton x:Name="Bettler4" GroupName="Bettler" Content="4" Click="OnOption"/>
-                                        <RadioButton x:Name="Bettler5" GroupName="Bettler" Content="5" Click="OnOption"/>
-                                    </WrapPanel>
-                                    <CheckBox x:Name="PartnerBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_RulePartner}" TextWrapping="Wrap"/></CheckBox>
-                                    <CheckBox x:Name="TalonBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_RuleTalon}" TextWrapping="Wrap"/></CheckBox>
-                                </StackPanel>
-                                <CheckBox x:Name="ZehnerBox" Content="{l:T Schnapsen_RuleZehner}" Click="OnOption"/>
-                                <TextBlock Text="{l:T Schnapsen_RuleZehnerText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
-                                <StackPanel x:Name="RingRules">
-                                    <CheckBox x:Name="RingsBox" Content="{l:T Schnapsen_RuleRings}" Click="OnOption"/>
-                                    <TextBlock Text="{l:T Schnapsen_RuleRingsText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
-                                </StackPanel>
+                            <StackPanel x:Name="KontraRules">
                                 <CheckBox x:Name="KontraBox" Content="{l:T Schnapsen_RuleKontra}" Click="OnOption"/>
                                 <TextBlock Text="{l:T Schnapsen_RuleKontraText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
+                            </StackPanel>
+                            <StackPanel x:Name="CloseRules">
+                                <CheckBox x:Name="CloseLateBox" Content="{l:T Schnapsen_RuleCloseLate}" Click="OnOption"/>
+                                <TextBlock Text="{l:T Schnapsen_RuleCloseLateText}" Style="{StaticResource Hint}" Margin="42,0,0,8"/>
                             </StackPanel>
                             <CheckBox x:Name="SchneiderBox" Content="{l:T Schnapsen_RuleSchneider}" Click="OnOption"/>
                             <TextBlock Text="{l:T Schnapsen_RuleSchneiderText}" Style="{StaticResource Hint}" Margin="42,0,0,0"/>

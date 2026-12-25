@@ -154,6 +154,14 @@ public partial class MainWindow : Window
             Compose(State.Composer.New(accountId ?? first.Id, to));
     }
 
+    /// <summary>Eine E-Mail-Adresse wurde in einem anderen Programm angeklickt.</summary>
+    public void Compose(MailtoLink link)
+    {
+        // Während des Sendens bleibt die Seite stehen; danach klickt man eben noch einmal.
+        if (Page.Content is not ComposeView { IsSending: true } && State.Store.GetAccounts() is [var first, ..])
+            Compose(State.Composer.New(first.Id, link));
+    }
+
     public void Compose(Draft draft)
     {
         if (State.Store.GetAccounts().Count > 0)
