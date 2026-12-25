@@ -48,12 +48,13 @@ jobs:
       - name: Vorige Version holen, damit das Update klein bleibt
         run: |
           dotnet tool restore
-          if [ "$(gh release list --exclude-drafts --limit 1 | wc -l)" -gt 0 ]; then
-            dotnet vpk '[win]' download github --repoUrl "$REPO" --token "$GH_TOKEN" --outputDir release
+          if [ "$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 | wc -l)" -gt 0 ]; then
+            dotnet vpk '[win]' download github --channel win --repoUrl "$REPO" --token "$GH_TOKEN" --outputDir release
           fi
       - name: Installationsprogramm erstellen
         run: tools/release.sh release
+      # Ohne „--channel win“ sucht vpk unter Linux nach Dateien für Linux.
       - name: Als Entwurf ablegen
         run: >
-          dotnet vpk '[win]' upload github --repoUrl "$REPO" --token "$GH_TOKEN" --outputDir release
+          dotnet vpk '[win]' upload github --channel win --repoUrl "$REPO" --token "$GH_TOKEN" --outputDir release
           --tag "v$version" --releaseName "myOldschoolMail $version" --targetCommitish "$GITHUB_SHA"
