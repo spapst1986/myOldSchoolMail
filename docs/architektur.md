@@ -93,8 +93,9 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
 - `SchnapsenAi` bekommt zwar das ganze Blatt, verteilt aber vor dem Rechnen alles neu, was der Spieler nicht wissen kann. Ein Test
   prüft, dass andere verdeckte Karten den Zug nicht ändern. Die Stufen unterscheiden sich in der Zahl gedachter Verteilungen und
   darin, wie oft er unaufmerksam spielt.
-- Fertige Stiche stehen in `SchnapsenHand.Won`, die offen liegende zweite Karte einer Ansage in `Shown`. Beide dienen nur der
-  Anzeige; der Computer merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
+- Fertige Stiche stehen in `SchnapsenHand.Won`. Für jede Ansage liegt im Stapel des Ansagers eine Karte offen (`Open`), aber erst,
+  wenn er einen Stich hat; die zweite Karte des Paares bleibt verdeckt in der Hand. Beides dient nur der Anzeige, der Computer
+  merkt sich ohnehin alle gespielten Karten. Während man Stiche ansieht, wartet das Spiel.
 - Regeln nach pagat.com und Piatnik; was je Gegend verschieden ist, steht auf der Seite „Einrichten“ (`SchnapsenRules`).
 - Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
   Vom überlieferten doppeldeutschen Blatt stammen nur die Themen (Wilhelm Tell, Jahreszeiten). Bilder käuflicher Karten gehören

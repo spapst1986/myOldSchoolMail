@@ -84,22 +84,36 @@ public sealed class SchnapsenTests : IDisposable
     public void Other_files_are_no_cards(string file) => Assert.Null(CardFileName.Parse(file, true));
 
     [Fact]
-    public void The_second_card_of_a_meld_stays_open_until_it_is_played()
+    public void A_meld_opens_one_card_in_the_tricks_of_the_side_that_made_it()
     {
         var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0,
-            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Eichel, Cards.Unter)), Hand(C(Laub, Cards.Unter), C(Schellen, Cards.Ober), C(Eichel, Cards.Ober))]);
+            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Schellen, Cards.King), C(Schellen, Cards.Ober)),
+             Hand(C(Laub, Cards.Unter), C(Eichel, Cards.Unter), C(Schellen, Cards.Unter), C(Eichel, Cards.Ober))]);
+        // Noch kein Stich: erst wenn die angesagte Karte sticht, wird sie im Stapel aufgedeckt.
         Play(h, C(Laub, Cards.King));
-        Assert.Equal((20, Hand(C(Laub, Cards.Ober)), 0), (h.LastMeld, h.Shown[0], h.Shown[1]));
+        Assert.Equal((20, 0), (h.LastMeld, h.Open[0].Count));
         // Vorausdenken ändert am Tisch nichts.
-        var ahead = h.Imagine();
-        Play(ahead, C(Laub, Cards.Unter), C(Laub, Cards.Ober));
-        Assert.Equal((Hand(C(Laub, Cards.Ober)), 0), (h.Shown[0], h.Won.Count));
+        Play(h.Imagine(), C(Laub, Cards.Unter));
+        Assert.Equal((0, 0), (h.Open[0].Count, h.Won.Count));
         Play(h, C(Laub, Cards.Unter));
-        Assert.Equal(Hand(C(Laub, Cards.Ober)), h.Shown[0]);
-        Play(h, C(Laub, Cards.Ober));
-        Assert.Equal(0, h.Shown[0]);
+        Assert.Equal([C(Laub, Cards.King)], h.Open[0]);
         Assert.Equal([C(Laub, Cards.King), C(Laub, Cards.Unter)], Assert.Single(h.Won).Cards);
-        Assert.Equal(0, h.Won[0].Winner);
+        // Mit Stich: sofort, und jede Ansage bekommt ihre eigene Karte.
+        Play(h, C(Schellen, Cards.King));
+        Assert.Equal([C(Laub, Cards.King), C(Laub, Cards.Unter)], h.Open[0]);
+        Assert.Empty(h.Open[1]);
+    }
+
+    [Fact]
+    public void A_meld_that_loses_its_trick_opens_a_card_of_the_next_one_won()
+    {
+        var h = new SchnapsenHand(2, Contract.Normal, 0, Herz, 0,
+            [Hand(C(Laub, Cards.King), C(Laub, Cards.Ober), C(Eichel, Cards.Ace)), Hand(C(Laub, Cards.Ace), C(Eichel, Cards.Unter), C(Schellen, Cards.Unter))]);
+        Play(h, C(Laub, Cards.King), C(Laub, Cards.Ace));
+        Assert.Equal((0, 0), (h.Open[0].Count, h.Open[1].Count));
+        Play(h, C(Eichel, Cards.Unter), C(Eichel, Cards.Ace));
+        Assert.Equal([C(Eichel, Cards.Ace)], h.Open[0]);
+        Assert.Empty(h.Open[1]);
     }
 
     [Fact]
