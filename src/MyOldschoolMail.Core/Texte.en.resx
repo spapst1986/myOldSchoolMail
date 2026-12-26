@@ -102,11 +102,32 @@ To: {3}</value></data>
   <data name="Compose_BadAddress" xml:space="preserve"><value>“{0}” is not a complete email address. It should look like this, for example: mary@example.com</value></data>
   <data name="Compose_NoSubjectTitle" xml:space="preserve"><value>Send without a subject?</value></data>
   <data name="Compose_NoSubjectText" xml:space="preserve"><value>You have not entered a subject.</value></data>
-  <data name="Compose_TooLarge" xml:space="preserve"><value>Together, the attachments are too large ({0}). The limit is {1} per email. You could, for example, spread photos over several emails.</value></data>
+  <data name="Compose_TooLarge" xml:space="preserve"><value>Together, the attachments and pictures are too large ({0}). The limit is {1} per email. You could, for example, spread photos over several emails.</value></data>
   <data name="Compose_DiscardTitle" xml:space="preserve"><value>Discard email?</value></data>
   <data name="Compose_DiscardText" xml:space="preserve"><value>The text you have written will be lost.</value></data>
   <data name="Compose_NotSentTitle" xml:space="preserve"><value>The email was not sent</value></data>
   <data name="Compose_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Image" xml:space="preserve"><value>Picture</value></data>
+  <data name="Format_Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="Format_Italic" xml:space="preserve"><value>Italic</value></data>
+  <data name="Format_Underline" xml:space="preserve"><value>Underline</value></data>
+  <data name="Format_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Format_Color" xml:space="preserve"><value>Colour</value></data>
+  <data name="Format_List" xml:space="preserve"><value>List</value></data>
+  <data name="Format_Image" xml:space="preserve"><value>Insert picture</value></data>
+  <data name="Format_ImageFiles" xml:space="preserve"><value>Pictures</value></data>
+  <data name="Format_ImageBar" xml:space="preserve"><value>Selected picture:</value></data>
+  <data name="Format_ImageSmaller" xml:space="preserve"><value>Smaller</value></data>
+  <data name="Format_ImageLarger" xml:space="preserve"><value>Larger</value></data>
+  <data name="Format_ImageBad" xml:space="preserve"><value>This picture cannot be placed in the text: {0}. You can send it as an attachment instead.</value></data>
+  <data name="Size_Small" xml:space="preserve"><value>Small</value></data>
+  <data name="Size_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Size_Large" xml:space="preserve"><value>Large</value></data>
+  <data name="Size_Huge" xml:space="preserve"><value>Very large</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Black</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Green</value></data>
   <data name="Status_Fetching" xml:space="preserve"><value>Getting mail …</value></data>
   <data name="Status_FetchingCount" xml:space="preserve"><value>Loading emails: {0} of {1}</value></data>
   <data name="Status_Fetched" xml:space="preserve"><value>Last checked at {0}</value></data>

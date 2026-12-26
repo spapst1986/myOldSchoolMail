@@ -102,11 +102,32 @@ An: {3}</value></data>
   <data name="Compose_BadAddress" xml:space="preserve"><value>„{0}“ ist keine vollständige E-Mail-Adresse. Sie sieht zum Beispiel so aus: maria@beispiel.at</value></data>
   <data name="Compose_NoSubjectTitle" xml:space="preserve"><value>Ohne Betreff senden?</value></data>
   <data name="Compose_NoSubjectText" xml:space="preserve"><value>Sie haben keinen Betreff eingegeben.</value></data>
-  <data name="Compose_TooLarge" xml:space="preserve"><value>Die Anhänge sind zusammen zu groß ({0}). Es gehen höchstens {1} pro E-Mail. Verteilen Sie zum Beispiel Fotos auf mehrere E-Mails.</value></data>
+  <data name="Compose_TooLarge" xml:space="preserve"><value>Anhänge und Bilder sind zusammen zu groß ({0}). Es gehen höchstens {1} pro E-Mail. Verteilen Sie zum Beispiel Fotos auf mehrere E-Mails.</value></data>
   <data name="Compose_DiscardTitle" xml:space="preserve"><value>E-Mail verwerfen?</value></data>
   <data name="Compose_DiscardText" xml:space="preserve"><value>Der geschriebene Text geht verloren.</value></data>
   <data name="Compose_NotSentTitle" xml:space="preserve"><value>Die E-Mail wurde nicht gesendet</value></data>
   <data name="Compose_Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Image" xml:space="preserve"><value>Bild</value></data>
+  <data name="Format_Bold" xml:space="preserve"><value>Fett</value></data>
+  <data name="Format_Italic" xml:space="preserve"><value>Kursiv</value></data>
+  <data name="Format_Underline" xml:space="preserve"><value>Unterstrichen</value></data>
+  <data name="Format_Size" xml:space="preserve"><value>Größe</value></data>
+  <data name="Format_Color" xml:space="preserve"><value>Farbe</value></data>
+  <data name="Format_List" xml:space="preserve"><value>Liste</value></data>
+  <data name="Format_Image" xml:space="preserve"><value>Bild einfügen</value></data>
+  <data name="Format_ImageFiles" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Format_ImageBar" xml:space="preserve"><value>Ausgewähltes Bild:</value></data>
+  <data name="Format_ImageSmaller" xml:space="preserve"><value>Kleiner</value></data>
+  <data name="Format_ImageLarger" xml:space="preserve"><value>Größer</value></data>
+  <data name="Format_ImageBad" xml:space="preserve"><value>Dieses Bild lässt sich nicht in den Text einfügen: {0}. Sie können es stattdessen als Anhang mitschicken.</value></data>
+  <data name="Size_Small" xml:space="preserve"><value>Klein</value></data>
+  <data name="Size_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Size_Large" xml:space="preserve"><value>Groß</value></data>
+  <data name="Size_Huge" xml:space="preserve"><value>Sehr groß</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Schwarz</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Rot</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Blau</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Grün</value></data>
   <data name="Status_Fetching" xml:space="preserve"><value>E-Mails werden abgeholt …</value></data>
   <data name="Status_FetchingCount" xml:space="preserve"><value>E-Mails werden geladen: {0} von {1}</value></data>
   <data name="Status_Fetched" xml:space="preserve"><value>Zuletzt abgeholt um {0} Uhr</value></data>
