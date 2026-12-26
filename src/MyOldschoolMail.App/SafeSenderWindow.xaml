@@ -1,0 +1,24 @@
+<Window x:Class="MyOldschoolMail.App.SafeSenderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:MyOldschoolMail.App"
+        Width="700" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" Background="{StaticResource Surface}" Foreground="{StaticResource Ink}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel x:Name="Root" Margin="24,20">
+            <TextBlock x:Name="Heading" Style="{StaticResource H1}" FontSize="24" Margin="0,0,0,4"/>
+            <TextBlock Text="{l:T Safe_Name}" Style="{StaticResource Label}"/>
+            <TextBox x:Name="NameBox" AutomationProperties.Name="{l:T Safe_Name}"/>
+            <TextBlock Text="{l:T Safe_Address}" Style="{StaticResource Label}"/>
+            <TextBox x:Name="AddressBox" AutomationProperties.Name="{l:T Safe_Address}"/>
+            <TextBlock Text="{l:T Safe_AddressHint}" Style="{StaticResource Hint}" Margin="0,8,0,12"/>
+            <CheckBox x:Name="BankBox" Content="{l:T Safe_BankBox}"/>
+            <TextBlock x:Name="ErrorText" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Red}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"
+                       AutomationProperties.LiveSetting="Assertive"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="{l:T Cancel}" IsCancel="True" MinWidth="140"/>
+                <Button Style="{StaticResource Filled}" Content="{l:T Save}" l:Ui.Icon="save" IsDefault="True" MinWidth="140" Margin="12,0,0,0" Click="OnSave"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

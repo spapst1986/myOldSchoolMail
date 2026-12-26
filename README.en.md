@@ -10,6 +10,7 @@ A simple email program for Windows, made for people over 60: large text, large s
 - Inbox, sent, drafts, spam, trash, your own folders (IMAP), address book, search, attachments, signature, printing with preview, can be your default e-mail program in Windows
 - Mark as spam, block senders, and warnings about false senders such as someone posing as a bank
 - Before a link opens, it shows where the link goes and advises against signing in to a bank through an email
+- Enter your own banks: the program then warns about emails from all other known banks
 - A calendar that only appears once it is switched on, without reminders
 - Backup to a folder of your choice, for example a USB stick, and restore
 - Games that only appear once switched on: Sudoku in four levels with hints, points and statistics, and the

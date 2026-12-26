@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 6;
+    public const int SchemaVersion = 7;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -48,7 +48,7 @@ public sealed class MailStore
         {
             Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
                 + (version < 3 ? SendersTable : "") + (version < 4 ? SudokuTable : "") + (version < 5 ? SchnapsenTable : "")
-                + FoldersTable + QueueLocalDrafts + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
+                + (version < 6 ? FoldersTable + QueueLocalDrafts : "") + SafeDomainsTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -93,6 +93,7 @@ public sealed class MailStore
             {SudokuTable}
             {SchnapsenTable}
             {FoldersTable}
+            {SafeDomainsTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             PRAGMA user_version={SchemaVersion};
             COMMIT;
@@ -100,6 +101,7 @@ public sealed class MailStore
     }
 
     private const string SendersTable = "CREATE TABLE senders(address TEXT PRIMARY KEY COLLATE NOCASE, rule INTEGER NOT NULL);";
+    private const string SafeDomainsTable = "CREATE TABLE safe_domains(domain TEXT PRIMARY KEY, name TEXT NOT NULL, bank INTEGER NOT NULL);";
     private const string SudokuTable = "CREATE TABLE sudoku(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, points INTEGER NOT NULL, mistakes INTEGER NOT NULL, hints INTEGER NOT NULL);";
     private const string SchnapsenTable = "CREATE TABLE schnapsen(id INTEGER PRIMARY KEY, players INTEGER NOT NULL, won INTEGER NOT NULL, bummerl INTEGER NOT NULL);";
 
@@ -529,6 +531,15 @@ public sealed class MailStore
         else
             Exec("DELETE FROM senders WHERE address=$a", ("$a", address));
     }
+
+    /// <summary>Banken zuerst.</summary>
+    public IReadOnlyList<SafeDomain> GetSafeDomains() =>
+        Query("SELECT domain,name,bank FROM safe_domains ORDER BY bank DESC, name COLLATE NOCASE", r => new SafeDomain(r.GetString(0), r.GetString(1), r.GetBoolean(2)));
+
+    public void SaveSafeDomain(SafeDomain d) => Exec("INSERT INTO safe_domains VALUES($d,$n,$b) ON CONFLICT DO UPDATE SET name=$n, bank=$b",
+        ("$d", d.Domain), ("$n", d.Name), ("$b", d.IsBank ? 1 : 0));
+
+    public void DeleteSafeDomain(string domain) => Exec("DELETE FROM safe_domains WHERE domain=$d", ("$d", domain));
 
     /// <summary>Verschiebt eine neue E-Mail in den Spam-Ordner, wenn ihr Absender gesperrt ist.</summary>
     public bool JunkIfBlocked(long id)

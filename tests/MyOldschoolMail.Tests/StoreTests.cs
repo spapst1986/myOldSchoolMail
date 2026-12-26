@@ -101,7 +101,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; PRAGMA user_version=1;";
+            cmd.CommandText = "ALTER TABLE accounts DROP COLUMN sign_in; DROP TABLE senders; DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; DROP TABLE safe_domains; PRAGMA user_version=1;";
             cmd.ExecuteNonQuery();
         }
         var backup = BackupService.Create(Store, Path.Combine(_t.Folder, "Sicherung"), new DateTime(2026, 12, 24));
@@ -126,7 +126,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; PRAGMA user_version=3;";
+            cmd.CommandText = "DROP TABLE sudoku; DROP TABLE schnapsen; DROP TABLE folders; DROP TABLE safe_domains; PRAGMA user_version=3;";
             cmd.ExecuteNonQuery();
         }
         _t.Store = new MailStore(Store.DatabasePath);
@@ -144,7 +144,7 @@ public sealed class StoreTests : IDisposable
         {
             con.Open();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "DROP TABLE folders; PRAGMA user_version=5;";
+            cmd.CommandText = "DROP TABLE folders; DROP TABLE safe_domains; PRAGMA user_version=5;";
             cmd.ExecuteNonQuery();
         }
         _t.Store = new MailStore(Store.DatabasePath);

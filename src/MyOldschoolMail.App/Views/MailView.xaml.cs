@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 using MimeKit;
 using MyOldschoolMail.Core;
@@ -170,6 +171,8 @@ public partial class MailView : UserControl
 
     private bool _others;
     private bool _fromMe;
+    private bool _doubtful;
+    private string? _bank;
 
     private void ShowMessage(MessageInfo? info)
     {
@@ -180,6 +183,7 @@ public partial class MailView : UserControl
         PickHint.Show(info == null);
         JunkWarning.Show(info?.Folder == MailFolderKind.Junk);
         SenderBar.Show(false);
+        _doubtful = false;
         ImagesBar.Show(false);
         AttachmentScroll.Show(false);
         if (info == null)
@@ -203,15 +207,34 @@ public partial class MailView : UserControl
                 _others = message.Cc.Count > 0;
             _fromMe = own.Contains(info.FromAddress);
             if ((info.Folder is MailFolderKind.Inbox or MailFolderKind.Trash || info.Folder.IsOwn())
-                && SenderCheck.Check(message, Store.GetContacts(), own, Store.GetSenderRule(info.FromAddress)) is { } warning)
-            {
-                SenderText.Text = warning.Text;
-                TrustButton.Show(warning.CanTrust);
-                SenderBar.Show(true);
-            }
+                && SenderCheck.Check(message, Store.GetContacts(), own, Store.GetSenderRule(info.FromAddress), Store.GetSafeDomains(),
+                    Store.GetAccounts().FirstOrDefault(a => a.Id == info.AccountId)?.Incoming.Host ?? "") is { } note)
+                ShowSender(note);
             Body.Show(message, allowImages: false);
         }
         UpdateLayoutMode();
+    }
+
+    private void ShowSender(SenderNote note)
+    {
+        _doubtful = note.Level >= SenderLevel.OtherBank;
+        var (title, icon, color, tint) = note.Level switch
+        {
+            SenderLevel.Confirmed => (Texts.Get("Sender_YourBank", note.Bank!), "shield-check", "Green", "GreenTint"),
+            SenderLevel.Unchecked => (Texts.Get("Sender_UncheckedTitle"), "info", "Soft", "Tint"),
+            SenderLevel.OtherBank => (Texts.Get("Sender_OtherBankTitle", note.Bank!), "triangle-alert", "Amber", "AmberTint"),
+            _ => (Texts.Get("Sender_Title"), "triangle-alert", "Red", "RedTint"),
+        };
+        SenderTitle.Text = title;
+        SenderText.Text = note.Text;
+        SenderIcon.Kind = icon;
+        SenderIcon.Foreground = (Brush)FindResource(color);
+        SenderBar.Background = (Brush)FindResource(tint);
+        TrustButton.Show(note.CanTrust);
+        _bank = note.Bank;
+        CustomerButton.Show(note.Level == SenderLevel.OtherBank);
+        BanksButton.Show(note is { Level: SenderLevel.False, Bank: not null } && !Store.GetSafeDomains().Any(d => d.IsBank));
+        SenderBar.Show(true);
     }
 
     private void OnSelect(object sender, SelectionChangedEventArgs e)
@@ -247,7 +270,7 @@ public partial class MailView : UserControl
         }
         var url = link.Target.AbsoluteUri;
         var target = link.Target.Host + "\n\n" + (url.Length > 200 ? url[..200] + " …" : url);
-        var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk || SenderBar.Visibility == Visibility.Visible;
+        var suspicious = link.IsMisleading || Folder == MailFolderKind.Junk || _doubtful;
         if (MessageWindow.Ask(Texts.Get("Link_Title"), Texts.Get(link.IsMisleading ? "Link_Misleading" : "Link_Text", target) + "\n\n" + Texts.Get("Link_Tip"),
                 Texts.Get(suspicious ? "Link_OpenAnyway" : "Link_Open"), suspicious))
             AppState.OpenPage(url);
@@ -367,6 +390,20 @@ public partial class MailView : UserControl
         Store.SetSenderRule(_open!.FromAddress, SenderRule.Trusted);
         ShowMessage(_open);
     }
+
+    private void OnCustomer(object sender, RoutedEventArgs e)
+    {
+        var id = _open!.Id;
+        if (SenderCheck.KnownBanks.FirstOrDefault(b => b.Name == _bank) is not { } bank
+            || !MessageWindow.Ask(Texts.Get("Bank_AddTitle"), Texts.Get("Bank_AddText", bank.Name), Texts.Get("Bank_AddYes")))
+            return;
+        Store.SaveSafeDomain(bank);
+        // Während der Frage kann der Abgleich die E-Mail entfernt haben.
+        if (_open?.Id == id)
+            ShowMessage(_open);
+    }
+
+    private void OnEnterBanks(object sender, RoutedEventArgs e) => _shell.ShowBanks();
 
     private void OnDelete(object sender, RoutedEventArgs e) => DeleteOpen();
 

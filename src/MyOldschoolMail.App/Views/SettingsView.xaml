@@ -75,6 +75,30 @@
                     </ItemsControl>
                 </StackPanel>
             </Border>
+            <Border x:Name="SafeCard" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Safe_Title}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{l:T Safe_Text}" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+                    <ItemsControl x:Name="Safe">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Content="{l:T Settings_Remove}" l:Ui.Icon="trash-2" Margin="10,0,0,0" Click="OnRemoveSafe"/>
+                                    <l:Icon Kind="{Binding Icon}" Width="28" Height="28" Margin="0,0,12,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Entry.Name}" FontSize="20" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Details}" FontSize="17" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel>
+                        <Button Content="{l:T Bank_Add}" l:Ui.Icon="landmark" Margin="0,0,12,10" Click="OnAddBank"/>
+                        <Button Content="{l:T Safe_Add}" l:Ui.Icon="plus" Margin="0,0,0,10" Click="OnAddSafe"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="{l:T Settings_Calendar}" Style="{StaticResource H2}"/>
