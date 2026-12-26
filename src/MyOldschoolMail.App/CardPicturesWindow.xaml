@@ -14,6 +14,14 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
             <StackPanel>
                 <TextBlock Text="{l:T CardPictures_Text}" FontSize="18" LineHeight="26" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <TextBlock Text="{l:T CardPictures_Suits}" Style="{StaticResource H2}"/>
+                <TextBlock Text="{l:T CardPictures_SuitsText}" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
+                <WrapPanel x:Name="SuitList"/>
+                <WrapPanel Margin="0,0,0,8">
+                    <Button x:Name="FrenchNames" l:Ui.Icon="pencil" Margin="0,0,12,10" Click="OnFrenchNames"/>
+                    <Button Content="{l:T CardPictures_UsualNames}" l:Ui.Icon="undo-2" Margin="0,0,0,10" Click="OnUsualNames"/>
+                </WrapPanel>
+                <TextBlock Text="{l:T CardPictures_Cards}" Style="{StaticResource H2}"/>
                 <WrapPanel x:Name="List" MaxWidth="660" HorizontalAlignment="Left"/>
             </StackPanel>
         </ScrollViewer>
