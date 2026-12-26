@@ -14,6 +14,7 @@ Registrierung heißen absichtlich weiter `myOldschoolMail`, damit vorhandene Ins
 ## Daten
 
 Alles liegt in einer SQLite-Datei: `%LOCALAPPDATA%\myOldschoolMail\mail.db`. E-Mails werden im Original gespeichert.
+In der Version aus dem Microsoft Store ist es `%USERPROFILE%\myOldSchoolMail`, siehe [store.md](store.md).
 Das Passwort ist mit dem Windows-Benutzerkonto verschlüsselt (DPAPI); auf einem anderen PC ist es neu einzugeben.
 Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüsselt.
 
@@ -85,7 +86,7 @@ Datumsangaben immer über `Texts.Date`.
 `Updater` sucht beim Start mit Velopack bei den GitHub-Releases nach einer neuen Version. Geladen und eingespielt wird erst nach
 „Jetzt aktualisieren“; ohne Internet oder ohne Installation geschieht nichts. Die Velopack-Kennung `MyArea.MyOldschoolMail`
 muss anders heißen als der Datenordner `myOldschoolMail`, weil das Deinstallieren `%LOCALAPPDATA%\<Kennung>` löscht.
-Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
+Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md). In der Version aus dem Microsoft Store ist das alles aus: [store.md](store.md).
 
 ## Sudoku
 

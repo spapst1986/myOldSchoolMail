@@ -28,7 +28,8 @@
                     <TextBlock Text="{l:T About_LiabilityTitle}" Style="{StaticResource H2}" Margin="0,14,0,4"/>
                     <TextBlock Text="{l:T About_Liability}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
                     <TextBlock Text="{l:T About_PrivacyTitle}" Style="{StaticResource H2}" Margin="0,14,0,4"/>
-                    <TextBlock Text="{l:T About_Privacy}" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="PrivacyText" FontSize="18" LineHeight="26" TextWrapping="Wrap"/>
+                    <Button Content="{l:T About_PrivacyMore}" l:Ui.Icon="external-link" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnPrivacy"/>
                 </StackPanel>
             </ScrollViewer>
             <TextBox x:Name="LicenseText" Visibility="Collapsed" IsReadOnly="True" FontSize="16" TextWrapping="Wrap"

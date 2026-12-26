@@ -20,11 +20,12 @@ public partial class App : Application
     private static void Main()
     {
         // Muss vor allem anderen stehen: Beim Installieren und Aktualisieren ruft Velopack das Programm kurz ohne Fenster auf.
-        VelopackApp.Build().SetAutoApplyOnStartup(false)
-            .OnAfterInstallFastCallback(_ => DefaultMailApp.OnInstalled())
-            .OnAfterUpdateFastCallback(_ => DefaultMailApp.OnInstalled())
-            .OnBeforeUninstallFastCallback(_ => DefaultMailApp.OnUninstall())
-            .Run();
+        if (!StorePackage.IsActive)
+            VelopackApp.Build().SetAutoApplyOnStartup(false)
+                .OnAfterInstallFastCallback(_ => DefaultMailApp.OnInstalled())
+                .OnAfterUpdateFastCallback(_ => DefaultMailApp.OnInstalled())
+                .OnBeforeUninstallFastCallback(_ => DefaultMailApp.OnUninstall())
+                .Run();
         var app = new App();
         app.InitializeComponent();
         app.Run();
@@ -38,9 +39,8 @@ public partial class App : Application
         // --daten <Ordner>: andere Daten verwenden, z. B. zum Ausprobieren. Nur das gilt auch nach einem Neustart.
         _args = e.Args is ["--daten", _, ..] ? e.Args[..2] : [];
         var link = e.Args.Skip(_args.Length).FirstOrDefault(a => MailtoLink.Parse(a) != null);
-        var folder = _args is [_, var custom]
-            ? Path.GetFullPath(custom)
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "myOldschoolMail");
+        var usual = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "myOldschoolMail");
+        var folder = _args is [_, var custom] ? Path.GetFullPath(custom) : StorePackage.IsActive ? StorePackage.DataFolder : usual;
 
         // Ein zweiter Doppelklick holt das offene Fenster nach vorne.
         var name = "myOldschoolMail-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
@@ -71,6 +71,8 @@ public partial class App : Application
         AppState state;
         try
         {
+            if (folder == StorePackage.DataFolder)
+                StorePackage.TakeOver(usual);
             state = new AppState(folder);
         }
         catch (Exception ex)

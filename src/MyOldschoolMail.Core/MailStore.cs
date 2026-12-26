@@ -631,9 +631,22 @@ public sealed class MailStore
     public void CopyTo(string targetPath)
     {
         using var con = Open();
+        Copy(con, targetPath);
+    }
+
+    /// <summary>Wie <see cref="CopyTo"/>, ohne an der fremden Datei etwas zu ändern. Sie darf gerade in Verwendung sein.</summary>
+    public static void CopyFile(string sourcePath, string targetPath)
+    {
+        using var con = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = sourcePath, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
+        con.Open();
+        Copy(con, targetPath);
+    }
+
+    private static void Copy(SqliteConnection source, string targetPath)
+    {
         using var target = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = targetPath, Pooling = false }.ToString());
         target.Open();
-        con.BackupDatabase(target);
+        source.BackupDatabase(target);
         Exec(target, "PRAGMA journal_mode=DELETE");
     }
 

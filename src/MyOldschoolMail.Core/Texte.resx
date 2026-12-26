@@ -277,7 +277,10 @@ Dafür muss bei Apple die Zwei-Faktor-Anmeldung eingeschaltet sein.</value></dat
   <data name="About_LiabilityTitle" xml:space="preserve"><value>Haftungsausschluss</value></data>
   <data name="About_Liability" xml:space="preserve"><value>Das Programm wird kostenlos und ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung, zum Beispiel für verlorene E-Mails. Die Warnungen vor falschen Absendern helfen, erkennen aber nicht jeden Betrug. Bitte sichern Sie Ihre Daten regelmäßig.</value></data>
   <data name="About_PrivacyTitle" xml:space="preserve"><value>Datenschutz</value></data>
-  <data name="About_Privacy" xml:space="preserve"><value>Ihre E-Mails liegen auf diesem Computer und bei Ihrem E-Mail-Anbieter. Der Herausgeber bekommt keine Daten. Bei weniger bekannten Anbietern fragt das Programm beim Einrichten Mozilla nach den Servereinstellungen und nennt dabei nur den Teil Ihrer Adresse nach dem @. Beim Start schaut es bei GitHub nach, ob es eine neue Version gibt; dabei wird wie bei jeder Internetseite Ihre Internetadresse (IP) übertragen, sonst nichts über Sie.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Ihre E-Mails liegen auf diesem Computer und bei Ihrem E-Mail-Anbieter. Der Herausgeber bekommt keine Daten. Bei weniger bekannten Anbietern fragt das Programm beim Einrichten Mozilla nach den Servereinstellungen und nennt dabei nur den Teil Ihrer Adresse nach dem @.</value></data>
+  <data name="About_PrivacyUpdates" xml:space="preserve"><value>Beim Start schaut es bei GitHub nach, ob es eine neue Version gibt; dabei wird wie bei jeder Internetseite Ihre Internetadresse (IP) übertragen, sonst nichts über Sie.</value></data>
+  <data name="About_PrivacyStore" xml:space="preserve"><value>Neue Versionen kommen automatisch über den Microsoft Store.</value></data>
+  <data name="About_PrivacyMore" xml:space="preserve"><value>Datenschutzerklärung lesen</value></data>
   <data name="Report_Title" xml:space="preserve"><value>Fehler melden</value></data>
   <data name="Report_What" xml:space="preserve"><value>Was ist passiert?</value></data>
   <data name="Report_Screenshot" xml:space="preserve"><value>Bildschirmfoto beilegen</value></data>

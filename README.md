@@ -52,7 +52,8 @@ tools/release.sh publish
 ```
 
 Mit `myOldschoolMail.exe --daten C:\Test` läuft das Programm mit einem eigenen Datenordner.
-Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
+Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md),
+im Microsoft Store: [docs/store.md](docs/store.md).
 
 ## Fehler melden
 
@@ -62,5 +63,5 @@ Meldungen sind öffentlich: bitte keine Passwörter und keine privaten E-Mails.
 ## Lizenz und Haftung
 
 [MIT-Lizenz](LICENSE), © 2026 MyArea.at. Lizenzen der verwendeten Bausteine: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-Das Programm wird ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung.
+[Datenschutzerklärung](docs/datenschutz.md). Das Programm wird ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung.
 Die Warnungen vor falschen Absendern erkennen nicht jeden Betrug.
