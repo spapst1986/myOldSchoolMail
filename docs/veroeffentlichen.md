@@ -18,4 +18,5 @@ Umgebungsvariable `MOSM_UPDATES` auf den Ordner setzen und das Programm starten.
 ## Signieren
 
 Das Installationsprogramm ist nicht signiert, deshalb warnt Windows beim Herunterladen. Ein Zertifikat kostet Geld; `vpk pack`
-kann damit umgehen, sobald eines da ist: <https://docs.velopack.io/packaging/signing>.
+kann damit umgehen, sobald eines da ist: <https://docs.velopack.io/packaging/signing>. Im Microsoft Store gibt es diese Warnung nicht:
+[store.md](store.md).

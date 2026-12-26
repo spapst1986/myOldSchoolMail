@@ -298,7 +298,10 @@ Two-factor authentication must be switched on at Apple for this.</value></data>
   <data name="About_LiabilityTitle" xml:space="preserve"><value>Disclaimer</value></data>
   <data name="About_Liability" xml:space="preserve"><value>The program is offered free of charge and without warranty. As far as the law allows, the publisher is not liable for damage caused by its use, for example lost emails. The warnings about false senders help, but they do not detect every fraud. Please back up your data regularly.</value></data>
   <data name="About_PrivacyTitle" xml:space="preserve"><value>Privacy</value></data>
-  <data name="About_Privacy" xml:space="preserve"><value>Your emails are kept on this computer and at your email provider. The publisher receives no data. For less common providers, the program asks Mozilla for the server settings during setup and only passes on the part of your address after the @. When it starts, it asks GitHub whether there is a new version; as with any website, your internet address (IP) is transmitted, but nothing else about you.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Your emails are kept on this computer and at your email provider. The publisher receives no data. For less common providers, the program asks Mozilla for the server settings during setup and only passes on the part of your address after the @.</value></data>
+  <data name="About_PrivacyUpdates" xml:space="preserve"><value>When it starts, it asks GitHub whether there is a new version; as with any website, your internet address (IP) is transmitted, but nothing else about you.</value></data>
+  <data name="About_PrivacyStore" xml:space="preserve"><value>New versions arrive automatically through the Microsoft Store.</value></data>
+  <data name="About_PrivacyMore" xml:space="preserve"><value>Read the privacy policy</value></data>
   <data name="Report_Title" xml:space="preserve"><value>Report problem</value></data>
   <data name="Report_What" xml:space="preserve"><value>What happened?</value></data>
   <data name="Report_Screenshot" xml:space="preserve"><value>Include a screenshot</value></data>

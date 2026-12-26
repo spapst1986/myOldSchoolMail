@@ -47,5 +47,5 @@ tools/release.sh publish
 ## Licence and liability
 
 [MIT License](LICENSE), © 2026 MyArea.at. Licences of the components used: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-The program is offered without warranty. As far as the law allows, the publisher is not liable for damage caused by its use.
+[Privacy policy](docs/datenschutz.md#privacy-policy-for-myoldschoolmail). The program is offered without warranty. As far as the law allows, the publisher is not liable for damage caused by its use.
 The warnings about false senders do not detect every fraud.
