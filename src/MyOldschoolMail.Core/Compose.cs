@@ -13,12 +13,19 @@ public sealed record Draft
     public string Cc { get; init; } = "";
     public string Subject { get; init; } = "";
     public string Body { get; init; } = "";
+
+    /// <summary>Derselbe Text mit Formatierung und Bildern; null, wenn es keine gibt. Dann geht eine reine Text-E-Mail hinaus.</summary>
+    public RichText? Rich { get; init; }
+
     public IReadOnlyList<Attachment> Attachments { get; init; } = [];
     public string? InReplyTo { get; init; }
     public IReadOnlyList<string> References { get; init; } = [];
 
     /// <summary>Zeile im Ordner Entwürfe, aus der weitergeschrieben wird.</summary>
     public long DraftRowId { get; init; }
+
+    /// <summary>Anhänge und Bilder im Text zusammen.</summary>
+    public long Size => Attachments.Sum(a => (long)a.Data.Length) + (Rich?.Images.Sum(i => (long)i.File.Data.Length) ?? 0);
 
     public bool IsEmpty => string.IsNullOrWhiteSpace(To + Cc + Subject + Body) && Attachments.Count == 0;
 }
@@ -91,6 +98,9 @@ public sealed class MailComposer(MailStore store)
     public Draft OpenDraft(long rowId)
     {
         var (info, m) = Load(rowId);
+        var rich = m.HtmlBody is { } html ? RichText.FromHtml(html, id => Embedded(m, id)) : null;
+        // Bilder, die nicht im Text gelandet sind, bleiben als Anhang erhalten.
+        var shown = rich?.Images.Select(i => i.File.Data).ToList() ?? [];
         return new Draft
         {
             AccountId = info.AccountId,
@@ -99,7 +109,8 @@ public sealed class MailComposer(MailStore store)
             Subject = m.Subject ?? "",
             // Entwürfe anderer Programme gibt es manchmal nur als HTML.
             Body = m.TextBody?.Replace("\r\n", "\n") ?? MessageText.PlainText(m),
-            Attachments = [.. Read(m, includeInline: m.HtmlBody != null)],
+            Rich = rich is { IsPlain: false } ? rich : null,
+            Attachments = [.. Read(m, includeInline: m.HtmlBody != null).Where(a => !shown.Any(s => s.AsSpan().SequenceEqual(a.Data)))],
             InReplyTo = m.InReplyTo,
             References = [.. m.References],
             DraftRowId = rowId,
@@ -116,6 +127,10 @@ public sealed class MailComposer(MailStore store)
             parts = parts.Union(m.BodyParts.OfType<MimePart>().Where(p => p.ContentType.IsMimeType("image", "*")));
         return parts.Select(p => new Attachment(MessageText.AttachmentName(p), p.ContentType.MimeType, MessageText.Content(p)));
     }
+
+    private static Attachment? Embedded(MimeMessage m, string contentId) =>
+        m.BodyParts.OfType<MimePart>().FirstOrDefault(p => p.ContentId == contentId && p.ContentType.IsMimeType("image", "*")) is { } p
+            ? new Attachment(MessageText.AttachmentName(p), p.ContentType.MimeType, MessageText.Content(p)) : null;
 
     private static string Prefix(string prefix, string[] existing, string? subject)
     {
@@ -200,11 +215,20 @@ public sealed class MailComposer(MailStore store)
             m.InReplyTo = d.InReplyTo;
         m.References.AddRange(d.References);
         var builder = new BodyBuilder { TextBody = d.Body.Replace("\r\n", "\n").Replace("\n", "\r\n") };
+        if (d.Rich is { } rich)
+        {
+            builder.HtmlBody = rich.ToHtml().Replace("\n", "\r\n");
+            foreach (var image in rich.Images)
+                builder.LinkedResources.Add(image.File.Name, image.File.Data, TypeOf(image.File)).ContentId = image.ContentId;
+        }
         foreach (var a in d.Attachments)
-            builder.Attachments.Add(a.Name, a.Data, ContentType.TryParse(a.ContentType, out var type) ? type : new ContentType("application", "octet-stream"));
+            builder.Attachments.Add(a.Name, a.Data, TypeOf(a));
         m.Body = builder.ToMessageBody();
         return m;
     }
+
+    private static ContentType TypeOf(Attachment a) =>
+        ContentType.TryParse(a.ContentType, out var type) ? type : new ContentType("application", "octet-stream");
 
     private static byte[] Bytes(MimeMessage m)
     {

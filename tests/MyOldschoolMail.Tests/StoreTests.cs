@@ -200,6 +200,13 @@ public sealed class StoreTests : IDisposable
         Add("Eben erst gekommen");
         var target = Path.Combine(_t.Folder, "neu", "mail.db");
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        // Hält die Datei wirklich in Verwendung. Sonst schließt ReleaseFile eines gleichzeitig laufenden Tests alle Verbindungen,
+        // und SQLite schreibt dabei selbst in die Datei.
+        using var inUse = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = Store.DatabasePath, Pooling = false }.ToString());
+        inUse.Open();
+        using var command = inUse.CreateCommand();
+        command.CommandText = "SELECT count(*) FROM messages";
+        command.ExecuteScalar();
         var before = File.ReadAllBytes(Store.DatabasePath);
         MailStore.CopyFile(Store.DatabasePath, target);
         Assert.Equal(before, File.ReadAllBytes(Store.DatabasePath));

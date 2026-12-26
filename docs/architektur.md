@@ -49,6 +49,18 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
 
+## Schreiben mit Format und Bildern
+
+- `RichText` (Core) kennt nur, was der Editor anbietet: fett, kursiv, unterstrichen, vier Größen, vier Farben, Aufzählung, Bilder. Es
+  schreibt und liest das HTML; fremde Entwürfe und Text aus Word werden darauf vereinfacht. Neue Formate gehören zuerst dorthin.
+- Ohne Format geht weiter eine reine Text-E-Mail hinaus (`Draft.Rich` ist dann null), sonst Text und HTML zusammen. Bilder hängen als
+  eingebettete Teile (`cid:`) daran.
+- `MailEditor` ist ein `RichTextBox`, der Einfügen selbst übernimmt und Tastenkürzel für nicht unterstützte Formate sperrt. Bilder zeigt er
+  über einen Ressourcen-Verweis und eine Kennung im `Tag`, sonst wären sie nach „Rückgängig“ weg.
+- `Pictures` verkleinert auf 1600 Bildpunkte und dreht Handyfotos nach `JpegOrientation`. Ein Anhang bleibt dagegen immer das Original.
+- Antworten und Weiterleiten zitieren weiterhin nur Text; Bilder der ursprünglichen E-Mail kommen beim Weiterleiten als Anhang mit.
+- Unter Wine fehlen die Aufzählungspunkte im Schreibfeld, weil WPF sie mit der Windows-Schrift „Wingdings“ zeichnet.
+
 ## Spam und falsche Absender
 
 - Tabelle `senders`: gesperrte und ausdrücklich bekannte Adressen. E-Mails gesperrter Absender verschiebt der Abgleich gleich
