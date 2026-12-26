@@ -109,7 +109,8 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
 - Die Kartenbilder sind eigene Zeichnungen aus `tools/make-cards.py`, das `Cards.xaml` erzeugt. `CardFace` setzt die Karten zusammen.
   Vom überlieferten doppeldeutschen Blatt stammen nur die Themen (Wilhelm Tell, Jahreszeiten). Bilder käuflicher Karten gehören
   weder ins Programm noch ins Repo, auch nicht als Vorlage.
-- Eigene Kartenbilder des Benutzers (`CardPictures`) liegen verkleinert in den Einstellungen und damit in der Sicherung.
+- Eigene Bilder des Benutzers für Karten und Farbzeichen (`CardPictures`) liegen verkleinert in den Einstellungen und damit in der
+  Sicherung, ebenso seine Namen für die vier Farben, je Blatt getrennt. Die Namen der Mitspieler stehen in `SchnapsenOptions`.
 
 ## Fehler melden
 

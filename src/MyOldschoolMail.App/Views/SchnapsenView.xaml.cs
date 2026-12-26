@@ -127,6 +127,26 @@ public partial class SchnapsenView : UserControl
         HelpBids.Show(r.Players > 2);
         HelpText.Text = r.Players switch { 2 => Texts.Get("Schnapsen_Help2", CardFace.RankName(Cards.Ober, Deck)), 3 => Texts.Get("Schnapsen_Help3"), _ => Texts.Get("Schnapsen_Help4") };
         _ai = new SchnapsenAi(new Random(), _options.Level);
+        for (var i = 0; i < NameBoxes.Length; i++)
+        {
+            NameBoxes[i].Show(i < r.Players - 1);
+            if (!NameBoxes[i].IsKeyboardFocused)
+                NameBoxes[i].Text = NameOf(i + 1);
+        }
+    }
+
+    private TextBox[] NameBoxes => [Name1Box, Name2Box, Name3Box];
+
+    private void OnName(object sender, TextChangedEventArgs e)
+    {
+        // Beim Füllen der Seite ist noch nichts geändert.
+        var index = Array.IndexOf(NameBoxes, sender);
+        var name = ((TextBox)sender).Text.Trim();
+        if (index < 0 || name == NameOf(index + 1))
+            return;
+        var names = (string[])_options.Names.Clone();
+        names[index] = name == UsualNameOf(index + 1) ? "" : name;
+        State.Schnapsen = _options = _options with { Names = names };
     }
 
     private void OnOption(object sender, RoutedEventArgs e)
@@ -140,6 +160,7 @@ public partial class SchnapsenView : UserControl
             Level = On(EasyBox) ? SchnapsenLevel.Easy : On(MediumBox) ? SchnapsenLevel.Medium : SchnapsenLevel.Hard,
             WaitAfterTrick = On(WaitBox),
             SeeFirstTrick = On(FirstTrickBox),
+            Names = _options.Names,
             Rules = new()
             {
                 Players = On(Players2) ? 2 : On(Players3) ? 3 : 4,
@@ -268,7 +289,9 @@ public partial class SchnapsenView : UserControl
 
     // ---- Anzeige ----
 
-    private static string NameOf(int player) => player switch
+    private string NameOf(int player) => player > 0 && _options.Names[player - 1] is { Length: > 0 } own ? own : UsualNameOf(player);
+
+    private static string UsualNameOf(int player) => player switch
     {
         1 => Texts.Get("Schnapsen_Name1"),
         2 => Texts.Get("Schnapsen_Name2"),
@@ -290,7 +313,8 @@ public partial class SchnapsenView : UserControl
         _ => Texts.Get("Schnapsen_Contract0"),
     };
 
-    private string PartyName(int party) => _game!.Players == 4 ? Texts.Get(party == 0 ? "Schnapsen_ScoreTeam" : "Schnapsen_ScoreOthers")
+    private string PartyName(int party) => _game!.Players == 4
+        ? party == 0 ? Texts.Get("Schnapsen_ScoreTeam", NameOf(2)) : Texts.Get("Schnapsen_ScoreOthers", NameOf(1), NameOf(3))
         : party == 0 ? Texts.Get("Schnapsen_ScoreYou") : NameOf(party);
 
     private void Refresh()
@@ -298,6 +322,7 @@ public partial class SchnapsenView : UserControl
         var game = _game!;
         var hand = game.Hand;
         ScorePanel.Children.Clear();
+        ScorePanel.Children.Add(new TextBlock { Text = Texts.Get("Schnapsen_Match"), FontSize = 18, Margin = new(0, 0, 10, 0) });
         for (var party = 0; party < game.Scores.Length; party++)
             ScorePanel.Children.Add(new TextBlock { Text = Texts.Get("Schnapsen_Score", PartyName(party), game.Scores[party]), FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new(0, 0, 18, 0) });
 
@@ -308,10 +333,11 @@ public partial class SchnapsenView : UserControl
         var noTrump = game.Phase > SchnapsenPhase.Bid && game.Contract is Contract.Bettler or Contract.Gang or Contract.Zehnergang or Contract.Farbenring;
         TrumpText.Text = game.Trump < 0 ? "" : Texts.Get(noTrump ? "Schnapsen_NoTrump" : "Schnapsen_Trump");
         TrumpImage.Show(game.Trump >= 0 && !noTrump);
+        TrumpName.Show(game.Trump >= 0 && !noTrump);
         if (game.Trump >= 0)
         {
-            TrumpImage.Source = new DrawingImage((Drawing)FindResource(CardFace.SuitKey(game.Trump, German)));
-            AutomationProperties.SetName(TrumpImage, CardFace.SuitName(game.Trump, German));
+            TrumpImage.Source = CardFace.SuitImage(game.Trump, German);
+            TrumpName.Text = CardFace.SuitName(game.Trump, German);
         }
         var counts = game.Contract is Contract.Normal or Contract.Schnapser or Contract.Kontraschnapser;
         EyesText.Text = hand != null && counts ? Texts.Get("Schnapsen_Eyes", hand.Points[hand.Side(0)]) : "";
@@ -559,7 +585,7 @@ public partial class SchnapsenView : UserControl
                 {
                     var button = (Button)AskButtons.Children[s];
                     var content = new StackPanel { Orientation = Orientation.Horizontal };
-                    content.Children.Add(new Image { Source = new DrawingImage((Drawing)FindResource(CardFace.SuitKey(s, German))), Width = 34, Height = 34, Margin = new(0, 0, 10, 0) });
+                    content.Children.Add(new Image { Source = CardFace.SuitImage(s, German), Width = 34, Height = 34, Margin = new(0, 0, 10, 0) });
                     content.Children.Add(new TextBlock { Text = CardFace.SuitName(s, German), VerticalAlignment = VerticalAlignment.Center });
                     AutomationProperties.SetName(button, CardFace.SuitName(s, German));
                     button.Content = content;

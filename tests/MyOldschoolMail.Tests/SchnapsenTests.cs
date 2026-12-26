@@ -77,7 +77,16 @@ public sealed class SchnapsenTests : IDisposable
         Assert.Equal(Cards.Of(suit, rank), CardFileName.Parse(file, german));
 
     [Theory]
+    [InlineData("Herz.png", true, 2)]
+    [InlineData("Farbe-Laub.jpg", true, 1)]
+    [InlineData("schellen_symbol.png", true, 3)]
+    [InlineData("Karo.gif", false, 3)]
+    public void Suit_symbol_is_recognised_by_file_name(string file, bool german, int suit) =>
+        Assert.Equal(CardFileName.Suits + suit, CardFileName.Parse(file, german));
+
+    [Theory]
     [InlineData("Herz 7.jpg")]
+    [InlineData("Herz Rückseite.jpg")]
     [InlineData("Rückseite.jpg")]
     [InlineData("Herz und Laub Ass.jpg")]
     [InlineData("Urlaub 2020.jpg")]
@@ -88,6 +97,21 @@ public sealed class SchnapsenTests : IDisposable
     [InlineData(false, "Herz König.jpg", "Pik Dame.jpg")]
     public void The_deck_is_recognised_by_file_names(bool german, params string[] files) =>
         Assert.Equal(german, CardFileName.IsGerman(files, !german));
+
+    [Fact]
+    public void Own_suit_names_are_recognised_and_keep_the_chosen_deck()
+    {
+        string[] own = ["Kreuz", "Pik", "Herz", "Karo"], usual = ["Treff", "Pik", "Herz", "Karo"], files = ["Kreuz König.jpg", "Pik Dame.jpg", "Karo Ass.jpg"];
+        IReadOnlyList<string> Names(bool german) => german ? own : usual;
+        Assert.Equal(C(Eichel, Cards.King), CardFileName.Parse(files[0], true, own));
+        Assert.Equal(CardFileName.Suits + Laub, CardFileName.Parse("Grün.png", true, ["Eichel", "Grün", "Herz", "Schellen"]));
+        Assert.Null(CardFileName.Parse(files[0], true));
+        Assert.True(CardFileName.IsGerman(files, true, Names));
+        Assert.False(CardFileName.IsGerman(files, false, Names));
+        // Ohne eigene Namen sind es französische Karten.
+        Assert.False(CardFileName.IsGerman(files, true));
+        Assert.True(CardFileName.IsGerman(["Laub König.jpg", "Schellen Dame.jpg"], false, Names));
+    }
 
     [Fact]
     public void Hearts_alone_leave_the_chosen_deck() => Assert.False(CardFileName.IsGerman(["Herz König.jpg"], false));
@@ -165,6 +189,14 @@ public sealed class SchnapsenTests : IDisposable
         h.Close();
         Play(h, C(Eichel, Cards.Unter), C(Eichel, Cards.Ace));
         Assert.Equal((Hand(C(Laub, Cards.Ace)), 2), (h.Hands[1], h.TalonLeft));
+    }
+
+    [Fact]
+    public void Player_names_are_saved_and_missing_in_older_settings()
+    {
+        Assert.Equal(["Mimi", "", "Karl"], SchnapsenOptions.Load(new SchnapsenOptions { Names = ["Mimi", "", "Karl"] }.Save()).Names);
+        Assert.Equal(["", "", ""], SchnapsenOptions.Load("{\"Level\":2}").Names);
+        Assert.Equal(["", "", ""], SchnapsenOptions.Load("{\"Names\":[\"Mimi\"]}").Names);
     }
 
     [Fact]
@@ -387,11 +419,11 @@ public sealed class SchnapsenTests : IDisposable
     public void Options_survive_and_damaged_ones_fall_back()
     {
         var options = new SchnapsenOptions { GermanCards = false, WaitAfterTrick = true, Level = SchnapsenLevel.Hard, Rules = new() { Players = 3, BettlerPoints = 5 } };
-        Assert.Equal(options, SchnapsenOptions.Load(options.Save()));
+        Assert.Equivalent(options, SchnapsenOptions.Load(options.Save()), strict: true);
         Assert.Equal(CardDeck.French, options.Deck);
         Assert.Equal(CardDeck.German, SchnapsenOptions.Load("""{"Rules":{"Players":2},"GermanCards":true}""").Deck);
         Assert.Equal(CardDeck.GermanOberUnter, SchnapsenOptions.Load(new SchnapsenOptions { OberAndUnter = true }.Save()).Deck);
-        Assert.Equal(new SchnapsenOptions(), SchnapsenOptions.Load("{\"Rules\":{\"Players\":9}}"));
-        Assert.Equal(new SchnapsenOptions(), SchnapsenOptions.Load("x"));
+        Assert.Equivalent(new SchnapsenOptions(), SchnapsenOptions.Load("{\"Rules\":{\"Players\":9}}"), strict: true);
+        Assert.Equivalent(new SchnapsenOptions(), SchnapsenOptions.Load("x"), strict: true);
     }
 }

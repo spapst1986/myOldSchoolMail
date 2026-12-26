@@ -410,6 +410,8 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_Help4" xml:space="preserve"><value>You and the partner opposite play against the other two. The player to the left of the dealer chooses trumps after three cards. Then everyone can announce a higher game. The first side to reach 24 points wins.</value></data>
   <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): 66 card points with the first three tricks, or four with three players. Gang (9): all tricks without trumps. Bauernschnapser (12): all tricks with trumps. Kontraschnapser (12) and Kontrabauernschnapser (24) are announced by the opponents of the player who chose trumps. The declarer must take these tricks alone.</value></data>
   <data name="Schnapsen_Replace" xml:space="preserve"><value>“New game” discards the game you have started.</value></data>
+  <data name="Schnapsen_Names" xml:space="preserve"><value>What are the other players called?</value></data>
+  <data name="Schnapsen_NamesText" xml:space="preserve"><value>With four players, the second one is your partner. An empty box gets the usual name back.</value></data>
   <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
   <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
   <data name="Schnapsen_Name3" xml:space="preserve"><value>Hilde</value></data>
@@ -450,8 +452,8 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_Eyes" xml:space="preserve"><value>Your card points: {0}</value></data>
   <data name="Schnapsen_Score" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Schnapsen_ScoreYou" xml:space="preserve"><value>You</value></data>
-  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>You and Franz</value></data>
-  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>Rosi and Hilde</value></data>
+  <data name="Schnapsen_ScoreTeam" xml:space="preserve"><value>You and {0}</value></data>
+  <data name="Schnapsen_ScoreOthers" xml:space="preserve"><value>{0} and {1}</value></data>
   <data name="Schnapsen_YourTurn" xml:space="preserve"><value>It is your turn.</value></data>
   <data name="Schnapsen_YourLead" xml:space="preserve"><value>You lead.</value></data>
   <data name="Schnapsen_Thinking" xml:space="preserve"><value>{0} is thinking …</value></data>
@@ -475,8 +477,8 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_Continue" xml:space="preserve"><value>Continue</value></data>
   <data name="Schnapsen_HandWon" xml:space="preserve"><value>You won!</value></data>
   <data name="Schnapsen_HandLost" xml:space="preserve"><value>You lost</value></data>
-  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} points for {1}.</value></data>
-  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 point for {0}.</value></data>
+  <data name="Schnapsen_HandPoints" xml:space="preserve"><value>{0} match points for {1}.</value></data>
+  <data name="Schnapsen_HandPoint" xml:space="preserve"><value>1 match point for {0}.</value></data>
   <data name="Schnapsen_NextHand" xml:space="preserve"><value>Next hand</value></data>
   <data name="Schnapsen_GameWon" xml:space="preserve"><value>Well done, you won the game!</value></data>
   <data name="Schnapsen_GameLost" xml:space="preserve"><value>You lost the game</value></data>
@@ -542,8 +544,17 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Card_schellen_0" xml:space="preserve"><value>Itel Reding</value></data>
   <data name="Card_schellen_1" xml:space="preserve"><value>W. Stauffacher</value></data>
   <data name="Card_schellen_4" xml:space="preserve"><value>Summer</value></data>
-  <data name="CardPictures_Open" xml:space="preserve"><value>Your own card pictures …</value></data>
-  <data name="CardPictures_Title" xml:space="preserve"><value>Your own card pictures</value></data>
+  <data name="Schnapsen_Match" xml:space="preserve"><value>Match:</value></data>
+  <data name="CardPictures_Suits" xml:space="preserve"><value>Suit symbols</value></data>
+  <data name="CardPictures_Cards" xml:space="preserve"><value>Cards</value></data>
+  <data name="CardPictures_FoundSuits" xml:space="preserve"><value>{0} of 4 suit symbols got a picture.</value></data>
+  <data name="Schnapsen_SuitC0" xml:space="preserve"><value>Clubs</value></data>
+  <data name="CardPictures_SuitsText" xml:space="preserve"><value>Click a symbol to choose a picture of your own. Next to it you can enter what you call the suit.</value></data>
+  <data name="CardPictures_SuitPicture" xml:space="preserve"><value>Picture for {0}</value></data>
+  <data name="CardPictures_SuitName" xml:space="preserve"><value>Name for {0}</value></data>
+  <data name="CardPictures_UsualNames" xml:space="preserve"><value>Usual names</value></data>
+  <data name="CardPictures_Open" xml:space="preserve"><value>Your own pictures and names …</value></data>
+  <data name="CardPictures_Title" xml:space="preserve"><value>Your own pictures and names</value></data>
   <data name="CardPictures_Text" xml:space="preserve"><value>Click a card and choose a picture for it. For a whole folder, the program recognises the cards by their file names, for example “Hearts King.jpg”. The pictures stay on this computer.</value></data>
   <data name="CardPictures_Folder" xml:space="preserve"><value>Pictures from a folder</value></data>
   <data name="CardPictures_Clear" xml:space="preserve"><value>Remove own pictures</value></data>
