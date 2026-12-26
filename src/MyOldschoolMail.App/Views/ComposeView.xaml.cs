@@ -2,6 +2,9 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using MimeKit;
 using MyOldschoolMail.Core;
@@ -34,8 +37,9 @@ public partial class ComposeView : UserControl
         ToBox.Text = draft.To;
         CcBox.Text = draft.Cc;
         SubjectBox.Text = draft.Subject;
-        BodyBox.Text = draft.Body.Replace("\n", "\r\n");
         _files = new(draft.Attachments.Select(a => new AttachedFile(a)));
+        BodyBox.ImageRejected += image => _files.Add(new(image));
+        BodyBox.Load(draft.Rich ?? RichText.FromPlain(draft.Body));
         AttachmentList.ItemsSource = _files;
         ShowCc(draft.Cc != "");
         // Was beim Öffnen dasteht, ist noch nichts Geschriebenes.
@@ -47,22 +51,27 @@ public partial class ComposeView : UserControl
             else
             {
                 BodyBox.Focus();
-                BodyBox.CaretIndex = 0;
+                BodyBox.CaretPosition = BodyBox.Document.ContentStart;
             }
         };
     }
 
-    private Draft Current() => (_start ?? new Draft()) with
+    private Draft Current()
     {
-        AccountId = ((Account)FromBox.SelectedItem).Id,
-        To = ToBox.Text,
-        Cc = CcBox.Text,
-        Subject = SubjectBox.Text,
-        Body = BodyBox.Text.Replace("\r\n", "\n"),
-        Attachments = [.. _files.Select(f => f.File)],
-    };
+        var text = BodyBox.Read();
+        return (_start ?? new Draft()) with
+        {
+            AccountId = ((Account)FromBox.SelectedItem).Id,
+            To = ToBox.Text,
+            Cc = CcBox.Text,
+            Subject = SubjectBox.Text,
+            Body = text.ToPlain(),
+            Rich = text.IsPlain ? null : text,
+            Attachments = [.. _files.Select(f => f.File)],
+        };
+    }
 
-    private static bool SameContent(Draft a, Draft b) => a.To == b.To && a.Cc == b.Cc && a.Subject == b.Subject && a.Body == b.Body
+    private static bool SameContent(Draft a, Draft b) => a.To == b.To && a.Cc == b.Cc && a.Subject == b.Subject && a.Body == b.Body && a.Rich?.ToHtml() == b.Rich?.ToHtml()
         && a.AccountId == b.AccountId && a.Attachments.SequenceEqual(b.Attachments);
 
     /// <summary>Beim Verlassen geht nichts verloren: Angefangenes landet ohne Rückfrage in den Entwürfen.</summary>
@@ -132,13 +141,8 @@ public partial class ComposeView : UserControl
         if (dialog.ShowDialog(_shell) != true)
             return;
         // Erst die Größe prüfen: ein Video von mehreren Gigabyte soll nicht in den Speicher geladen werden.
-        var size = _files.Sum(f => (long)f.File.Data.Length) + dialog.FileNames.Sum(f => new FileInfo(f).Length);
-        if (size > MailComposer.MaxAttachmentBytes)
-        {
-            MessageWindow.Show(Texts.Get("Problem_Title"),
-                Texts.Get("Compose_TooLarge", Ui.Size(size), Ui.Size(MailComposer.MaxAttachmentBytes)), "triangle-alert");
+        if (TooLarge(Current().Size + dialog.FileNames.Sum(f => new FileInfo(f).Length), "Problem_Title"))
             return;
-        }
         try
         {
             foreach (var path in dialog.FileNames)
@@ -150,8 +154,84 @@ public partial class ComposeView : UserControl
         }
     }
 
+    private static bool TooLarge(long size, string title)
+    {
+        if (size <= MailComposer.MaxAttachmentBytes)
+            return false;
+        MessageWindow.Show(Texts.Get(title), Texts.Get("Compose_TooLarge", Ui.Size(size), Ui.Size(MailComposer.MaxAttachmentBytes)), "triangle-alert");
+        return true;
+    }
+
     private void OnRemoveAttachment(object sender, RoutedEventArgs e) =>
         _files.Remove((AttachedFile)((FrameworkElement)sender).DataContext);
+
+    // ---- Formatieren ----
+
+    private void OnBodySelection(object sender, RoutedEventArgs e)
+    {
+        var text = BodyBox.Selection;
+        BoldButton.IsChecked = text.GetPropertyValue(TextElement.FontWeightProperty) is FontWeight weight && weight.ToOpenTypeWeight() >= 600;
+        ItalicButton.IsChecked = text.GetPropertyValue(TextElement.FontStyleProperty) is FontStyle style && style != FontStyles.Normal;
+        UnderlineButton.IsChecked = text.GetPropertyValue(Inline.TextDecorationsProperty) is TextDecorationCollection { Count: > 0 };
+        ListButton.IsChecked = text.Start.Paragraph?.Parent is ListItem;
+        var isImage = BodyBox.SelectedImage != null;
+        // Verdeckt statt entfernt, damit der Text beim Umschalten nicht springt.
+        FormatBar.Visibility = isImage ? Visibility.Hidden : Visibility.Visible;
+        ImageBar.Show(isImage);
+    }
+
+    /// <summary>
+    /// Zuerst zurück in den Text: Ein Format ohne markierten Text gilt für das, was man als Nächstes tippt, und ginge beim Wechsel verloren.
+    /// </summary>
+    private void Apply(Action format)
+    {
+        BodyBox.Focus();
+        format();
+        OnBodySelection(BodyBox, new RoutedEventArgs());
+    }
+
+    private void OnBold(object sender, RoutedEventArgs e) => Apply(() => EditingCommands.ToggleBold.Execute(null, BodyBox));
+    private void OnItalic(object sender, RoutedEventArgs e) => Apply(() => EditingCommands.ToggleItalic.Execute(null, BodyBox));
+    private void OnUnderline(object sender, RoutedEventArgs e) => Apply(() => EditingCommands.ToggleUnderline.Execute(null, BodyBox));
+    private void OnList(object sender, RoutedEventArgs e) => Apply(() => EditingCommands.ToggleBullets.Execute(null, BodyBox));
+
+    private void OnSize(object sender, RoutedEventArgs e) => Choose((UIElement)sender,
+        new[] { (TextSize.Small, "Size_Small"), (TextSize.Normal, "Size_Normal"), (TextSize.Large, "Size_Large"), (TextSize.Huge, "Size_Huge") }.Select(s =>
+            (new MenuItem { Header = Texts.Get(s.Item2), FontSize = MailEditor.FontSizeOf(s.Item1) },
+                TextElement.FontSizeProperty, (object)MailEditor.FontSizeOf(s.Item1))));
+
+    private void OnColor(object sender, RoutedEventArgs e) => Choose((UIElement)sender,
+        new[] { (TextColor.Ink, "Color_Black"), (TextColor.Red, "Color_Red"), (TextColor.Blue, "Color_Blue"), (TextColor.Green, "Color_Green") }.Select(c =>
+            (new MenuItem { Header = Texts.Get(c.Item2), FontSize = 21, FontWeight = FontWeights.SemiBold, Foreground = BodyBox.BrushOf(c.Item1) },
+                TextElement.ForegroundProperty, (object)BodyBox.BrushOf(c.Item1))));
+
+    private void Choose(UIElement button, IEnumerable<(MenuItem Item, DependencyProperty Property, object Value)> choices)
+    {
+        var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom };
+        foreach (var (item, property, value) in choices)
+        {
+            item.Padding = new Thickness(6, 8, 24, 8);
+            // Erst wenn das Menü zu ist und den Fokus nicht mehr verschiebt.
+            item.Click += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Apply(() => BodyBox.Selection.ApplyPropertyValue(property, value)));
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
+
+    private void OnInsertImage(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog { Multiselect = true, Filter = $"{Texts.Get("Format_ImageFiles")}|{Pictures.FileTypes}" };
+        if (dialog.ShowDialog(_shell) != true)
+            return;
+        List<string> bad = [];
+        Apply(() => bad = BodyBox.InsertFiles(dialog.FileNames));
+        if (bad.Count > 0)
+            MessageWindow.Show(Texts.Get("Problem_Title"), Texts.Get("Format_ImageBad", string.Join(", ", bad)), "triangle-alert");
+    }
+
+    private void OnImageSmaller(object sender, RoutedEventArgs e) => Apply(() => BodyBox.ResizeImage(larger: false));
+    private void OnImageLarger(object sender, RoutedEventArgs e) => Apply(() => BodyBox.ResizeImage(larger: true));
+    private void OnImageRemove(object sender, RoutedEventArgs e) => Apply(BodyBox.RemoveImage);
 
     // ---- Senden ----
 
@@ -172,12 +252,8 @@ public partial class ComposeView : UserControl
             ToBox.Focus();
             return;
         }
-        if (draft.Attachments.Sum(a => (long)a.Data.Length) is var size && size > MailComposer.MaxAttachmentBytes)
-        {
-            MessageWindow.Show(Texts.Get("Compose_NotSentTitle"),
-                Texts.Get("Compose_TooLarge", Ui.Size(size), Ui.Size(MailComposer.MaxAttachmentBytes)), "triangle-alert");
+        if (TooLarge(draft.Size, "Compose_NotSentTitle"))
             return;
-        }
         if (string.IsNullOrWhiteSpace(draft.Subject)
             && !MessageWindow.Ask(Texts.Get("Compose_NoSubjectTitle"), Texts.Get("Compose_NoSubjectText"), Texts.Get("Compose_Send")))
         {

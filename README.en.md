@@ -8,6 +8,7 @@ A simple email program for Windows, made for people over 60: large text, large s
 
 - IMAP and POP accounts, encrypted connections only (SSL/TLS or STARTTLS)
 - Inbox, sent, drafts, spam, trash, your own folders (IMAP), address book, search, attachments, signature, printing with preview, can be your default e-mail program in Windows
+- Format your text while writing (bold, italic, size, colour, list) and place pictures right in it
 - Mark as spam, block senders, and warnings about false senders such as someone posing as a bank
 - Before a link opens, it shows where the link goes and advises against signing in to a bank through an email
 - Enter your own banks: the program then warns about emails from all other known banks
@@ -47,5 +48,5 @@ tools/release.sh publish
 ## Licence and liability
 
 [MIT License](LICENSE), © 2026 MyArea.at. Licences of the components used: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-The program is offered without warranty. As far as the law allows, the publisher is not liable for damage caused by its use.
+[Privacy policy](docs/datenschutz.md#privacy-policy-for-myoldschoolmail). The program is offered without warranty. As far as the law allows, the publisher is not liable for damage caused by its use.
 The warnings about false senders do not detect every fraud.

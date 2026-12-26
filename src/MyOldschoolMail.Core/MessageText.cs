@@ -38,6 +38,19 @@ public static partial class MessageText
         return ManyBreaks().Replace(text, "\n\n").Trim();
     }
 
+    /// <summary>Internet- und E-Mail-Adressen im Text, ohne das Satzzeichen dahinter.</summary>
+    public static IEnumerable<(int Index, string Shown, Uri Target)> Links(string text)
+    {
+        foreach (Match m in LinkInText().Matches(text))
+        {
+            var shown = m.Value.TrimEnd('.', ',', ';', ':', '!', '?', ')', '"', '\'');
+            var target = shown.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? "https://" + shown
+                : shown.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? shown : "mailto:" + shown;
+            if (Uri.TryCreate(target, UriKind.Absolute, out var uri))
+                yield return (m.Index, shown, uri);
+        }
+    }
+
     /// <summary>Echte Anhänge, ohne die im Text eingebetteten Bilder.</summary>
     public static IEnumerable<MimeEntity> Attachments(MimeMessage m)
     {
@@ -105,6 +118,7 @@ public static partial class MessageText
     /// <summary>Dateiarten, über die Schadprogramme und gefälschte Anmeldeseiten verschickt werden. Sie lassen sich nicht öffnen.</summary>
     public static bool IsDangerous(string fileName) => Dangerous.Contains(Path.GetExtension(fileName));
 
+    [GeneratedRegex(@"\b(https?://|www\.)[^\s<>""]+|\b[\w.+-]+@[\w-]+(\.[\w-]+)+", RegexOptions.IgnoreCase)] private static partial Regex LinkInText();
     [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
     [GeneratedRegex(@"<(script|style|head|title)\b.*?</\1\s*>|<!--.*?-->", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex Invisible();
     [GeneratedRegex(@"<li\b[^>]*>", RegexOptions.IgnoreCase)] private static partial Regex ListItem();

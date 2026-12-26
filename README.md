@@ -9,6 +9,7 @@ wenige Funktionen, klare Texte.
 
 - IMAP- und POP-Konten, Verbindung nur verschlüsselt (SSL/TLS oder STARTTLS)
 - Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, eigene Ordner (IMAP), Adressbuch, Suche, Anhänge, Unterschrift, Drucken mit Seitenansicht, als Standard-E-Mail-Programm für Windows wählbar
+- Text beim Schreiben formatieren (fett, kursiv, Größe, Farbe, Liste) und Bilder direkt einfügen
 - Spam markieren, Absender sperren und Warnung bei falschen Absendern, z. B. einer angeblichen Bank
 - Eigene Banken eintragen: Das Programm warnt dann bei E-Mails aller anderen bekannten Banken
 - Kalender, der nur erscheint, wenn man ihn in den Einstellungen einschaltet; ohne Erinnerungen
@@ -53,7 +54,8 @@ tools/release.sh publish
 ```
 
 Mit `myOldschoolMail.exe --daten C:\Test` läuft das Programm mit einem eigenen Datenordner.
-Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
+Aufbau und Regeln: [docs/architektur.md](docs/architektur.md). Neue Version veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md),
+im Microsoft Store: [docs/store.md](docs/store.md).
 
 ## Fehler melden
 
@@ -63,5 +65,5 @@ Meldungen sind öffentlich: bitte keine Passwörter und keine privaten E-Mails.
 ## Lizenz und Haftung
 
 [MIT-Lizenz](LICENSE), © 2026 MyArea.at. Lizenzen der verwendeten Bausteine: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-Das Programm wird ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung.
+[Datenschutzerklärung](docs/datenschutz.md). Das Programm wird ohne Gewähr angeboten. Soweit das Gesetz es erlaubt, haftet der Herausgeber nicht für Schäden durch die Verwendung.
 Die Warnungen vor falschen Absendern erkennen nicht jeden Betrug.

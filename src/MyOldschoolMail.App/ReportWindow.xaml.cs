@@ -33,7 +33,7 @@ public partial class ReportWindow : Window
     {
         var lines = new List<string>
         {
-            $"myOldSchoolMail {AboutWindow.Version}, {Texts.Language}, {RuntimeInformation.OSDescription.Trim()}",
+            $"myOldSchoolMail {AboutWindow.Version}{(StorePackage.IsActive ? " (Microsoft Store)" : "")}, {Texts.Language}, {RuntimeInformation.OSDescription.Trim()}",
         };
         if (state.Problem is { } problem)
             lines.Add(BugReport.Redact(problem.Message));

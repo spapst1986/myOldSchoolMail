@@ -14,6 +14,7 @@ Registrierung heißen absichtlich weiter `myOldschoolMail`, damit vorhandene Ins
 ## Daten
 
 Alles liegt in einer SQLite-Datei: `%LOCALAPPDATA%\myOldschoolMail\mail.db`. E-Mails werden im Original gespeichert.
+In der Version aus dem Microsoft Store ist es `%USERPROFILE%\myOldSchoolMail`, siehe [store.md](store.md).
 Das Passwort ist mit dem Windows-Benutzerkonto verschlüsselt (DPAPI); auf einem anderen PC ist es neu einzugeben.
 Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüsselt.
 
@@ -47,6 +48,18 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - Die Unterschrift (Einstellung `signature`) setzt `MailComposer` beim Anlegen ein. Ein geöffneter Entwurf bekommt sie nicht noch einmal.
 - Links öffnen erst nach einer Rückfrage mit dem wirklichen Ziel, mit Warnung, wenn der sichtbare Text eine andere Adresse nennt.
 - Gefährliche Dateiarten lassen sich nicht öffnen, alle anderen Anhänge bekommen die Windows-Kennzeichnung „aus dem Internet“.
+
+## Schreiben mit Format und Bildern
+
+- `RichText` (Core) kennt nur, was der Editor anbietet: fett, kursiv, unterstrichen, vier Größen, vier Farben, Aufzählung, Bilder. Es
+  schreibt und liest das HTML; fremde Entwürfe und Text aus Word werden darauf vereinfacht. Neue Formate gehören zuerst dorthin.
+- Ohne Format geht weiter eine reine Text-E-Mail hinaus (`Draft.Rich` ist dann null), sonst Text und HTML zusammen. Bilder hängen als
+  eingebettete Teile (`cid:`) daran.
+- `MailEditor` ist ein `RichTextBox`, der Einfügen selbst übernimmt und Tastenkürzel für nicht unterstützte Formate sperrt. Bilder zeigt er
+  über einen Ressourcen-Verweis und eine Kennung im `Tag`, sonst wären sie nach „Rückgängig“ weg.
+- `Pictures` verkleinert auf 1600 Bildpunkte und dreht Handyfotos nach `JpegOrientation`. Ein Anhang bleibt dagegen immer das Original.
+- Antworten und Weiterleiten zitieren weiterhin nur Text; Bilder der ursprünglichen E-Mail kommen beim Weiterleiten als Anhang mit.
+- Unter Wine fehlen die Aufzählungspunkte im Schreibfeld, weil WPF sie mit der Windows-Schrift „Wingdings“ zeichnet.
 
 ## Spam und falsche Absender
 
@@ -90,7 +103,7 @@ Datumsangaben immer über `Texts.Date`.
 `Updater` sucht beim Start mit Velopack bei den GitHub-Releases nach einer neuen Version. Geladen und eingespielt wird erst nach
 „Jetzt aktualisieren“; ohne Internet oder ohne Installation geschieht nichts. Die Velopack-Kennung `MyArea.MyOldschoolMail`
 muss anders heißen als der Datenordner `myOldschoolMail`, weil das Deinstallieren `%LOCALAPPDATA%\<Kennung>` löscht.
-Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md).
+Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md). In der Version aus dem Microsoft Store ist das alles aus: [store.md](store.md).
 
 ## Sudoku
 

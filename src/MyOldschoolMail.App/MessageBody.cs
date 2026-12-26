@@ -1,5 +1,4 @@
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -15,7 +14,7 @@ namespace MyOldschoolMail.App;
 /// Zeigt den Inhalt einer E-Mail: reinen Text direkt, HTML im Microsoft-Edge-Baustein (WebView2) ohne Skripte.
 /// Fehlt WebView2 auf dem Rechner, erscheint auch HTML als Text.
 /// </summary>
-public sealed partial class MessageBody : Grid
+public sealed class MessageBody : Grid
 {
     private readonly FlowDocumentScrollViewer _text = new()
     {
@@ -189,24 +188,16 @@ public sealed partial class MessageBody : Grid
     private void AddWithLinks(InlineCollection inlines, string text)
     {
         var from = 0;
-        foreach (Match m in LinkInText().Matches(text))
+        foreach (var (index, shown, uri) in MessageText.Links(text))
         {
-            var shown = m.Value.TrimEnd('.', ',', ';', ':', '!', '?', ')', '"', '\'');
-            var target = shown.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? "https://" + shown
-                : shown.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? shown : "mailto:" + shown;
-            if (!Uri.TryCreate(target, UriKind.Absolute, out var uri))
-                continue;
-            inlines.Add(new Run(text[from..m.Index]));
+            inlines.Add(new Run(text[from..index]));
             var link = new Hyperlink(new Run(shown)) { Foreground = (Brush)FindResource("Blue"), Focusable = true };
             link.Click += (_, _) => LinkClicked?.Invoke(new MailLink(uri, false));
             inlines.Add(link);
-            from = m.Index + shown.Length;
+            from = index + shown.Length;
         }
         inlines.Add(new Run(text[from..]));
     }
-
-    [GeneratedRegex(@"\b(https?://|www\.)[^\s<>""]+|\b[\w.+-]+@[\w-]+(\.[\w-]+)+", RegexOptions.IgnoreCase)]
-    private static partial Regex LinkInText();
 
     // ---- Drucken ----
 

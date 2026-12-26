@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beschreibt das Paket für den Microsoft Store. tools/store.ps1 setzt die Version aus Directory.Build.props ein. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap3 rescap">
+  <!-- Platzhalter: Name, Publisher und PublisherDisplayName vergibt das Partner Center (Produktidentität), siehe docs/store.md.
+       Sie müssen buchstabengenau stimmen und sind nicht geheim. -->
+  <Identity Name="MyArea.myOldSchoolMail" Publisher="CN=Platzhalter" Version="0.0.0.0" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>myOldSchoolMail</DisplayName>
+    <PublisherDisplayName>MyArea.at</PublisherDisplayName>
+    <Logo>Bilder\Logo.png</Logo>
+  </Properties>
+  <Resources>
+    <Resource Language="de"/>
+    <Resource Language="en"/>
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust"/>
+  </Capabilities>
+  <Applications>
+    <Application Id="App" Executable="myOldschoolMail.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="myOldSchoolMail" Description="myOldSchoolMail" BackgroundColor="transparent"
+                          Square150x150Logo="Bilder\Kachel.png" Square44x44Logo="Bilder\Symbol.png"/>
+      <Extensions>
+        <!-- Damit lässt sich das Programm in Windows als E-Mail-Programm wählen. -->
+        <uap3:Extension Category="windows.protocol">
+          <uap3:Protocol Name="mailto" Parameters="&quot;%1&quot;"/>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

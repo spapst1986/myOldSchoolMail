@@ -1,0 +1,54 @@
+name: Paket für den Microsoft Store
+
+# Läuft von Hand (Actions, „Run workflow“) und in PRs, die am Paket etwas ändern. Baut das Paket, installiert es auf einem
+# echten Windows und prüft es. Hochgeladen wird es von Hand im Partner Center, siehe docs/store.md.
+# Es werden keine Secrets gebraucht.
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, ready_for_review ]
+    paths:
+      - 'store/**'
+      - 'tools/store*.ps1'
+      - 'src/MyOldschoolMail.App/StorePackage.cs'
+      - '.github/workflows/store.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: store-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  store:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Paket erstellen
+        shell: pwsh
+        run: tools/store.ps1 publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myOldSchoolMail-Store
+          path: publish/*.msix
+          retention-days: 30
+      - name: Installieren und prüfen
+        shell: pwsh
+        run: tools/store-test.ps1 (Get-Item publish/*.msix) bilder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bilder
+          path: bilder
+          retention-days: 7
+          if-no-files-found: ignore

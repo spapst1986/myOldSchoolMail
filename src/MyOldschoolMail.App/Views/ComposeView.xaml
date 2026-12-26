@@ -27,6 +27,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <TextBlock x:Name="FromLabel" Text="{l:T Compose_From}" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,8"/>
@@ -56,8 +57,27 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
-            <TextBox x:Name="BodyBox" Grid.Row="5" Grid.ColumnSpan="3" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                     VerticalContentAlignment="Stretch" FontSize="21" Padding="12" SpellCheck.IsEnabled="True" AutomationProperties.Name="{l:T Compose_Body}"/>
+            <Border Grid.Row="5" Grid.ColumnSpan="3" Background="{StaticResource Tint}" BorderBrush="{StaticResource FieldBorder}" BorderThickness="1.5,1.5,1.5,0" CornerRadius="8,8,0,0" Padding="6,6,0,0">
+                <Grid>
+                    <WrapPanel x:Name="FormatBar">
+                        <ToggleButton x:Name="BoldButton" Style="{StaticResource Format}" l:Ui.Icon="bold" Content="{l:T Format_Bold}" Click="OnBold"/>
+                        <ToggleButton x:Name="ItalicButton" Style="{StaticResource Format}" l:Ui.Icon="italic" Content="{l:T Format_Italic}" Click="OnItalic"/>
+                        <ToggleButton x:Name="UnderlineButton" Style="{StaticResource Format}" l:Ui.Icon="underline" Content="{l:T Format_Underline}" Click="OnUnderline"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="a-large-small" Content="{l:T Format_Size}" Click="OnSize"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="palette" Content="{l:T Format_Color}" Click="OnColor"/>
+                        <ToggleButton x:Name="ListButton" Style="{StaticResource Format}" l:Ui.Icon="list" Content="{l:T Format_List}" Click="OnList"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="image" Content="{l:T Format_Image}" Click="OnInsertImage"/>
+                    </WrapPanel>
+                    <WrapPanel x:Name="ImageBar" Visibility="Collapsed">
+                        <TextBlock Text="{l:T Format_ImageBar}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0,14,6"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="minus" Content="{l:T Format_ImageSmaller}" Click="OnImageSmaller"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="plus" Content="{l:T Format_ImageLarger}" Click="OnImageLarger"/>
+                        <Button Style="{StaticResource Format}" l:Ui.Icon="trash-2" Content="{l:T Compose_Remove}" Click="OnImageRemove"/>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+            <l:MailEditor x:Name="BodyBox" Grid.Row="6" Grid.ColumnSpan="3" Style="{StaticResource EditorField}" SpellCheck.IsEnabled="True"
+                          SelectionChanged="OnBodySelection" AutomationProperties.Name="{l:T Compose_Body}"/>
         </Grid>
     </DockPanel>
 </UserControl>
