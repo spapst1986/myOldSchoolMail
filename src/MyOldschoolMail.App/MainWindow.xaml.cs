@@ -178,6 +178,13 @@ public partial class MainWindow : Window
 
     public void ShowSettings() => SetPage(new SettingsView(this), NavSettings);
 
+    public void ShowBanks()
+    {
+        var page = new SettingsView(this);
+        SetPage(page, NavSettings);
+        Dispatcher.BeginInvoke(page.ScrollToBanks, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     public void ShowAccount(Account? account) => SetPage(new AccountView(this, account), account == null ? null : NavSettings);
 
     private void OnNav(object sender, RoutedEventArgs e)

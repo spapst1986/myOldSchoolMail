@@ -94,11 +94,15 @@
                 </Border>
                 <Border x:Name="SenderBar" DockPanel.Dock="Top" Background="{StaticResource RedTint}" Padding="20,10">
                     <DockPanel>
-                        <l:Icon Kind="triangle-alert" Width="28" Height="28" Foreground="{StaticResource Red}" VerticalAlignment="Top" Margin="0,0,12,0"/>
+                        <l:Icon x:Name="SenderIcon" Kind="triangle-alert" Width="28" Height="28" VerticalAlignment="Top" Margin="0,0,12,0"/>
                         <StackPanel>
-                            <TextBlock Text="{l:T Sender_Title}" FontSize="19" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="SenderTitle" FontSize="19" FontWeight="Bold" TextWrapping="Wrap"/>
                             <TextBlock x:Name="SenderText" FontSize="18" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                            <Button x:Name="TrustButton" Content="{l:T Sender_Trust}" l:Ui.Icon="check" MinHeight="42" Padding="12,4" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnTrust"/>
+                            <WrapPanel>
+                                <Button x:Name="TrustButton" Content="{l:T Sender_Trust}" l:Ui.Icon="check" MinHeight="42" Padding="12,4" Margin="0,8,12,0" Click="OnTrust"/>
+                                <Button x:Name="CustomerButton" Content="{l:T Sender_Customer}" l:Ui.Icon="landmark" MinHeight="42" Padding="12,4" Margin="0,8,12,0" Click="OnCustomer"/>
+                                <Button x:Name="BanksButton" Content="{l:T Sender_EnterBanks}" l:Ui.Icon="landmark" MinHeight="42" Padding="12,4" Margin="0,8,0,0" Click="OnEnterBanks"/>
+                            </WrapPanel>
                         </StackPanel>
                     </DockPanel>
                 </Border>

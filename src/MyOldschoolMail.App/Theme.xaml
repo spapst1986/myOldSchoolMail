@@ -10,6 +10,8 @@
     <SolidColorBrush x:Key="GreenTint" Color="#E6F3E7"/>
     <SolidColorBrush x:Key="Red" Color="#C62828"/>
     <SolidColorBrush x:Key="RedTint" Color="#FBE9E9"/>
+    <SolidColorBrush x:Key="Amber" Color="#A16207"/>
+    <SolidColorBrush x:Key="AmberTint" Color="#FFF3CD"/>
     <SolidColorBrush x:Key="Ink" Color="#14171A"/>
     <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Tint" Color="#F6F7F5"/>

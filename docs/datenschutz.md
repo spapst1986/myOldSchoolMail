@@ -9,8 +9,8 @@ Benutzerkonto beim Herausgeber.
 
 ## Was auf Ihrem Computer liegt
 
-E-Mails mit Anhängen, Adressbuch, Kalender, Spielstände, Einstellungen und Ihre Zugangsdaten. Das Passwort oder der Schlüssel
-von Microsoft ist mit Ihrem Windows-Benutzerkonto verschlüsselt. Die E-Mails selbst sind nicht verschlüsselt, auch nicht in der
+E-Mails mit Anhängen, Adressbuch, Kalender, Spielstände, Einstellungen, die Liste Ihrer Banken, sicheren und gesperrten Absender
+und Ihre Zugangsdaten. Das Passwort oder der Schlüssel von Microsoft ist mit Ihrem Windows-Benutzerkonto verschlüsselt. Die E-Mails selbst sind nicht verschlüsselt, auch nicht in der
 Datensicherung. Die Sicherung enthält keine Passwörter.
 
 ## Womit sich das Programm verbindet
@@ -53,7 +53,7 @@ The publisher is MyArea.at, which you can reach at [www.myarea.at](https://www.m
 
 ## What is kept on your computer
 
-Emails and attachments, address book, calendar, games, settings and your sign-in details. The password, or the key from Microsoft,
+Emails and attachments, address book, calendar, games, settings, the list of your banks, safe and blocked senders, and your sign-in details. The password, or the key from Microsoft,
 is encrypted with your Windows user account. The emails themselves are not encrypted, nor are they in the backup. The backup contains no
 passwords.
 

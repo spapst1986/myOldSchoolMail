@@ -6,6 +6,12 @@ using MyOldschoolMail.Core;
 
 namespace MyOldschoolMail.App.Views;
 
+public sealed record SafeRow(SafeDomain Entry)
+{
+    public string Icon => Entry.IsBank ? "landmark" : "shield-check";
+    public string Details => Entry.IsBank ? Texts.Get("Safe_IsBank", Entry.Domain) : Entry.Domain;
+}
+
 public partial class SettingsView : UserControl
 {
     private readonly MainWindow _shell;
@@ -31,6 +37,7 @@ public partial class SettingsView : UserControl
         SignatureBox.Text = State.Composer.Signature.Replace("\n", "\r\n");
         ShowDefault();
         ShowBlocked();
+        ShowSafe();
         CalendarBox.IsChecked = State.CalendarEnabled;
         GamesBox.IsChecked = State.GamesEnabled;
         AutoBox.IsChecked = State.AutoBackup;
@@ -136,6 +143,36 @@ public partial class SettingsView : UserControl
     {
         State.Store.SetSenderRule((string)((FrameworkElement)sender).DataContext, null);
         ShowBlocked();
+    }
+
+    // ---- Sichere Absender ----
+
+    public void ScrollToBanks() => SafeCard.BringIntoView();
+
+    private void ShowSafe() => Safe.ItemsSource = State.Store.GetSafeDomains().Select(d => new SafeRow(d)).ToList();
+
+    private void OnRemoveSafe(object sender, RoutedEventArgs e)
+    {
+        State.Store.DeleteSafeDomain(((SafeRow)((FrameworkElement)sender).DataContext).Entry.Domain);
+        ShowSafe();
+    }
+
+    private void OnAddBank(object sender, RoutedEventArgs e)
+    {
+        var saved = State.Store.GetSafeDomains();
+        if (BankPicker.Pick(_shell, [.. SenderCheck.KnownBanks.Where(b => !saved.Any(s => s.IsBank && s.Domain == b.Domain))]) is not { } choice)
+            return;
+        Save(choice.Bank ?? SafeSenderWindow.Enter(_shell, isBank: true));
+    }
+
+    private void OnAddSafe(object sender, RoutedEventArgs e) => Save(SafeSenderWindow.Enter(_shell, isBank: false));
+
+    private void Save(SafeDomain? entry)
+    {
+        if (entry == null)
+            return;
+        State.Store.SaveSafeDomain(entry);
+        ShowSafe();
     }
 
     // ---- Sicherung ----

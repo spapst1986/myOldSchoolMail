@@ -68,7 +68,12 @@ Die E-Mails selbst sind weder in der Datenbank noch in der Sicherung verschlüss
 - `SenderCheck` prüft beim Öffnen und nur auf dem Computer: bekannter Firmenname mit fremder oder nachgeahmter Adresse, Behörde
   oder Bank mit kostenloser Adresse, andere Adresse im Namen, Name aus dem Adressbuch mit neuer Adresse, und das
   DMARC-Ergebnis des eigenen Anbieters. „Ich kenne diese Adresse“ schaltet alles außer dem DMARC-Ergebnis ab.
-- Die Liste der Firmen steht in `SenderCheck.Brands`. Fehlt dort eine echte Domain, warnt das Programm zu Unrecht; deutsche
+- Tabelle `safe_domains`: eigene Banken und andere sichere Absender als Domain, Unterdomains gelten mit (`SafeDomain`). Sobald eine Bank
+  eingetragen ist, warnt `SenderCheck` auch bei echten Adressen aller anderen bekannten Banken. Es warnt nur und verschiebt nichts.
+- Grün („Ihre Bank“) verlangt zusätzlich ein DMARC-„pass“ des eigenen Anbieters, denn eine Absenderadresse lässt sich fälschen. Wessen Zeile
+  zählt, steht in `SenderCheck.ConfirmedBy`: bisher Gmail, Yahoo und Microsoft. Weitere Anbieter erst aufnehmen, wenn an echten E-Mails
+  geprüft ist, wie sie sich nennen und dass sie die Zeile immer schreiben; sonst könnte sich ein Betrüger selbst bestätigen.
+- Die Liste der Firmen steht in `SenderCheck.Brands`, `IsBank` kennzeichnet Banken. PayPal und Karten zählen bewusst nicht dazu. Fehlt dort eine echte Domain, warnt das Programm zu Unrecht; deutsche
   Sparkassen und Volksbanken haben z. B. je eine eigene.
 
 ## Serverdaten

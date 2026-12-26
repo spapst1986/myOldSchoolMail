@@ -11,6 +11,7 @@ wenige Funktionen, klare Texte.
 - Posteingang, Gesendet, Entwürfe, Spam, Papierkorb, eigene Ordner (IMAP), Adressbuch, Suche, Anhänge, Unterschrift, Drucken mit Seitenansicht, als Standard-E-Mail-Programm für Windows wählbar
 - Text beim Schreiben formatieren (fett, kursiv, Größe, Farbe, Liste) und Bilder direkt einfügen
 - Spam markieren, Absender sperren und Warnung bei falschen Absendern, z. B. einer angeblichen Bank
+- Eigene Banken eintragen: Das Programm warnt dann bei E-Mails aller anderen bekannten Banken
 - Kalender, der nur erscheint, wenn man ihn in den Einstellungen einschaltet; ohne Erinnerungen
 - Hinweis vor jedem Link, wohin er führt, und dass man sich bei Banken nie über einen Link anmelden soll
 - Datensicherung in einen Ordner nach Wahl, z. B. auf einen USB-Stick, und Wiederherstellung

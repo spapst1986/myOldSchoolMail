@@ -280,6 +280,36 @@ Two-factor authentication must be switched on at Apple for this.</value></data>
   <data name="Sender_Contact" xml:space="preserve"><value>You know {0} at the address {1}. But this email comes from {2}. If in doubt, ask by phone, especially if it is about money.</value></data>
   <data name="Sender_NotConfirmed" xml:space="preserve"><value>Your email provider could not confirm that this email really comes from {0}. If you were not expecting it, do not click on anything and do not enter any details.</value></data>
   <data name="Sender_Trust" xml:space="preserve"><value>I know this address</value></data>
+  <data name="Sender_YourBank" xml:space="preserve"><value>Your bank: {0}</value></data>
+  <data name="Sender_BankConfirmed" xml:space="preserve"><value>Your email provider has confirmed the sender. Even so, never sign in to your bank through a link in an email.</value></data>
+  <data name="Sender_UncheckedTitle" xml:space="preserve"><value>Sender not checked</value></data>
+  <data name="Sender_BankUnchecked" xml:space="preserve"><value>The address belongs to your bank ({0}). Whether the email really comes from there could not be checked, because addresses can be faked.</value></data>
+  <data name="Sender_OtherBankTitle" xml:space="preserve"><value>No account with “{0}” on your list</value></data>
+  <data name="Sender_OtherBank" xml:space="preserve"><value>This email comes from “{0}”. You have not listed this bank as yours. Do not click on anything if you are not expecting to hear from them.</value></data>
+  <data name="Sender_NotYourBank" xml:space="preserve"><value>The sender sounds like your bank “{0}” but writes from {1}. This is not your bank’s address. Do not click on anything and do not enter any details. If in doubt, phone your bank, but not on a number from this email.</value></data>
+  <data name="Sender_OtherBankFalse" xml:space="preserve"><value>The sender sounds like “{0}” but writes from {1}. This is not known as a genuine address of the bank, and you have not listed an account there. Do not click on anything; it is best to delete the email.</value></data>
+  <data name="Sender_Customer" xml:space="preserve"><value>I am a customer there</value></data>
+  <data name="Sender_EnterBanks" xml:space="preserve"><value>Enter my banks</value></data>
+  <data name="Bank_AddTitle" xml:space="preserve"><value>Add this bank?</value></data>
+  <data name="Bank_AddText" xml:space="preserve"><value>Are you really a customer of “{0}”? Then it will be added to your list. You can remove it again in the settings.</value></data>
+  <data name="Bank_AddYes" xml:space="preserve"><value>Yes, add it</value></data>
+  <data name="Bank_Add" xml:space="preserve"><value>Add a bank</value></data>
+  <data name="Bank_Pick" xml:space="preserve"><value>Which bank are you a customer of?</value></data>
+  <data name="Bank_Other" xml:space="preserve"><value>Another bank</value></data>
+  <data name="Safe_Title" xml:space="preserve"><value>My banks and safe senders</value></data>
+  <data name="Safe_Text" xml:space="preserve"><value>Enter the banks you are a customer of. The program will then warn you about emails from all other known banks. You can add other safe senders, such as a club, if the program warns you about them by mistake.</value></data>
+  <data name="Safe_IsBank" xml:space="preserve"><value>Bank · {0}</value></data>
+  <data name="Safe_Add" xml:space="preserve"><value>Add another sender</value></data>
+  <data name="Safe_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Safe_Address" xml:space="preserve"><value>Address, for example volksbank.at</value></data>
+  <data name="Safe_AddressHint" xml:space="preserve"><value>You will find your bank’s address on your statement or bank card. Never take it from an email.</value></data>
+  <data name="Safe_BankBox" xml:space="preserve"><value>This is a bank</value></data>
+  <data name="Safe_Invalid" xml:space="preserve"><value>This address is not complete. A correct one is, for example, volksbank.at.</value></data>
+  <data name="Safe_FreeMail" xml:space="preserve"><value>Anyone can get a free address at {0}, including fraudsters. That is why {0} cannot be added as safe.</value></data>
+  <data name="Safe_TooWide" xml:space="preserve"><value>“{0}” stands for a great many different senders. Please enter the whole address, for example volksbank.at.</value></data>
+  <data name="Safe_ImitatesTitle" xml:space="preserve"><value>Is the address correct?</value></data>
+  <data name="Safe_Imitates" xml:space="preserve"><value>{0} sounds like “{1}” but is not known as a genuine address. Only add it if it appears like this on your statement or bank card.</value></data>
+  <data name="Safe_ImitatesYes" xml:space="preserve"><value>Add it anyway</value></data>
   <data name="Settings_Blocked" xml:space="preserve"><value>Blocked senders</value></data>
   <data name="Settings_BlockedNone" xml:space="preserve"><value>You have not blocked anyone.</value></data>
   <data name="Settings_Unblock" xml:space="preserve"><value>Unblock</value></data>
