@@ -619,7 +619,7 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="CardPictures_Found" xml:space="preserve"><value>{0} von 20 Karten haben ein Bild aus diesem Ordner bekommen.</value></data>
   <data name="CardPictures_NoneFound" xml:space="preserve"><value>In diesem Ordner war kein passendes Bild. Im Dateinamen müssen Farbe und Karte stehen, zum Beispiel „Herz König.jpg“.</value></data>
   <data name="Nav_Mahjong" xml:space="preserve"><value>Mahjong</value></data>
-  <data name="Games_MahjongText" xml:space="preserve"><value>Gleiche Steine suchen und paarweise abräumen, in drei Stufen.</value></data>
+  <data name="Games_MahjongText" xml:space="preserve"><value>Gleiche Steine suchen und paarweise abräumen, in drei Stufen und mit verschiedenen Mustern.</value></data>
   <data name="Mahjong_New" xml:space="preserve"><value>Neues Spiel</value></data>
   <data name="Mahjong_Shuffle" xml:space="preserve"><value>Mischen</value></data>
   <data name="Mahjong_ChooseLevel" xml:space="preserve"><value>Wie viele Steine sollen es sein?</value></data>
@@ -657,4 +657,12 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Mahjong_DragonWhite" xml:space="preserve"><value>Weißer Drache</value></data>
   <data name="Mahjong_Flower" xml:space="preserve"><value>Blume</value></data>
   <data name="Mahjong_Butterfly" xml:space="preserve"><value>Schmetterling</value></data>
+  <data name="Mahjong_ChoosePattern" xml:space="preserve"><value>Welches Muster möchten Sie?</value></data>
+  <data name="Mahjong_Turtle" xml:space="preserve"><value>Schildkröte</value></data>
+  <data name="Mahjong_Pyramid" xml:space="preserve"><value>Pyramide</value></data>
+  <data name="Mahjong_Fortress" xml:space="preserve"><value>Festung</value></data>
+  <data name="Mahjong_Crown" xml:space="preserve"><value>Krone</value></data>
+  <data name="Mahjong_Heart" xml:space="preserve"><value>Herz</value></data>
+  <data name="Mahjong_Cat" xml:space="preserve"><value>Katze</value></data>
+  <data name="Mahjong_Dragon" xml:space="preserve"><value>Drache</value></data>
 </root>

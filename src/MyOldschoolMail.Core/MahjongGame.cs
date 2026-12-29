@@ -10,7 +10,7 @@ public sealed record MahjongStatistics(MahjongLevel Level, int Solved, int Alone
 /// <summary>Ein laufendes Spiel. Es ist beim Austeilen und nach jedem Mischen sicher lösbar.</summary>
 public sealed class MahjongGame
 {
-    private sealed record Saved(MahjongLevel Level, int[] Tiles, MahjongPair[]? Plan, int Hints, int Shuffles);
+    private sealed record Saved(MahjongLevel Level, int[] Tiles, MahjongPair[]? Plan, int Hints, int Shuffles, MahjongPattern Pattern = MahjongPattern.Turtle);
 
     private readonly Stack<(int[] Tiles, MahjongPair[]? Plan)> _undo = new();
 
@@ -36,31 +36,34 @@ public sealed class MahjongGame
     public bool IsFree(int place) => Layout.IsFree(Tiles, place);
     public bool IsCovered(int place) => Layout.IsCovered(Tiles, place);
 
-    public MahjongGame(MahjongLevel level, Random random)
+    public MahjongGame(MahjongLevel level, Random random) : this(level, MahjongLayout.All(level)[0], random) { }
+
+    public MahjongGame(MahjongLevel level, MahjongLayout layout, Random random)
     {
-        (Level, Layout) = (level, MahjongLayout.For(level));
+        (Level, Layout) = (level, layout);
         // Vier von jedem Bild.
         var kinds = MahjongTiles.For(level).SelectMany(k => new[] { k, k }).ToArray();
         (Tiles, _plan) = Deal([.. Enumerable.Range(0, Layout.Places.Count)], kinds, random);
     }
 
-    private MahjongGame(Saved s)
+    private MahjongGame(Saved s, MahjongLayout layout)
     {
-        (Level, Layout, Tiles, Hints, Shuffles) = (s.Level, MahjongLayout.For(s.Level), s.Tiles, s.Hints, s.Shuffles);
+        (Level, Layout, Tiles, Hints, Shuffles) = (s.Level, layout, s.Tiles, s.Hints, s.Shuffles);
         _plan = s.Plan != null && Works(s.Plan) ? s.Plan : null;
     }
 
-    public string Save() => JsonSerializer.Serialize(new Saved(Level, Tiles, _plan, Hints, Shuffles));
+    public string Save() => JsonSerializer.Serialize(new Saved(Level, Tiles, _plan, Hints, Shuffles, Layout.Pattern));
 
     public static MahjongGame? Load(string? json)
     {
         try
         {
             if (string.IsNullOrEmpty(json) || JsonSerializer.Deserialize<Saved>(json) is not { Tiles: { } tiles } s || !Enum.IsDefined(s.Level)
-                || tiles.Length != MahjongLayout.For(s.Level).Places.Count || tiles.Any(t => t is < -1 or >= MahjongTiles.Count)
+                || MahjongLayout.All(s.Level).FirstOrDefault(l => l.Pattern == s.Pattern) is not { } layout
+                || tiles.Length != layout.Places.Count || tiles.Any(t => t is < -1 or >= MahjongTiles.Count)
                 || tiles.All(t => t < 0) || tiles.Where(t => t >= 0).GroupBy(t => t).Any(g => g.Count() % 2 != 0))
                 return null;
-            return new(s);
+            return new(s, layout);
         }
         catch (JsonException)
         {

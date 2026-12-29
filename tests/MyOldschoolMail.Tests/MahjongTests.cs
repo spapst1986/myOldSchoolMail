@@ -32,7 +32,13 @@ public sealed class MahjongTests : IDisposable
     [InlineData(MahjongLevel.Hard, 144)]
     public void Every_game_has_four_of_each_tile_and_can_be_finished(MahjongLevel level, int count)
     {
-        var layout = MahjongLayout.For(level);
+        Assert.Equal(4, MahjongLayout.All(level).Select(l => MahjongLayout.Name(l.Pattern)).Distinct().Count());
+        foreach (var layout in MahjongLayout.All(level))
+            Check(level, layout, count);
+    }
+
+    private static void Check(MahjongLevel level, MahjongLayout layout, int count)
+    {
         Assert.Equal(count, layout.Places.Count);
         Assert.Equal(count, layout.Places.Distinct().Count());
         Assert.All(layout.Places, p => Assert.True(p.X >= 0 && p.Y >= 0 && p.X + 2 <= layout.Columns * 2 && p.Y + 2 <= layout.Rows * 2));
@@ -43,9 +49,10 @@ public sealed class MahjongTests : IDisposable
             Assert.DoesNotContain(layout.Places, q => q != p && q.Z == p.Z && Math.Abs(q.X - p.X) < 2 && Math.Abs(q.Y - p.Y) < 2);
         }
 
-        for (var seed = 0; seed < 25; seed++)
+        for (var seed = 0; seed < 10; seed++)
         {
-            var game = new MahjongGame(level, new Random(seed));
+            var game = new MahjongGame(level, layout, new Random(seed));
+            Assert.DoesNotContain(-1, game.Tiles);
             Assert.All(game.Tiles.GroupBy(t => t), g => Assert.Equal(4, g.Count()));
             Assert.Equal(count, game.Left);
             FollowHints(game);
@@ -78,7 +85,7 @@ public sealed class MahjongTests : IDisposable
         for (var seed = 0; seed < 60; seed++)
         {
             var random = new Random(seed);
-            var game = new MahjongGame((MahjongLevel)(seed % 3), random);
+            var game = new MahjongGame((MahjongLevel)(seed % 3), MahjongLayout.All((MahjongLevel)(seed % 3))[seed / 3 % 4], random);
             while (!game.IsSolved && game.PossiblePairs > 0)
                 TakeAnyPair(game, random);
             if (game.IsSolved)
@@ -98,7 +105,7 @@ public sealed class MahjongTests : IDisposable
     [Fact]
     public void Two_tiles_on_top_of_each_other_are_moved_when_shuffling()
     {
-        var layout = MahjongLayout.Easy;
+        var layout = MahjongLayout.All(MahjongLevel.Easy)[0];
         var tiles = Enumerable.Repeat(-1, layout.Places.Count).ToArray();
         tiles[^1] = 5;
         tiles[Enumerable.Range(0, tiles.Length).First(i => layout.Places[i] == layout.Places[^1] with { Z = 1 })] = 5;
@@ -162,6 +169,19 @@ public sealed class MahjongTests : IDisposable
         Assert.Equal(new(MahjongLevel.Easy, 1, 1, 0, 0), statistics[0]);
         Assert.Equal((1, 0, 1), (statistics[1].Solved, statistics[1].Alone, statistics[1].Shuffles));
         Assert.Equal(0, statistics[2].Solved);
+    }
+
+    [Fact]
+    public void Games_from_version_1_3_without_a_pattern_can_be_continued()
+    {
+        var game = new MahjongGame(MahjongLevel.Hard, new Random(5));
+        var old = System.Text.RegularExpressions.Regex.Replace(game.Save(), ",\"Pattern\":\\d+", "");
+        Assert.DoesNotContain("Pattern", old);
+        Assert.Equal((MahjongPattern.Turtle, 144), (MahjongGame.Load(old)!.Layout.Pattern, MahjongGame.Load(old)!.Left));
+
+        var heart = new MahjongGame(MahjongLevel.Medium, MahjongLayout.All(MahjongLevel.Medium)[3], new Random(5));
+        Assert.Equal(MahjongPattern.Heart, MahjongGame.Load(heart.Save())!.Layout.Pattern);
+        Assert.Null(MahjongGame.Load(heart.Save().Replace("\"Pattern\":5", "\"Pattern\":6")));
     }
 
     [Theory]

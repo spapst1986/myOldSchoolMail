@@ -132,8 +132,9 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md). I
 
 ## Mahjong
 
-- Das Spiel für eine Person: gleiche, freie Steine paarweise abräumen. `MahjongLayout` hält die drei Aufbauten in halben Steinbreiten,
-  `MahjongGame` das laufende Spiel. **Wer einen Aufbau ändert, macht angefangene Spiele ungültig**, sie werden dann verworfen.
+- Das Spiel für eine Person: gleiche, freie Steine paarweise abräumen. `MahjongLayout` hält je Stufe vier Legemuster in halben Steinbreiten,
+  `MahjongGame` das laufende Spiel. Ein neues Muster ist dort eine Zeichnung aus Ziffern
+  (Höhe je Platz); die Tests prüfen Zahl und Lösbarkeit. Die Muster sind selbst entworfen. **Wer ein Muster oder die Reihenfolge in `MahjongPattern` ändert, macht angefangene Spiele ungültig**, sie werden dann verworfen.
 - Jedes Spiel geht auf: Verteilt wird, indem der volle Aufbau paarweise geleert wird und jedes Paar dabei dasselbe Bild bekommt. Dieser
   Weg (`_plan`) wird bei jedem Zug angepasst und liefert die Tipps. Passt er nicht mehr, sucht `FindPlan` durch Probieren einen neuen.
 - „Mischen“ verteilt nur die übrigen Steine neu, ebenfalls lösbar. Geht das an den alten Plätzen nicht (zwei Steine übereinander),
