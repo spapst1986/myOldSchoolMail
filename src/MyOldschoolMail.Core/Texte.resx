@@ -408,7 +408,7 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Sudoku_ColAverage" xml:space="preserve"><value>Im Schnitt</value></data>
   <data name="Sudoku_ColHints" xml:space="preserve"><value>Tipps</value></data>
   <data name="Sudoku_Total" xml:space="preserve"><value>Gesamt</value></data>
-  <data name="Settings_GamesOn" xml:space="preserve"><value>Spiele anzeigen (Sudoku und Schnapsen)</value></data>
+  <data name="Settings_GamesOn" xml:space="preserve"><value>Spiele anzeigen (Sudoku, Schnapsen und Mahjong)</value></data>
   <data name="Nav_Schnapsen" xml:space="preserve"><value>Schnapsen</value></data>
   <data name="Games_SudokuText" xml:space="preserve"><value>Zahlenrätsel in vier Stufen, von leicht bis sehr schwer.</value></data>
   <data name="Games_SchnapsenText" xml:space="preserve"><value>Kartenspiel gegen den Computer, zu zweit, zu dritt oder zu viert.</value></data>
@@ -618,4 +618,43 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="CardPictures_Bad" xml:space="preserve"><value>„{0}“ lässt sich nicht als Bild öffnen.</value></data>
   <data name="CardPictures_Found" xml:space="preserve"><value>{0} von 20 Karten haben ein Bild aus diesem Ordner bekommen.</value></data>
   <data name="CardPictures_NoneFound" xml:space="preserve"><value>In diesem Ordner war kein passendes Bild. Im Dateinamen müssen Farbe und Karte stehen, zum Beispiel „Herz König.jpg“.</value></data>
+  <data name="Nav_Mahjong" xml:space="preserve"><value>Mahjong</value></data>
+  <data name="Games_MahjongText" xml:space="preserve"><value>Gleiche Steine suchen und paarweise abräumen, in drei Stufen.</value></data>
+  <data name="Mahjong_New" xml:space="preserve"><value>Neues Spiel</value></data>
+  <data name="Mahjong_Shuffle" xml:space="preserve"><value>Mischen</value></data>
+  <data name="Mahjong_ChooseLevel" xml:space="preserve"><value>Wie viele Steine sollen es sein?</value></data>
+  <data name="Mahjong_Level" xml:space="preserve"><value>{0} · {1} Steine</value></data>
+  <data name="Mahjong_Replace" xml:space="preserve"><value>Das angefangene Spiel wird dabei verworfen.</value></data>
+  <data name="Mahjong_Rules" xml:space="preserve"><value>Klicken Sie auf zwei gleiche Steine, dann verschwinden beide. Ziel ist es, alle Steine abzuräumen.</value></data>
+  <data name="Mahjong_RulesFree" xml:space="preserve"><value>Einen Stein können Sie nehmen, wenn kein anderer auf ihm liegt und links oder rechts von ihm Platz ist.</value></data>
+  <data name="Mahjong_RulesHelp" xml:space="preserve"><value>Jedes Spiel geht auf. Kommen Sie nicht weiter, helfen „Rückgängig“, „Tipp“ und „Mischen“.</value></data>
+  <data name="Mahjong_Dim" xml:space="preserve"><value>Steine, die noch nicht frei sind, dunkler zeigen</value></data>
+  <data name="Mahjong_Status" xml:space="preserve"><value>Noch {0} Steine&#10;Mögliche Paare: {1}</value></data>
+  <data name="Mahjong_Help" xml:space="preserve"><value>Klicken Sie auf zwei gleiche Steine. Das Spiel wird von selbst gespeichert.</value></data>
+  <data name="Mahjong_Second" xml:space="preserve"><value>Gewählt: {0}. Klicken Sie jetzt auf den zweiten gleichen Stein.</value></data>
+  <data name="Mahjong_Different" xml:space="preserve"><value>Die beiden Steine sind nicht gleich. Gewählt ist jetzt: {0}.</value></data>
+  <data name="Mahjong_Covered" xml:space="preserve"><value>Auf diesem Stein liegt noch ein anderer.</value></data>
+  <data name="Mahjong_Wedged" xml:space="preserve"><value>Dieser Stein ist noch nicht frei: Links und rechts von ihm liegen andere.</value></data>
+  <data name="Mahjong_HintText" xml:space="preserve"><value>Die beiden grün umrahmten Steine passen zusammen: {0}.</value></data>
+  <data name="Mahjong_Stuck" xml:space="preserve"><value>Es gibt kein passendes Paar mehr. „Mischen“ verteilt die übrigen Steine neu, „Rückgängig“ nimmt Züge zurück.</value></data>
+  <data name="Mahjong_Shuffled" xml:space="preserve"><value>Die Steine sind neu verteilt. So geht das Spiel sicher auf.</value></data>
+  <data name="Mahjong_Solved" xml:space="preserve"><value>Bravo, alles abgeräumt!</value></data>
+  <data name="Mahjong_SolvedAlone" xml:space="preserve"><value>Und das ganz ohne Tipp und ohne Mischen.</value></data>
+  <data name="Mahjong_SolvedText" xml:space="preserve"><value>Tipps: {0}. Gemischt: {1}.</value></data>
+  <data name="Mahjong_ColAlone" xml:space="preserve"><value>Ohne Hilfe</value></data>
+  <data name="Mahjong_ColShuffles" xml:space="preserve"><value>Gemischt</value></data>
+  <data name="Mahjong_Taken" xml:space="preserve"><value>nicht frei</value></data>
+  <data name="Mahjong_Dot" xml:space="preserve"><value>Kreis {0}</value></data>
+  <data name="Mahjong_Bamboo" xml:space="preserve"><value>Bambus {0}</value></data>
+  <data name="Mahjong_Character" xml:space="preserve"><value>Schriftzeichen {0}</value></data>
+  <data name="Mahjong_WindLetters" xml:space="preserve"><value>OSWN</value></data>
+  <data name="Mahjong_East" xml:space="preserve"><value>Ostwind</value></data>
+  <data name="Mahjong_South" xml:space="preserve"><value>Südwind</value></data>
+  <data name="Mahjong_West" xml:space="preserve"><value>Westwind</value></data>
+  <data name="Mahjong_North" xml:space="preserve"><value>Nordwind</value></data>
+  <data name="Mahjong_DragonRed" xml:space="preserve"><value>Roter Drache</value></data>
+  <data name="Mahjong_DragonGreen" xml:space="preserve"><value>Grüner Drache</value></data>
+  <data name="Mahjong_DragonWhite" xml:space="preserve"><value>Weißer Drache</value></data>
+  <data name="Mahjong_Flower" xml:space="preserve"><value>Blume</value></data>
+  <data name="Mahjong_Butterfly" xml:space="preserve"><value>Schmetterling</value></data>
 </root>

@@ -18,7 +18,7 @@ SCHUTZ VOR BETRUG
 Gibt sich jemand als Bank, Paketdienst oder Amt aus und die Adresse passt nicht dazu, erscheint eine deutliche Warnung. Vor jedem Link zeigt das Programm, wohin er wirklich führt. Lästige Absender sperren Sie mit einem Klick. Das hilft, erkennt aber nicht jeden Betrug.
 
 NUR WENN SIE WOLLEN
-Kalender, Sudoku und das Kartenspiel Schnapsen erscheinen erst, wenn Sie sie in den Einstellungen einschalten.
+Kalender, Sudoku, Mahjong und das Kartenspiel Schnapsen erscheinen erst, wenn Sie sie in den Einstellungen einschalten.
 
 IHRE DATEN GEHÖREN IHNEN
 Keine Werbung, keine Auswertung, kein zusätzliches Benutzerkonto. Die E-Mails liegen auf Ihrem Computer und bei Ihrem E-Mail-Anbieter. Auf Wunsch sichert das Programm alles täglich in einen Ordner oder auf einen USB-Stick.
@@ -37,7 +37,7 @@ Das Programm wurde mit künstlicher Intelligenz erstellt. Der Quellcode ist offe
 - Mehrere E-Mail-Adressen, IMAP und POP, immer verschlüsselt
 - Tägliche Datensicherung in einen Ordner oder auf einen USB-Stick
 - Drucken mit Vorschau
-- Kalender, Sudoku und Schnapsen, wenn Sie sie einschalten
+- Kalender, Sudoku, Schnapsen und Mahjong, wenn Sie sie einschalten
 - Deutsch und Englisch
 - Ohne Werbung
 
@@ -69,7 +69,7 @@ PROTECTION AGAINST FRAUD
 If someone pretends to be a bank, a parcel service or a public authority and the address does not match, a clear warning appears. Before any link opens, the program shows where it really leads. Block annoying senders with one click. This helps, but it does not detect every fraud.
 
 ONLY IF YOU WANT THEM
-The calendar, Sudoku and the Austrian card game Schnapsen only appear once you switch them on in the settings.
+The calendar, Sudoku, Mahjong and the Austrian card game Schnapsen only appear once you switch them on in the settings.
 
 YOUR DATA IS YOURS
 No advertising, no tracking, no extra account. Your emails are kept on your computer and at your email provider. If you like, the program backs up everything daily to a folder or a USB stick.
@@ -88,7 +88,7 @@ The program was created with artificial intelligence. The source code is open (M
 - Several email addresses, IMAP and POP, always encrypted
 - Daily backup to a folder or a USB stick
 - Printing with preview
-- Calendar, Sudoku and Schnapsen if you switch them on
+- Calendar, Sudoku, Schnapsen and Mahjong if you switch them on
 - English and German
 - No advertising
 

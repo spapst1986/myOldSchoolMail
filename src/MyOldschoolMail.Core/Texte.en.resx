@@ -408,7 +408,7 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Sudoku_ColAverage" xml:space="preserve"><value>Average</value></data>
   <data name="Sudoku_ColHints" xml:space="preserve"><value>Hints</value></data>
   <data name="Sudoku_Total" xml:space="preserve"><value>Total</value></data>
-  <data name="Settings_GamesOn" xml:space="preserve"><value>Show games (Sudoku and Schnapsen)</value></data>
+  <data name="Settings_GamesOn" xml:space="preserve"><value>Show games (Sudoku, Schnapsen and Mahjong)</value></data>
   <data name="Nav_Schnapsen" xml:space="preserve"><value>Schnapsen</value></data>
   <data name="Games_SudokuText" xml:space="preserve"><value>Number puzzles in four levels, from easy to very hard.</value></data>
   <data name="Games_SchnapsenText" xml:space="preserve"><value>Card game against the computer, for two, three or four players.</value></data>
@@ -618,4 +618,43 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="CardPictures_Bad" xml:space="preserve"><value>“{0}” cannot be opened as a picture.</value></data>
   <data name="CardPictures_Found" xml:space="preserve"><value>{0} of 20 cards got a picture from this folder.</value></data>
   <data name="CardPictures_NoneFound" xml:space="preserve"><value>There was no matching picture in this folder. The file name must contain the suit and the card, for example “Hearts King.jpg”.</value></data>
+  <data name="Nav_Mahjong" xml:space="preserve"><value>Mahjong</value></data>
+  <data name="Games_MahjongText" xml:space="preserve"><value>Find matching tiles and clear them in pairs, in three levels.</value></data>
+  <data name="Mahjong_New" xml:space="preserve"><value>New game</value></data>
+  <data name="Mahjong_Shuffle" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="Mahjong_ChooseLevel" xml:space="preserve"><value>How many tiles would you like?</value></data>
+  <data name="Mahjong_Level" xml:space="preserve"><value>{0} · {1} tiles</value></data>
+  <data name="Mahjong_Replace" xml:space="preserve"><value>The game you have started will be discarded.</value></data>
+  <data name="Mahjong_Rules" xml:space="preserve"><value>Click two matching tiles and both disappear. The aim is to clear all the tiles.</value></data>
+  <data name="Mahjong_RulesFree" xml:space="preserve"><value>You can take a tile if no other tile lies on top of it and there is space to its left or right.</value></data>
+  <data name="Mahjong_RulesHelp" xml:space="preserve"><value>Every game can be finished. If you get stuck, “Undo”, “Hint” and “Shuffle” will help.</value></data>
+  <data name="Mahjong_Dim" xml:space="preserve"><value>Show tiles that are not free yet darker</value></data>
+  <data name="Mahjong_Status" xml:space="preserve"><value>{0} tiles left&#10;Possible pairs: {1}</value></data>
+  <data name="Mahjong_Help" xml:space="preserve"><value>Click two matching tiles. The game is saved automatically.</value></data>
+  <data name="Mahjong_Second" xml:space="preserve"><value>Chosen: {0}. Now click the second matching tile.</value></data>
+  <data name="Mahjong_Different" xml:space="preserve"><value>The two tiles do not match. Now chosen: {0}.</value></data>
+  <data name="Mahjong_Covered" xml:space="preserve"><value>Another tile still lies on top of this one.</value></data>
+  <data name="Mahjong_Wedged" xml:space="preserve"><value>This tile is not free yet: there are others to its left and right.</value></data>
+  <data name="Mahjong_HintText" xml:space="preserve"><value>The two tiles with a green frame match: {0}.</value></data>
+  <data name="Mahjong_Stuck" xml:space="preserve"><value>There is no matching pair left. “Shuffle” rearranges the remaining tiles, “Undo” takes back moves.</value></data>
+  <data name="Mahjong_Shuffled" xml:space="preserve"><value>The tiles have been rearranged. The game can now be finished.</value></data>
+  <data name="Mahjong_Solved" xml:space="preserve"><value>Well done, all cleared!</value></data>
+  <data name="Mahjong_SolvedAlone" xml:space="preserve"><value>And without a single hint or shuffle.</value></data>
+  <data name="Mahjong_SolvedText" xml:space="preserve"><value>Hints: {0}. Shuffled: {1}.</value></data>
+  <data name="Mahjong_ColAlone" xml:space="preserve"><value>Without help</value></data>
+  <data name="Mahjong_ColShuffles" xml:space="preserve"><value>Shuffled</value></data>
+  <data name="Mahjong_Taken" xml:space="preserve"><value>not free</value></data>
+  <data name="Mahjong_Dot" xml:space="preserve"><value>Circle {0}</value></data>
+  <data name="Mahjong_Bamboo" xml:space="preserve"><value>Bamboo {0}</value></data>
+  <data name="Mahjong_Character" xml:space="preserve"><value>Character {0}</value></data>
+  <data name="Mahjong_WindLetters" xml:space="preserve"><value>ESWN</value></data>
+  <data name="Mahjong_East" xml:space="preserve"><value>East wind</value></data>
+  <data name="Mahjong_South" xml:space="preserve"><value>South wind</value></data>
+  <data name="Mahjong_West" xml:space="preserve"><value>West wind</value></data>
+  <data name="Mahjong_North" xml:space="preserve"><value>North wind</value></data>
+  <data name="Mahjong_DragonRed" xml:space="preserve"><value>Red dragon</value></data>
+  <data name="Mahjong_DragonGreen" xml:space="preserve"><value>Green dragon</value></data>
+  <data name="Mahjong_DragonWhite" xml:space="preserve"><value>White dragon</value></data>
+  <data name="Mahjong_Flower" xml:space="preserve"><value>Flower</value></data>
+  <data name="Mahjong_Butterfly" xml:space="preserve"><value>Butterfly</value></data>
 </root>

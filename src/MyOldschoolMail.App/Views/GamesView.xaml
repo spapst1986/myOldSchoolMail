@@ -25,6 +25,16 @@
                     </StackPanel>
                 </DockPanel>
             </Border>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <l:Icon Kind="layers" Width="64" Height="64" Foreground="{StaticResource Blue}" Margin="0,0,24,0"/>
+                    <Button x:Name="MahjongButton" DockPanel.Dock="Right" Style="{StaticResource Filled}" l:Ui.Icon="layers" MinWidth="180" VerticalAlignment="Center" Margin="16,0,0,0" Click="OnMahjong"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{l:T Nav_Mahjong}" Style="{StaticResource H2}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{l:T Games_MahjongText}" Style="{StaticResource Hint}" FontSize="18"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

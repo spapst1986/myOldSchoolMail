@@ -119,6 +119,20 @@ public sealed class AppState
         set => Store.SetSetting("sudokucheck", value ? "1" : "0");
     }
 
+    /// <summary>Die zuletzt gewählte Stufe.</summary>
+    public MahjongLevel MahjongLevel
+    {
+        get => int.TryParse(Store.GetSetting("mahjonglevel"), out var v) ? (MahjongLevel)Math.Clamp(v, 0, 2) : MahjongLevel.Easy;
+        set => Store.SetSetting("mahjonglevel", ((int)value).ToString());
+    }
+
+    /// <summary>Steine, die man noch nicht nehmen kann, dunkler zeigen.</summary>
+    public bool MahjongDim
+    {
+        get => Store.GetSetting("mahjongdim") != "0";
+        set => Store.SetSetting("mahjongdim", value ? "1" : "0");
+    }
+
     public SchnapsenOptions Schnapsen
     {
         get => SchnapsenOptions.Load(Store.GetSetting("schnapsen"));

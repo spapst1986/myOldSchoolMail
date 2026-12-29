@@ -69,6 +69,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
 
+Noto Serif CJK (outlines of the Chinese characters on the Mahjong tiles)
+
+Copyright 2017-2023 Adobe (http://www.adobe.com/).
+The font is licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). The font itself is not included, only drawings
+made from 16 of its characters.
+
+==============================================================================
+
 Lucide (symbols)
 
 ISC License

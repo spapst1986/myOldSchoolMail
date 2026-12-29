@@ -17,7 +17,7 @@ public sealed record LocalUid(long RowId, string Uid, bool IsRead, bool KeepLoca
 /// </summary>
 public sealed class MailStore
 {
-    public const int SchemaVersion = 7;
+    public const int SchemaVersion = 8;
     private readonly string _connectionString;
 
     public string DatabasePath { get; }
@@ -48,7 +48,7 @@ public sealed class MailStore
         {
             Exec(con, "BEGIN;" + (version == 1 ? "ALTER TABLE accounts ADD COLUMN sign_in INTEGER NOT NULL DEFAULT 0;" : "")
                 + (version < 3 ? SendersTable : "") + (version < 4 ? SudokuTable : "") + (version < 5 ? SchnapsenTable : "")
-                + (version < 6 ? FoldersTable + QueueLocalDrafts : "") + SafeDomainsTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
+                + (version < 6 ? FoldersTable + QueueLocalDrafts : "") + (version < 7 ? SafeDomainsTable : "") + MahjongTable + $"PRAGMA user_version={SchemaVersion}; COMMIT;");
             return;
         }
         Exec(con, $"""
@@ -92,6 +92,7 @@ public sealed class MailStore
             {SendersTable}
             {SudokuTable}
             {SchnapsenTable}
+            {MahjongTable}
             {FoldersTable}
             {SafeDomainsTable}
             CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -104,6 +105,7 @@ public sealed class MailStore
     private const string SafeDomainsTable = "CREATE TABLE safe_domains(domain TEXT PRIMARY KEY, name TEXT NOT NULL, bank INTEGER NOT NULL);";
     private const string SudokuTable = "CREATE TABLE sudoku(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, points INTEGER NOT NULL, mistakes INTEGER NOT NULL, hints INTEGER NOT NULL);";
     private const string SchnapsenTable = "CREATE TABLE schnapsen(id INTEGER PRIMARY KEY, players INTEGER NOT NULL, won INTEGER NOT NULL, bummerl INTEGER NOT NULL);";
+    private const string MahjongTable = "CREATE TABLE mahjong(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, hints INTEGER NOT NULL, shuffles INTEGER NOT NULL);";
 
     // Ein gelöschter Ordner gibt seine Nummer nie weiter, sonst zeigte ein offenes Fenster plötzlich fremde E-Mails.
     private static readonly string FoldersTable = $"""
@@ -623,6 +625,31 @@ public sealed class MailStore
         var played = Query("SELECT players,COUNT(*),SUM(won),SUM(bummerl) FROM schnapsen GROUP BY players",
             r => new SchnapsenStatistics(r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3)));
         return [.. Enumerable.Range(2, 3).Select(n => played.FirstOrDefault(p => p.Players == n) ?? new(n, 0, 0, 0))];
+    }
+
+    // ---- Mahjong ----
+
+    /// <summary>Das angefangene Spiel.</summary>
+    public MahjongGame? LoadMahjong() => MahjongGame.Load(GetSetting("mahjonggame"));
+
+    public void SaveMahjong(MahjongGame game) => SetSetting("mahjonggame", game.Save());
+
+    /// <summary>Trägt ein fertiges Spiel ein und beendet es, damit es nicht doppelt zählt.</summary>
+    public void FinishMahjong(MahjongGame game)
+    {
+        using var con = Open();
+        using var tx = con.BeginTransaction();
+        Exec(con, "INSERT INTO mahjong(level,hints,shuffles) VALUES($l,$h,$s)", ("$l", (int)game.Level), ("$h", game.Hints), ("$s", game.Shuffles));
+        Exec(con, "DELETE FROM settings WHERE key='mahjonggame'");
+        tx.Commit();
+    }
+
+    /// <summary>Immer alle drei Stufen, auch noch nie gespielte.</summary>
+    public IReadOnlyList<MahjongStatistics> GetMahjongStatistics()
+    {
+        var played = Query("SELECT level,COUNT(*),SUM(hints=0 AND shuffles=0),SUM(hints),SUM(shuffles) FROM mahjong GROUP BY level",
+            r => new MahjongStatistics((MahjongLevel)r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3), r.GetInt32(4)));
+        return [.. Enum.GetValues<MahjongLevel>().Select(l => played.FirstOrDefault(p => p.Level == l) ?? new(l, 0, 0, 0, 0))];
     }
 
     // ---- Einstellungen ----
