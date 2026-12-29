@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -20,10 +21,13 @@ public partial class MahjongView : UserControl
         InitializeComponent();
         _levels = [.. Enum.GetValues<MahjongLevel>().Select(l => new RadioButton
         {
-            Content = Texts.Get("Mahjong_Level", LevelName(l), MahjongLayout.For(l).Places.Count), GroupName = "Level",
+            Content = Texts.Get("Mahjong_Level", LevelName(l), MahjongLayout.All(l)[0].Places.Count), GroupName = "Level",
         })];
         foreach (var level in _levels)
+        {
+            level.Checked += (_, _) => ShowPatterns();
             Levels.Children.Add(level);
+        }
         DimBox.IsChecked = Board.Dim = State.MahjongDim;
         Board.TileClicked += OnTile;
         _game = State.Store.LoadMahjong();
@@ -59,14 +63,35 @@ public partial class MahjongView : UserControl
         ShowPanel(StartPanel);
     }
 
+    private MahjongLevel ChosenLevel => (MahjongLevel)Array.FindIndex(_levels, l => l.IsChecked == true);
+
+    /// <summary>Die Muster der gewählten Stufe als kleine Bilder.</summary>
+    private void ShowPatterns()
+    {
+        Patterns.Children.Clear();
+        foreach (var layout in MahjongLayout.All(ChosenLevel))
+        {
+            var name = MahjongLayout.Name(layout.Pattern);
+            var content = new StackPanel();
+            content.Children.Add(new MahjongPreview(layout) { Width = 124, Height = 92 });
+            content.Children.Add(new TextBlock { Text = name, HorizontalAlignment = HorizontalAlignment.Center, Margin = new(0, 6, 0, 0) });
+            var button = new RadioButton { Content = content, GroupName = "Pattern", Tag = layout };
+            AutomationProperties.SetName(button, name);
+            Patterns.Children.Add(button);
+        }
+        var buttons = Patterns.Children.Cast<RadioButton>();
+        (buttons.FirstOrDefault(b => ((MahjongLayout)b.Tag).Pattern == State.MahjongPattern) ?? buttons.First()).IsChecked = true;
+    }
+
     private void OnNew(object sender, RoutedEventArgs e) => ShowStart();
 
     private void OnContinue(object sender, RoutedEventArgs e) => ShowGame();
 
     private void OnStart(object sender, RoutedEventArgs e)
     {
-        State.MahjongLevel = (MahjongLevel)Array.FindIndex(_levels, l => l.IsChecked == true);
-        _game = new MahjongGame(State.MahjongLevel, Random.Shared);
+        var layout = (MahjongLayout)Patterns.Children.Cast<RadioButton>().First(b => b.IsChecked == true).Tag;
+        (State.MahjongLevel, State.MahjongPattern) = (ChosenLevel, layout.Pattern);
+        _game = new MahjongGame(ChosenLevel, layout, Random.Shared);
         State.Store.SaveMahjong(_game);
         ShowGame();
     }

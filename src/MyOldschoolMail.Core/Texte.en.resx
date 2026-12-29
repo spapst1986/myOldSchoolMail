@@ -619,7 +619,7 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="CardPictures_Found" xml:space="preserve"><value>{0} of 20 cards got a picture from this folder.</value></data>
   <data name="CardPictures_NoneFound" xml:space="preserve"><value>There was no matching picture in this folder. The file name must contain the suit and the card, for example “Hearts King.jpg”.</value></data>
   <data name="Nav_Mahjong" xml:space="preserve"><value>Mahjong</value></data>
-  <data name="Games_MahjongText" xml:space="preserve"><value>Find matching tiles and clear them in pairs, in three levels.</value></data>
+  <data name="Games_MahjongText" xml:space="preserve"><value>Find matching tiles and clear them in pairs, in three levels and different patterns.</value></data>
   <data name="Mahjong_New" xml:space="preserve"><value>New game</value></data>
   <data name="Mahjong_Shuffle" xml:space="preserve"><value>Shuffle</value></data>
   <data name="Mahjong_ChooseLevel" xml:space="preserve"><value>How many tiles would you like?</value></data>
@@ -657,4 +657,12 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Mahjong_DragonWhite" xml:space="preserve"><value>White dragon</value></data>
   <data name="Mahjong_Flower" xml:space="preserve"><value>Flower</value></data>
   <data name="Mahjong_Butterfly" xml:space="preserve"><value>Butterfly</value></data>
+  <data name="Mahjong_ChoosePattern" xml:space="preserve"><value>Which pattern would you like?</value></data>
+  <data name="Mahjong_Turtle" xml:space="preserve"><value>Turtle</value></data>
+  <data name="Mahjong_Pyramid" xml:space="preserve"><value>Pyramid</value></data>
+  <data name="Mahjong_Fortress" xml:space="preserve"><value>Fortress</value></data>
+  <data name="Mahjong_Crown" xml:space="preserve"><value>Crown</value></data>
+  <data name="Mahjong_Heart" xml:space="preserve"><value>Heart</value></data>
+  <data name="Mahjong_Cat" xml:space="preserve"><value>Cat</value></data>
+  <data name="Mahjong_Dragon" xml:space="preserve"><value>Dragon</value></data>
 </root>

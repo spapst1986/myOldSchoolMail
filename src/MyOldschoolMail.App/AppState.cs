@@ -126,6 +126,13 @@ public sealed class AppState
         set => Store.SetSetting("mahjonglevel", ((int)value).ToString());
     }
 
+    /// <summary>Das zuletzt gewählte Legemuster.</summary>
+    public MahjongPattern MahjongPattern
+    {
+        get => int.TryParse(Store.GetSetting("mahjongpattern"), out var v) ? (MahjongPattern)v : MahjongPattern.Turtle;
+        set => Store.SetSetting("mahjongpattern", ((int)value).ToString());
+    }
+
     /// <summary>Steine, die man noch nicht nehmen kann, dunkler zeigen.</summary>
     public bool MahjongDim
     {
