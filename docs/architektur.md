@@ -130,6 +130,18 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md). I
 - Eigene Bilder des Benutzers für Karten und Farbzeichen (`CardPictures`) liegen verkleinert in den Einstellungen und damit in der
   Sicherung, ebenso seine Namen für die vier Farben, je Blatt getrennt. Die Namen der Mitspieler stehen in `SchnapsenOptions`.
 
+## Mahjong
+
+- Das Spiel für eine Person: gleiche, freie Steine paarweise abräumen. `MahjongLayout` hält die drei Aufbauten in halben Steinbreiten,
+  `MahjongGame` das laufende Spiel. **Wer einen Aufbau ändert, macht angefangene Spiele ungültig**, sie werden dann verworfen.
+- Jedes Spiel geht auf: Verteilt wird, indem der volle Aufbau paarweise geleert wird und jedes Paar dabei dasselbe Bild bekommt. Dieser
+  Weg (`_plan`) wird bei jedem Zug angepasst und liefert die Tipps. Passt er nicht mehr, sucht `FindPlan` durch Probieren einen neuen.
+- „Mischen“ verteilt nur die übrigen Steine neu, ebenfalls lösbar. Geht das an den alten Plätzen nicht (zwei Steine übereinander),
+  kommen sie auf die unterste Ebene.
+- Anders als im klassischen Satz gibt es jedes Bild genau viermal. Blumen und Jahreszeiten, von denen sonst verschiedene zusammenpassen,
+  sind durch Blume und Schmetterling ersetzt, damit ohne Ausnahme gilt: Nur gleiche Bilder gehören zusammen.
+- Die Bilder erzeugt `tools/make-mahjong.py` als `Mahjong.xaml`.
+
 ## Fehler melden
 
 `BugReport` öffnet ein vorausgefülltes GitHub-Formular im Browser. Ein direkter Versand bräuchte einen Zugangsschlüssel in der

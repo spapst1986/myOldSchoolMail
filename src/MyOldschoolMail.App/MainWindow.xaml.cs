@@ -176,6 +176,8 @@ public partial class MainWindow : Window
 
     public void ShowSchnapsen() => SetPage(new SchnapsenView(this), NavGames);
 
+    public void ShowMahjong() => SetPage(new MahjongView(this), NavGames);
+
     public void ShowSettings() => SetPage(new SettingsView(this), NavSettings);
 
     public void ShowBanks()
