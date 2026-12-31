@@ -16,7 +16,7 @@ wenige Funktionen, klare Texte.
 - Hinweis vor jedem Link, wohin er führt, und dass man sich bei Banken nie über einen Link anmelden soll
 - Datensicherung in einen Ordner nach Wahl, z. B. auf einen USB-Stick, und Wiederherstellung
 - Spiele, die nur erscheinen, wenn man sie einschaltet: Sudoku in vier Stufen mit Tipps, Punkten und
-  Statistik, Schnapsen zu zweit, zu dritt und zu viert mit einstellbaren Hausregeln und zwei Kartenbildern (auch eigene Bilder),
+  Statistik, Schnapsen zu zweit, zu dritt und zu viert mit einstellbaren Hausregeln und zwei Kartenbildern (auch eigene Bilder), wählbaren Tischen und Bildern der Mitspieler,
   Mahjong für eine Person (gleiche Steine paarweise abräumen) mit 72, 108 oder 144 Steinen und je vier Legemustern
 - zeigt beim Start an, wenn es eine neue Version gibt, und aktualisiert sich auf Knopfdruck
 - drei Schriftgrößen, Deutsch und Englisch

@@ -129,6 +129,12 @@ Veröffentlichen und ausprobieren: [veroeffentlichen.md](veroeffentlichen.md). I
   weder ins Programm noch ins Repo, auch nicht als Vorlage.
 - Eigene Bilder des Benutzers für Karten und Farbzeichen (`CardPictures`) liegen verkleinert in den Einstellungen und damit in der
   Sicherung, ebenso seine Namen für die vier Farben, je Blatt getrennt. Die Namen der Mitspieler stehen in `SchnapsenOptions`.
+- Den Tisch baut `SchnapsenView.Table.cs` nach jedem Zug neu auf. Damit Karten wandern, merkt es sich den Platz jeder offenen Karte und
+  lässt sie vom alten an den neuen fliegen (`Place`, `Motion`). Die Elemente stehen dabei schon am Ziel, deshalb darf jederzeit neu
+  aufgebaut werden. Bewegungen entfallen, wenn sie hier oder in Windows ausgeschaltet sind.
+- Zu zweit hat `SchnapsenHand` nach dem Stich schon nachgezogen. Bis man selbst abhebt, blendet die Anzeige diese Karten nur aus (`_undrawn`).
+- Die Bilder der Mitspieler zeichnet ebenfalls `tools/make-cards.py` (`AVATARS`), eigene liegen wie die Kartenbilder in den Einstellungen
+  (`PlayerPictures`). Die Tischflächen rechnet `tools/make-tables.py`; auf hellen Tischen gehört dunkle Schrift (`TableStyle.Ink`).
 
 ## Mahjong
 

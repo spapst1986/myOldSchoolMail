@@ -17,6 +17,12 @@ public sealed class CardFace : FrameworkElement
     public int Card { get; init; } = -1;
     public CardDeck Deck { get; init; }
 
+    /// <summary>1 = die Vorderseite liegt oben, 0 = die Rückseite, dazwischen wird die Karte gerade umgedreht.</summary>
+    public static readonly DependencyProperty FaceUpProperty = DependencyProperty.Register(nameof(FaceUp), typeof(double), typeof(CardFace),
+        new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public double FaceUp { get => (double)GetValue(FaceUpProperty); set => SetValue(FaceUpProperty, value); }
+
     private bool German => Deck != CardDeck.French;
 
     public CardFace(double width) => (Width, Height) = (width, width * 1.56);
@@ -54,12 +60,17 @@ public sealed class CardFace : FrameworkElement
     {
         dc.PushTransform(new ScaleTransform(ActualWidth / 100, ActualWidth / 100));
         var edge = new Pen((Brush)FindResource("Ink"), 1);
-        if (Card < 0)
+        var turning = Card >= 0 && FaceUp < 1;
+        if (turning)
+            dc.PushTransform(new ScaleTransform(Math.Max(0.02, Math.Abs(2 * FaceUp - 1)), 1, 50, 78));
+        if (Card < 0 || FaceUp < 0.5)
             Back(dc, edge);
         else if (CardPictures.Get(German, Card) is { } picture)
             Own(dc, edge, picture);
         else
             Front(dc, edge);
+        if (turning)
+            dc.Pop();
         dc.Pop();
     }
 

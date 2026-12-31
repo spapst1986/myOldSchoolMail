@@ -12,7 +12,14 @@
     <SolidColorBrush x:Key="RedTint" Color="#FBE9E9"/>
     <SolidColorBrush x:Key="Amber" Color="#A16207"/>
     <SolidColorBrush x:Key="AmberTint" Color="#FFF3CD"/>
+    <SolidColorBrush x:Key="Gold" Color="#F2B51D"/>
     <SolidColorBrush x:Key="Ink" Color="#14171A"/>
+    <!-- Einfärbige Spieltische, alle dunkel genug für weiße Schrift -->
+    <SolidColorBrush x:Key="TableBlue" Color="#1F4E79"/>
+    <SolidColorBrush x:Key="TableRed" Color="#7B1F2B"/>
+    <SolidColorBrush x:Key="TableViolet" Color="#4F3A78"/>
+    <SolidColorBrush x:Key="TableBrown" Color="#6B4528"/>
+    <SolidColorBrush x:Key="TableGray" Color="#4A5259"/>
     <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Tint" Color="#F6F7F5"/>
     <SolidColorBrush x:Key="Border" Color="#C9CEC7"/>
@@ -172,11 +179,17 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="B" Background="Transparent" CornerRadius="10">
-                        <ContentPresenter/>
-                    </Border>
+                    <!-- Das Gitter bleibt liegen, wenn sich die Karte hebt, sonst flackert sie am unteren Rand. -->
+                    <Grid Background="Transparent">
+                        <Border x:Name="B" Background="Transparent" CornerRadius="10" RenderTransformOrigin="0.5,1">
+                            <ContentPresenter/>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Blue}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="B" Property="Background" Value="{StaticResource Blue}"/>
+                            <Setter TargetName="B" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1.05" ScaleY="1.05"/></Setter.Value></Setter>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
