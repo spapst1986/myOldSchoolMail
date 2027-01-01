@@ -83,7 +83,7 @@ public static class CardPictures
     public static bool IsBadPicture(Exception ex) => ex is NotSupportedException or FileFormatException or FormatException or IOException or UnauthorizedAccessException
         or ArgumentException or OverflowException or System.Runtime.InteropServices.COMException;
 
-    private static BitmapSource Decode(byte[] data, int width)
+    internal static BitmapSource Decode(byte[] data, int width)
     {
         // Handyfotos liegen oft quer in der Datei und tragen nur einen Vermerk, wie sie zu drehen sind.
         var turn = Rotation.Rotate0;
@@ -114,7 +114,7 @@ public static class CardPictures
     }
 
     /// <summary>JPEG kennt keine durchsichtigen Stellen, ohne Unterlage würden sie schwarz.</summary>
-    private static BitmapSource OnWhite(BitmapSource image)
+    internal static BitmapSource OnWhite(BitmapSource image)
     {
         var visual = new DrawingVisual();
         var area = new Rect(0, 0, image.PixelWidth, image.PixelHeight);

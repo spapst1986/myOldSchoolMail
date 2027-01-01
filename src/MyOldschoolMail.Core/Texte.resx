@@ -459,12 +459,12 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider zählt doppelt</value></data>
   <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Wer ohne einen einzigen Punkt verliert, bekommt zwei Bummerl.</value></data>
   <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>Kurz erklärt</value></data>
-  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer in einem Spiel zuerst 66 Punkte hat, gewinnt es und bekommt 1 bis 3 Punkte für die Partie. Wer in der Partie zuerst 7 Punkte hat, gewinnt sie, der andere bekommt ein Bummerl. König und {0} einer Farbe zählen beim Ausspielen 20 Punkte, in Trumpf 40. Das sagt das Programm von selbst an. Als Merker liegt dafür in Ihren Stichen eine Karte offen.</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Wer in einem Spiel zuerst 66 Punkte hat, gewinnt es und bekommt 1 bis 3 Punkte für die Partie. Wer in der Partie zuerst 7 Punkte hat, gewinnt sie, der andere bekommt ein Bummerl. König und {0} einer Farbe zählen beim Ausspielen 20 Punkte, in Trumpf 40. Das sagt das Programm von selbst an. Als Merker liegt dafür in Ihren Stichen eine Karte offen. Ein Klick auf den Stapel hebt ab, ein Klick auf die offene Trumpfkarte dreht zu.</value></data>
   <data name="Schnapsen_Help3" xml:space="preserve"><value>Wer die höchste Ansage macht, spielt allein gegen die beiden anderen und darf zwei Karten tauschen. Gewonnen hat, wer zuerst 24 Punkte erreicht. Wer dann am wenigsten hat, bekommt ein Bummerl.</value></data>
   <data name="Schnapsen_Help4" xml:space="preserve"><value>Sie spielen mit dem Partner gegenüber gegen die beiden anderen. Links vom Geber wird nach drei Karten der Trumpf bestimmt. Dann kann jeder ein höheres Spiel ansagen. Gewonnen hat, wer zuerst 24 Punkte erreicht.</value></data>
   <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): mit den ersten drei Stichen, zu dritt vier, 66 Punkte. Gang (9): alle Stiche ohne Trumpf. Bauernschnapser (12): alle Stiche mit Trumpf. Kontraschnapser (12) und Kontrabauernschnapser (24) sagen die Gegner des Trumpfansagers an. Diese Stiche muss der Ansager selbst machen.</value></data>
   <data name="Schnapsen_Replace" xml:space="preserve"><value>Bei „Neue Partie“ wird die angefangene Partie verworfen.</value></data>
-  <data name="Schnapsen_Names" xml:space="preserve"><value>Wie heißen die Mitspieler?</value></data>
+  <data name="Schnapsen_Names" xml:space="preserve"><value>Namen und Bilder der Mitspieler</value></data>
   <data name="Schnapsen_NamesText" xml:space="preserve"><value>Zu viert ist der zweite Ihr Partner. Ein leeres Feld bekommt wieder den üblichen Namen.</value></data>
   <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
   <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
@@ -665,4 +665,40 @@ Ein Bildschirmfoto fügen Sie dort mit den Tasten Strg und V in das Textfeld ein
   <data name="Mahjong_Heart" xml:space="preserve"><value>Herz</value></data>
   <data name="Mahjong_Cat" xml:space="preserve"><value>Katze</value></data>
   <data name="Mahjong_Dragon" xml:space="preserve"><value>Drache</value></data>
+  <data name="Schnapsen_DrawByHand" xml:space="preserve"><value>Zu zweit selbst vom Stapel abheben</value></data>
+  <data name="Schnapsen_Animate" xml:space="preserve"><value>Karten bewegen sich</value></data>
+  <data name="Schnapsen_Table" xml:space="preserve"><value>Tisch</value></data>
+  <data name="Schnapsen_Picture" xml:space="preserve"><value>Bild wählen</value></data>
+  <data name="Schnapsen_Draw" xml:space="preserve"><value>Abheben</value></data>
+  <data name="Schnapsen_PleaseDraw" xml:space="preserve"><value>Bitte heben Sie ab.</value></data>
+  <data name="Schnapsen_Stack" xml:space="preserve"><value>Stapel</value></data>
+  <data name="Schnapsen_CloseHere" xml:space="preserve"><value>{0}: anklicken zum Zudrehen</value></data>
+  <data name="Schnapsen_ExchangeHere" xml:space="preserve"><value>Austauschen</value></data>
+  <data name="Schnapsen_MeldHere" xml:space="preserve"><value>{0} ansagen</value></data>
+  <data name="Schnapsen_MeldHint" xml:space="preserve"><value>Spielt {0} aus</value></data>
+  <data name="Schnapsen_TableFelt" xml:space="preserve"><value>Grüner Teppich</value></data>
+  <data name="Schnapsen_TableWood" xml:space="preserve"><value>Holz</value></data>
+  <data name="Schnapsen_TableLightMarble" xml:space="preserve"><value>Heller Marmor</value></data>
+  <data name="Schnapsen_TableDarkMarble" xml:space="preserve"><value>Dunkler Marmor</value></data>
+  <data name="Schnapsen_TableGreen" xml:space="preserve"><value>Grün</value></data>
+  <data name="Schnapsen_TableBlue" xml:space="preserve"><value>Blau</value></data>
+  <data name="Schnapsen_TableRed" xml:space="preserve"><value>Rot</value></data>
+  <data name="Schnapsen_TableViolet" xml:space="preserve"><value>Violett</value></data>
+  <data name="Schnapsen_TableBrown" xml:space="preserve"><value>Braun</value></data>
+  <data name="Schnapsen_TableGray" xml:space="preserve"><value>Grau</value></data>
+  <data name="Face_Title" xml:space="preserve"><value>Bild für {0}</value></data>
+  <data name="Face_Own" xml:space="preserve"><value>Eigenes Bild öffnen</value></data>
+  <data name="Face_Mine" xml:space="preserve"><value>Eigenes Bild</value></data>
+  <data name="Face_Text" xml:space="preserve"><value>Klicken Sie auf ein Bild. Sie können auch ein eigenes Foto von Ihrem Computer verwenden.</value></data>
+  <data name="Face_w1" xml:space="preserve"><value>Frau mit weißen Locken und Brille</value></data>
+  <data name="Face_w2" xml:space="preserve"><value>Frau mit braunen Haaren</value></data>
+  <data name="Face_w3" xml:space="preserve"><value>Frau mit grauem Haarknoten</value></data>
+  <data name="Face_w4" xml:space="preserve"><value>Frau mit langen blonden Haaren</value></data>
+  <data name="Face_w5" xml:space="preserve"><value>Frau mit dunklen Locken und Brille</value></data>
+  <data name="Face_m1" xml:space="preserve"><value>Mann mit Trachtenhut</value></data>
+  <data name="Face_m2" xml:space="preserve"><value>Mann mit grauen Haaren und Brille</value></data>
+  <data name="Face_m3" xml:space="preserve"><value>Mann mit Vollbart</value></data>
+  <data name="Face_m4" xml:space="preserve"><value>Mann mit Schirmmütze</value></data>
+  <data name="Face_m5" xml:space="preserve"><value>Mann mit roten Haaren</value></data>
+  <data name="Face_n" xml:space="preserve"><value>Ohne Gesicht</value></data>
 </root>

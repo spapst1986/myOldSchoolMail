@@ -197,6 +197,14 @@ public sealed class SchnapsenTests : IDisposable
         Assert.Equal(["Mimi", "", "Karl"], SchnapsenOptions.Load(new SchnapsenOptions { Names = ["Mimi", "", "Karl"] }.Save()).Names);
         Assert.Equal(["", "", ""], SchnapsenOptions.Load("{\"Level\":2}").Names);
         Assert.Equal(["", "", ""], SchnapsenOptions.Load("{\"Names\":[\"Mimi\"]}").Names);
+
+        // Einstellungen aus älteren Versionen kennen weder Bilder noch Tische.
+        var old = SchnapsenOptions.Load("""{"Level":2,"Names":["Mimi","",""]}""");
+        Assert.Equal(("Mimi", SchnapsenLevel.Hard, SchnapsenTable.Felt, true, true), (old.Names[0], old.Level, old.Table, old.Animate, old.DrawByHand));
+        Assert.Equal(new SchnapsenOptions().Faces, old.Faces);
+        var chosen = new SchnapsenOptions { Faces = [SchnapsenOptions.OwnFace, "m2", "w4", "n"], Table = SchnapsenTable.DarkMarble, Animate = false, DrawByHand = false };
+        Assert.Equivalent(chosen, SchnapsenOptions.Load(chosen.Save()), strict: true);
+        Assert.Equal(4, SchnapsenOptions.Load("""{"Faces":["n"]}""").Faces.Length);
     }
 
     [Fact]

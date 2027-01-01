@@ -52,6 +52,9 @@ public sealed record SchnapsenRules
 /// <summary>Das Kartenbild. Die beiden doppeldeutschen haben dieselben Zeichnungen und unterscheiden sich nur in D und B oder O und U.</summary>
 public enum CardDeck { German, GermanOberUnter, French }
 
+/// <summary>Worauf gespielt wird.</summary>
+public enum SchnapsenTable { Felt, Wood, LightMarble, DarkMarble, Green, Blue, Red, Violet, Brown, Gray }
+
 /// <summary>Alles von der Einrichtungsseite. Karten, Spielstärke und Pause wirken sofort, die Regeln ab der nächsten Partie.</summary>
 public sealed record SchnapsenOptions
 {
@@ -77,13 +80,27 @@ public sealed record SchnapsenOptions
     /// <summary>Eigene Namen der drei Mitspieler, leer = der übliche.</summary>
     public string[] Names { get; init; } = ["", "", ""];
 
+    /// <summary>Das eigene Bild des Benutzers statt eines mitgelieferten.</summary>
+    public const string OwnFace = "own";
+
+    /// <summary>Je Spieler das Bild über dem Namen: „avatar-…“ aus Cards.xaml ohne den Anfang oder <see cref="OwnFace"/>.</summary>
+    public string[] Faces { get; init; } = ["n", "w1", "m1", "w3"];
+
+    public SchnapsenTable Table { get; init; }
+
+    /// <summary>Karten fliegen sichtbar von Platz zu Platz.</summary>
+    public bool Animate { get; init; } = true;
+
+    /// <summary>Zu zweit wartet das Spiel nach dem Stich, bis man selbst vom Stapel abhebt.</summary>
+    public bool DrawByHand { get; init; } = true;
+
     public string Save() => JsonSerializer.Serialize(this);
 
     public static SchnapsenOptions Load(string? json)
     {
         try
         {
-            return string.IsNullOrEmpty(json) ? new() : JsonSerializer.Deserialize<SchnapsenOptions>(json) is { Rules.Players: >= 2 and <= 4, Names: [not null, not null, not null] } o ? o : new();
+            return string.IsNullOrEmpty(json) ? new() : JsonSerializer.Deserialize<SchnapsenOptions>(json) is { Rules.Players: >= 2 and <= 4, Names: [not null, not null, not null], Faces: [not null, not null, not null, not null] } o ? o : new();
         }
         catch (JsonException)
         {

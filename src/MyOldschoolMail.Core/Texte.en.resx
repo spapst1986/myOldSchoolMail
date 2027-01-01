@@ -459,12 +459,12 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Schnapsen_RuleSchneider" xml:space="preserve"><value>Schneider counts double</value></data>
   <data name="Schnapsen_RuleSchneiderText" xml:space="preserve"><value>Whoever loses without a single point gets two Bummerl.</value></data>
   <data name="Schnapsen_HelpTitle" xml:space="preserve"><value>In short</value></data>
-  <data name="Schnapsen_Help2" xml:space="preserve"><value>Whoever gets 66 card points first wins the hand and scores 1 to 3 points. The first to reach 7 points wins the game, and the other gets a Bummerl. King and {0} of one suit count 20 card points when led, or 40 in trumps. The program announces this for you. As a reminder, one card in your tricks lies face up.</value></data>
+  <data name="Schnapsen_Help2" xml:space="preserve"><value>Whoever gets 66 card points first wins the hand and scores 1 to 3 points. The first to reach 7 points wins the game, and the other gets a Bummerl. King and {0} of one suit count 20 card points when led, or 40 in trumps. The program announces this for you. As a reminder, one card in your tricks lies face up. Click the stack to draw, or the open trump card to close.</value></data>
   <data name="Schnapsen_Help3" xml:space="preserve"><value>Whoever makes the highest bid plays alone against the other two and may swap two cards. The first to reach 24 points wins. Whoever then has the fewest gets a Bummerl.</value></data>
   <data name="Schnapsen_Help4" xml:space="preserve"><value>You and the partner opposite play against the other two. The player to the left of the dealer chooses trumps after three cards. Then everyone can announce a higher game. The first side to reach 24 points wins.</value></data>
   <data name="Schnapsen_HelpBids" xml:space="preserve"><value>Schnapser (6): 66 card points with the first three tricks, or four with three players. Gang (9): all tricks without trumps. Bauernschnapser (12): all tricks with trumps. Kontraschnapser (12) and Kontrabauernschnapser (24) are announced by the opponents of the player who chose trumps. The declarer must take these tricks alone.</value></data>
   <data name="Schnapsen_Replace" xml:space="preserve"><value>“New game” discards the game you have started.</value></data>
-  <data name="Schnapsen_Names" xml:space="preserve"><value>What are the other players called?</value></data>
+  <data name="Schnapsen_Names" xml:space="preserve"><value>Names and pictures of the players</value></data>
   <data name="Schnapsen_NamesText" xml:space="preserve"><value>With four players, the second one is your partner. An empty box gets the usual name back.</value></data>
   <data name="Schnapsen_Name1" xml:space="preserve"><value>Rosi</value></data>
   <data name="Schnapsen_Name2" xml:space="preserve"><value>Franz</value></data>
@@ -665,4 +665,40 @@ To add the screenshot, press Ctrl and V in the text box there.</value></data>
   <data name="Mahjong_Heart" xml:space="preserve"><value>Heart</value></data>
   <data name="Mahjong_Cat" xml:space="preserve"><value>Cat</value></data>
   <data name="Mahjong_Dragon" xml:space="preserve"><value>Dragon</value></data>
+  <data name="Schnapsen_DrawByHand" xml:space="preserve"><value>With two players, draw from the stack myself</value></data>
+  <data name="Schnapsen_Animate" xml:space="preserve"><value>Cards move</value></data>
+  <data name="Schnapsen_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Schnapsen_Picture" xml:space="preserve"><value>Choose picture</value></data>
+  <data name="Schnapsen_Draw" xml:space="preserve"><value>Draw</value></data>
+  <data name="Schnapsen_PleaseDraw" xml:space="preserve"><value>Please draw a card.</value></data>
+  <data name="Schnapsen_Stack" xml:space="preserve"><value>Stack</value></data>
+  <data name="Schnapsen_CloseHere" xml:space="preserve"><value>{0}: click to close the stack</value></data>
+  <data name="Schnapsen_ExchangeHere" xml:space="preserve"><value>Exchange</value></data>
+  <data name="Schnapsen_MeldHere" xml:space="preserve"><value>Declare {0}</value></data>
+  <data name="Schnapsen_MeldHint" xml:space="preserve"><value>Plays {0}</value></data>
+  <data name="Schnapsen_TableFelt" xml:space="preserve"><value>Green felt</value></data>
+  <data name="Schnapsen_TableWood" xml:space="preserve"><value>Wood</value></data>
+  <data name="Schnapsen_TableLightMarble" xml:space="preserve"><value>Light marble</value></data>
+  <data name="Schnapsen_TableDarkMarble" xml:space="preserve"><value>Dark marble</value></data>
+  <data name="Schnapsen_TableGreen" xml:space="preserve"><value>Green</value></data>
+  <data name="Schnapsen_TableBlue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Schnapsen_TableRed" xml:space="preserve"><value>Red</value></data>
+  <data name="Schnapsen_TableViolet" xml:space="preserve"><value>Violet</value></data>
+  <data name="Schnapsen_TableBrown" xml:space="preserve"><value>Brown</value></data>
+  <data name="Schnapsen_TableGray" xml:space="preserve"><value>Gray</value></data>
+  <data name="Face_Title" xml:space="preserve"><value>Picture for {0}</value></data>
+  <data name="Face_Own" xml:space="preserve"><value>Open my own picture</value></data>
+  <data name="Face_Mine" xml:space="preserve"><value>My own picture</value></data>
+  <data name="Face_Text" xml:space="preserve"><value>Click a picture. You can also use a photo from your computer.</value></data>
+  <data name="Face_w1" xml:space="preserve"><value>Woman with white curls and glasses</value></data>
+  <data name="Face_w2" xml:space="preserve"><value>Woman with brown hair</value></data>
+  <data name="Face_w3" xml:space="preserve"><value>Woman with a grey bun</value></data>
+  <data name="Face_w4" xml:space="preserve"><value>Woman with long blond hair</value></data>
+  <data name="Face_w5" xml:space="preserve"><value>Woman with dark curls and glasses</value></data>
+  <data name="Face_m1" xml:space="preserve"><value>Man with an alpine hat</value></data>
+  <data name="Face_m2" xml:space="preserve"><value>Man with grey hair and glasses</value></data>
+  <data name="Face_m3" xml:space="preserve"><value>Man with a full beard</value></data>
+  <data name="Face_m4" xml:space="preserve"><value>Man with a flat cap</value></data>
+  <data name="Face_m5" xml:space="preserve"><value>Man with red hair</value></data>
+  <data name="Face_n" xml:space="preserve"><value>No face</value></data>
 </root>

@@ -110,7 +110,7 @@ def tree(x, y, crown, dots=None, k=1.0):
 
 # ---- Kopf und Körper, Mitte bei x = 0, Kinn bei y = 88 ----
 
-def head(hair, beard="", eyes=INK, old=False, woman=False, brow=2.6):
+def head(hair, beard="", eyes=INK, old=False, woman=False, brow=2.6, smile=False):
     p = [s("M-12,76 L-13,100 L13,100 L12,76 Z", SKIN), s("M-12,84 C-5,92 6,92 12,84 L12,90 C5,97 -5,97 -12,90 Z", SHADE, None),
          s("M-23,46 C-23,28 23,28 23,46 L22,62 C20,78 9,89 0,89 C-9,89 -20,78 -22,62 Z", SKIN),
          s("M10,34 C22,38 22,46 21,62 C19,76 11,86 3,88 C14,76 16,56 10,34 Z", "#22A0501E", None),
@@ -128,7 +128,9 @@ def head(hair, beard="", eyes=INK, old=False, woman=False, brow=2.6):
         p.append(s("M0,71 C-6,67 -13,70 -18,77 C-10,79 -4,78 0,74 C4,78 10,79 18,77 C13,70 6,67 0,71 Z", hair, INK, 1.6))
         if beard != "moustache":
             p.append(line("M-4,79 C-1,81 2,81 5,79", DARKRED, 2.4))
-    if beard in ("", "moustache"):
+    if smile and beard in ("", "moustache"):
+        p.append(s("M-10,75.5 C-4,78 4,78 10,75.5 C7,84.5 -7,84.5 -10,75.5 Z", WHITE, DARKRED if woman else "#8A3B2A", 2.2))
+    elif beard in ("", "moustache"):
         p.append(s("M-7,78 C-3,76 3,76 7,78 C3,82.5 -3,82.5 -7,78 Z", RED if woman else "#C4705C", DARKRED, 1.2))
     if old:
         p.append(line("M-20,63 L-16,65 M20,63 L16,65 M-8,40 C-3,38 3,38 8,40", "#A9714C", 1.3))
@@ -372,11 +374,88 @@ PICTURES = {
 }
 
 
+# ---- Bilder der Mitspieler (120 × 120, in der Oberfläche rund ausgeschnitten) ----
+
+def glasses(color=INK):
+    return [s(ell(-10.5, 57, 8.6, 7.6), "#30FFFFFF", color, 2), s(ell(10.5, 57, 8.6, 7.6), "#30FFFFFF", color, 2),
+            line("M-2,56 C-1,54.5 1,54.5 2,56 M-19,55 L-23,53 M19,55 L23,53", color, 2)]
+
+
+def ears():
+    return [s(ell(-23.5, 61, 4, 6.5), SKIN, INK, 2), s(ell(23.5, 61, 4, 6.5), SKIN, INK, 2)]
+
+
+def short_hair(color):
+    return [s("M-25,56 C-31,22 -14,14 2,15 C21,13 31,28 25,56 C24,47 21,41 15,37 C5,41 -8,40 -15,35 C-20,40 -23,47 -25,56 Z", color)]
+
+
+def fringe(color):
+    return [s("M-25,58 C-31,24 -12,15 1,16 C16,14 31,26 25,58 C23,47 17,40 6,33 C-2,41 -16,43 -21,45 C-23,48 -24,52 -25,58 Z", color)]
+
+
+def side_hair(color):
+    return [s("M-24,62 C-31,56 -30,42 -23,37 C-20,44 -21,54 -24,62 Z M24,62 C31,56 30,42 23,37 C20,44 21,54 24,62 Z", color)]
+
+
+def curls(color):
+    spots = ((-24, 66, 9), (-28, 52, 10), (-24, 37, 11), (-12, 25, 11), (4, 21, 11), (18, 28, 11), (27, 41, 10), (28, 56, 10), (24, 68, 8))
+    return [s(ell(x, y, r), color, INK, 2) for x, y, r in spots]
+
+
+def shirt(color, collar=WHITE):
+    return coat(color, color) + [s("M-14,97 L0,112 L-9,122 L-22,102 Z M14,97 L0,112 L9,122 L22,102 Z", collar, INK, 2)]
+
+
+def pullover(color, trim):
+    return coat(color, color) + [s("M-19,97 C-9,110 9,110 19,97 L22,103 C10,119 -10,119 -22,103 Z", trim, INK, 2)]
+
+
+def pearls():
+    return [s(ell(x, y, 2.8), WHITE, INK, 1) for x, y in ((-14, 99), (-9, 104), (-3, 107), (4, 107), (10, 104), (15, 99))]
+
+
+def alpine_hat(color, band):
+    return [s("M-36,38 C-18,46 18,46 36,38 C32,31 25,31 20,31 C19,14 13,6 4,11 C-6,3 -18,12 -20,31 C-26,31 -32,32 -36,38 Z", color),
+            s("M-20,31 C-8,36 8,36 20,31 L19,24 C8,29 -8,29 -19,24 Z", band, INK, 1.8)] + feather(15, 26, WHITE, 0.6)
+
+
+def flat_cap(color):
+    return [s("M-27,40 C-31,20 -12,12 4,14 C22,15 30,25 28,38 C16,32 -8,33 -27,40 Z", color),
+            s("M-27,40 C-12,31 14,31 29,38 C33,42 26,44 20,42 C6,38 -10,39 -20,44 C-26,46 -30,44 -27,40 Z", color),
+            line("M4,14 C6,20 6,26 4,32", SHADE, 2)]
+
+
+def avatar(sky, *parts):
+    return [s("M0,0 L120,0 L120,120 L0,120 Z", sky, None)] + move([x for p in parts for x in (p if isinstance(p, list) else [p])], 60, 4)
+
+
+SNOW, ASH, CHESTNUT, BLOND, DARK, COPPER = "#ECEAE4", "#A7A9AC", "#6B3F22", "#E3BC63", "#33261E", "#B5562B"
+
+AVATARS = {
+    # Frauen
+    "w1": avatar("#CFE6F5", curls(SNOW), pullover("#7E57A0", "#B79AD0"), head(SNOW, old=True, woman=True, smile=True), fringe(SNOW), glasses("#7A3E3E"), pearls()),
+    "w2": avatar("#FBE3C8", hair_back(CHESTNUT, 92, 30), pullover(DARKRED, "#D96A6A"), head(CHESTNUT, woman=True, smile=True), fringe(CHESTNUT)),
+    "w3": avatar("#DCEFD9", s(ell(0, 14, 12), ASH), ears(), shirt("#2F7F86"), head(ASH, old=True, woman=True, smile=True), short_hair(ASH), s(ell(-24, 70, 2.6), GOLD, INK, 1), s(ell(24, 70, 2.6), GOLD, INK, 1)),
+    "w4": avatar("#E9DDF3", hair_back(BLOND, 104, 31), shirt(BLUE), head(BLOND, eyes=BLUE, woman=True, smile=True), fringe(BLOND)),
+    "w5": avatar("#FFF0C2", curls(DARK), pullover("#D9822B", GOLD), head(DARK, woman=True, smile=True), fringe(DARK), glasses(INK)),
+    # Männer
+    "m1": avatar("#D9E8D2", ears(), side_hair(SNOW), shirt("#3E6B47"), head(SNOW, "moustache", old=True, smile=True), alpine_hat("#4C6B3A", DARKRED)),
+    "m2": avatar("#CFE0F2", ears(), side_hair(ASH), shirt("#5E7FA8"), head(ASH, old=True, smile=True), side_hair(ASH), glasses(INK)),
+    "m3": avatar("#F7E2CF", ears(), pullover("#35506E", "#8FA9C4"), head(CHESTNUT, "full", smile=True), short_hair(CHESTNUT)),
+    "m4": avatar("#E4E6EA", ears(), shirt(DARKRED), head(ASH, "moustache", old=True, smile=True), side_hair(ASH), flat_cap("#6E6353")),
+    "m5": avatar("#DDF0EE", ears(), pullover("#2E7D32", "#A5D6A7"), head(COPPER, smile=True), short_hair(COPPER)),
+    # Ohne Gesicht: gilt für den Spieler selbst, bis er etwas auswählt.
+    "n": [s("M0,0 L120,0 L120,120 L0,120 Z", "#E3EEF9", None), s(ell(60, 47, 22), BLUE, None), s("M16,124 C16,92 36,78 60,78 C84,78 104,92 104,124 Z", BLUE, None)],
+}
+
+
 def drawings():
     for name, shapes in SUITS.items():
         yield "suit-" + name, 100, 100, shapes
     for name, shapes in PICTURES.items():
         yield name, 200, 162, shapes
+    for name, shapes in AVATARS.items():
+        yield "avatar-" + name, 120, 120, shapes
 
 
 def xaml():

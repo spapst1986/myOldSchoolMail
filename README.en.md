@@ -15,7 +15,7 @@ A simple email program for Windows, made for people over 60: large text, large s
 - A calendar that only appears once it is switched on, without reminders
 - Backup to a folder of your choice, for example a USB stick, and restore
 - Games that only appear once switched on: Sudoku in four levels with hints, points and statistics, and the
-  Austrian card game Schnapsen for two, three or four players with adjustable house rules,
+  Austrian card game Schnapsen for two, three or four players with adjustable house rules, tables and player pictures,
   and Mahjong solitaire (clearing matching tiles in pairs) with 72, 108 or 144 tiles and four patterns each
 - Shows at startup when there is a new version, and updates at the click of a button
 - Three text sizes, German and English

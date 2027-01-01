@@ -1,6 +1,6 @@
 # Datenschutzerklärung für myOldSchoolMail
 
-[English version below](#privacy-policy-for-myoldschoolmail) · Stand: 26. Dezember 2026
+[English version below](#privacy-policy-for-myoldschoolmail) · Stand: 31. Dezember 2026
 
 Herausgeber ist MyArea.at, erreichbar über [www.myarea.at](https://www.myarea.at).
 
@@ -9,7 +9,7 @@ Benutzerkonto beim Herausgeber.
 
 ## Was auf Ihrem Computer liegt
 
-E-Mails mit Anhängen, Adressbuch, Kalender, Spielstände, Einstellungen, die Liste Ihrer Banken, sicheren und gesperrten Absender
+E-Mails mit Anhängen, Adressbuch, Kalender, Spielstände, Einstellungen, eigene Bilder für die Spiele, die Liste Ihrer Banken, sicheren und gesperrten Absender
 und Ihre Zugangsdaten. Das Passwort oder der Schlüssel von Microsoft ist mit Ihrem Windows-Benutzerkonto verschlüsselt. Die E-Mails selbst sind nicht verschlüsselt, auch nicht in der
 Datensicherung. Die Sicherung enthält keine Passwörter.
 
@@ -45,7 +45,7 @@ Datensicherungen liegen in dem Ordner, den Sie gewählt haben, sonst unter „Do
 
 # Privacy policy for myOldSchoolMail
 
-As of 26 December 2026
+As of 31 December 2026
 
 The publisher is MyArea.at, which you can reach at [www.myarea.at](https://www.myarea.at).
 
@@ -53,7 +53,7 @@ The publisher is MyArea.at, which you can reach at [www.myarea.at](https://www.m
 
 ## What is kept on your computer
 
-Emails and attachments, address book, calendar, games, settings, the list of your banks, safe and blocked senders, and your sign-in details. The password, or the key from Microsoft,
+Emails and attachments, address book, calendar, games, settings, your own pictures for the games, the list of your banks, safe and blocked senders, and your sign-in details. The password, or the key from Microsoft,
 is encrypted with your Windows user account. The emails themselves are not encrypted, nor are they in the backup. The backup contains no
 passwords.
 

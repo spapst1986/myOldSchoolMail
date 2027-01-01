@@ -28,12 +28,13 @@
                         <WrapPanel x:Name="ScorePanel" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16,0,0,0"/>
                     </UniformGrid>
                 </Border>
-                <Border Background="{StaticResource Green}">
+                <Border x:Name="TableTop" ClipToBounds="True">
                     <!-- Der Tisch wächst mit dem Fenster. -->
                     <Viewbox Stretch="Uniform" MaxHeight="900">
-                        <Grid Width="900" Height="530">
+                        <Grid Width="900" Height="570">
                             <Canvas x:Name="Table"/>
-                            <TextBlock x:Name="InfoText" FontSize="20" FontWeight="SemiBold" Foreground="White" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Bottom"
+                            <Canvas x:Name="Effects" IsHitTestVisible="False"/>
+                            <TextBlock x:Name="InfoText" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Bottom"
                                        Margin="20,0,20,172" AutomationProperties.LiveSetting="Polite"/>
                             <Border x:Name="AskPanel" Background="{StaticResource Surface}" CornerRadius="10" Padding="22,14" MaxWidth="840" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,172">
                                 <StackPanel>
@@ -43,6 +44,8 @@
                                 </StackPanel>
                             </Border>
                             <StackPanel x:Name="HandPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+                            <!-- Austauschen und Ansagen direkt über den Karten -->
+                            <Canvas x:Name="HandActions"/>
                             <Border x:Name="TricksPanel" Background="{StaticResource Surface}" BorderBrush="{StaticResource FieldBorder}" BorderThickness="1.5" CornerRadius="10" Padding="22,14"
                                     MaxWidth="870" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
                                 <StackPanel>
@@ -91,17 +94,26 @@
                                 <RadioButton x:Name="MediumBox" GroupName="Strength" Content="{l:T Schnapsen_Medium}" Click="OnOption"/>
                                 <RadioButton x:Name="HardBox" GroupName="Strength" Content="{l:T Schnapsen_Hard}" Click="OnOption"/>
                             </WrapPanel>
+                            <CheckBox x:Name="DrawBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_DrawByHand}" TextWrapping="Wrap"/></CheckBox>
                             <CheckBox x:Name="WaitBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_Wait}" TextWrapping="Wrap"/></CheckBox>
                             <CheckBox x:Name="FirstTrickBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_SeeFirstTrick}" TextWrapping="Wrap"/></CheckBox>
+                            <CheckBox x:Name="AnimateBox" Click="OnOption"><TextBlock Text="{l:T Schnapsen_Animate}" TextWrapping="Wrap"/></CheckBox>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Schnapsen_Table}" Style="{StaticResource H2}"/>
+                            <WrapPanel x:Name="TableList"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{l:T Schnapsen_Names}" Style="{StaticResource H2}"/>
                             <WrapPanel>
-                                <TextBox x:Name="Name1Box" Width="210" MaxLength="16" Margin="0,0,12,10" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name1}"/>
-                                <TextBox x:Name="Name2Box" Width="210" MaxLength="16" Margin="0,0,12,10" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name2}"/>
-                                <TextBox x:Name="Name3Box" Width="210" MaxLength="16" Margin="0,0,12,10" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name3}"/>
+                                <StackPanel Width="222"><ContentControl x:Name="Face0" Focusable="False"/><TextBlock Text="{l:T Schnapsen_You}" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,12,0" Height="48" Padding="0,10,0,0"/><Button x:Name="Face0Button" Content="{l:T Schnapsen_Picture}" l:Ui.Icon="image" Margin="0,10,12,14" Click="OnFace"/></StackPanel>
+                                <StackPanel x:Name="Player1" Width="222"><ContentControl x:Name="Face1" Focusable="False"/><TextBox x:Name="Name1Box" MaxLength="16" Height="48" Margin="0,0,12,0" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name1}"/><Button x:Name="Face1Button" Content="{l:T Schnapsen_Picture}" l:Ui.Icon="image" Margin="0,10,12,14" Click="OnFace"/></StackPanel>
+                                <StackPanel x:Name="Player2" Width="222"><ContentControl x:Name="Face2" Focusable="False"/><TextBox x:Name="Name2Box" MaxLength="16" Height="48" Margin="0,0,12,0" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name2}"/><Button x:Name="Face2Button" Content="{l:T Schnapsen_Picture}" l:Ui.Icon="image" Margin="0,10,12,14" Click="OnFace"/></StackPanel>
+                                <StackPanel x:Name="Player3" Width="222"><ContentControl x:Name="Face3" Focusable="False"/><TextBox x:Name="Name3Box" MaxLength="16" Height="48" Margin="0,0,12,0" TextChanged="OnName" AutomationProperties.Name="{l:T Schnapsen_Name3}"/><Button x:Name="Face3Button" Content="{l:T Schnapsen_Picture}" l:Ui.Icon="image" Margin="0,10,12,14" Click="OnFace"/></StackPanel>
                             </WrapPanel>
                             <TextBlock Text="{l:T Schnapsen_NamesText}" Style="{StaticResource Hint}"/>
                         </StackPanel>

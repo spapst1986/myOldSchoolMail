@@ -24,6 +24,7 @@
     <Page Include="App.xaml" />
     <Resource Include="app.ico" />
     <Resource Include="logo.png" />
+    <Resource Include="Tables\*.jpg" />
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="LICENSE" />
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="THIRD-PARTY-NOTICES.txt" />
   </ItemGroup>
